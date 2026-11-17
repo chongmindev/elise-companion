@@ -1,0 +1,2 @@
+# keep your Riot API key out of git
+.env
