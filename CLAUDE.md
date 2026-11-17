@@ -50,14 +50,15 @@ data/
   playstyles.yaml   # playstyle archetypes + rules for when they apply
   tricks/           # 잡기술 entries, one file per trick
   stats/            # generated: aggregated high-elo Elise data (never hand-edited)
-src/
+src/elise/
+  content/          # pydantic models + YAML loader for data/
   ingest/           # Data Dragon / CommunityDragon / Riot API fetchers
   engine/           # takes 10 champs → selects tips, build, playstyle
   ui/               # input screen + game plan screen + tricks page
 scripts/            # one-off jobs (refresh patch data, rebuild stats)
 tests/
 ```
-**Tech stack** (decided 2026-11-17, see `docs/superpowers/specs/2026-11-17-tech-stack-design.md`): Python 3.12 + uv, FastAPI on localhost, Jinja2 templates + htmx (vendored, no npm/JS build), PyYAML + pydantic for content, httpx for ingest with on-disk cache, pandas for stats, pytest, ruff. Keep `src/engine` free of web code. Ask the user before adding a new framework or language.
+**Tech stack** (decided 2026-11-17, see `docs/superpowers/specs/2026-11-17-tech-stack-design.md`): Python 3.12 + uv, FastAPI on localhost, Jinja2 templates + htmx (vendored, no npm/JS build), PyYAML + pydantic for content, httpx for ingest with on-disk cache, pandas for stats, pytest, ruff. Keep `src/elise/engine` free of web code. Ask the user before adding a new framework or language.
 
 ---
 

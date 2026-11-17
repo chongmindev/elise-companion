@@ -1,2 +1,7 @@
 # keep your Riot API key out of git
 .env
+.venv/
+__pycache__/
+.cache/
+.pytest_cache/
+.ruff_cache/
