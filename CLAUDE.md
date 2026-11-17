@@ -60,6 +60,12 @@ tests/
 ```
 **Tech stack** (decided 2026-11-17, see `docs/superpowers/specs/2026-11-17-tech-stack-design.md`): Python 3.12 + uv, FastAPI on localhost, Jinja2 templates + htmx (vendored, no npm/JS build), PyYAML + pydantic for content, httpx for ingest with on-disk cache, pandas for stats, pytest, ruff. Keep `src/elise/engine` free of web code. Ask the user before adding a new framework or language.
 
+### Running
+- `uv run elise`: start the app at http://127.0.0.1:8000
+- `uv run pytest`: run the tests
+- `uv run ruff check .`: lint
+- Env overrides: `ELISE_DATA_DIR` (default `data/`), `ELISE_CACHE_DIR` (default `.cache/`)
+
 ---
 
 ## Tag system (how synergy and matchup logic works)

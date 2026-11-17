@@ -1,0 +1,100 @@
+import json
+
+import pytest
+from fastapi.testclient import TestClient
+
+from elise import paths
+from elise.content.loader import load_content
+from elise.ingest.ddragon import IngestError
+from elise.ui import server
+from elise.ui.app import create_app
+
+NAMES = {
+    "MasterYi": "Master Yi", "MonkeyKing": "Wukong", "Kaisa": "Kai'Sa", "Elise": "Elise",
+    "Leona": "Leona", "Ahri": "Ahri", "Jinx": "Jinx", "Darius": "Darius",
+    "Thresh": "Thresh", "Syndra": "Syndra", "Garen": "Garen",
+}
+LINEUP = {
+    "ally1": "Leona", "ally2": "Ahri", "ally3": "Jinx", "ally4": "Darius",
+    "enemy1": "master yi", "enemy2": "Thresh", "enemy3": "kai'sa", "enemy4": "Syndra",
+    "enemy5": "wukong",
+}
+
+
+@pytest.fixture
+def client() -> TestClient:
+    return TestClient(create_app(load_content(paths.data_dir()), NAMES))
+
+
+def test_index_has_nine_inputs_and_local_htmx(client):
+    html = client.get("/").text
+    for i in range(1, 5):
+        assert f'name="ally{i}"' in html
+    for i in range(1, 6):
+        assert f'name="enemy{i}"' in html
+    assert "/static/htmx.min.js" in html and "unpkg" not in html
+
+
+def test_htmx_configured_to_show_422(client):
+    html = client.get("/").text
+    start = html.index("htmx-config")
+    content = html[html.index("content='", start) + 9 : html.index("'>", start)]
+    codes = [r["code"] for r in json.loads(content)["responseHandling"] if r.get("swap")]
+    assert "422" in codes
+
+
+def test_plan_renders_tips_and_badge(client):
+    r = client.post("/plan", data=LINEUP)
+    assert r.status_code == 200
+    assert "Master Yi" in r.text and "Alpha Strike" in r.text
+    assert "badge-unverified" in r.text and "26.22" in r.text
+    assert "Wukong" in r.text and "MonkeyKing" not in r.text
+
+
+def test_plan_no_data_champion(client):
+    assert "No tips yet" in client.post("/plan", data=LINEUP).text
+
+
+def test_unknown_champion_is_422_naming_input(client):
+    r = client.post("/plan", data={**LINEUP, "enemy3": "Yii"})
+    assert r.status_code == 422
+    assert "Yii" in r.text and "enemy 3" in r.text
+
+
+def test_empty_box_is_422(client):
+    r = client.post("/plan", data={**LINEUP, "ally2": ""})
+    assert r.status_code == 422 and "ally 2" in r.text
+
+
+def test_elise_enemy_is_422(client):
+    r = client.post("/plan", data={**LINEUP, "enemy1": "Elise"})
+    assert r.status_code == 422 and "Elise" in r.text
+
+
+def test_static_htmx_served(client):
+    assert client.get("/static/htmx.min.js").status_code == 200
+
+
+def test_main_exits_on_bad_content(tmp_path, monkeypatch, capsys):
+    (tmp_path / "tags.yaml").write_text("{}")
+    (tmp_path / "champions").mkdir()
+    (tmp_path / "champions" / "Zed.yaml").write_text("tags: [")
+    monkeypatch.setenv("ELISE_DATA_DIR", str(tmp_path))
+    with pytest.raises(SystemExit) as e:
+        server.main()
+    assert e.value.code == 1
+    assert "Zed.yaml" in capsys.readouterr().err
+
+
+def test_main_offline_falls_back(monkeypatch, capsys):
+    def offline(self):
+        raise IngestError("offline")
+
+    captured = {}
+    monkeypatch.setattr(server.DataDragon, "latest_version", offline)
+    monkeypatch.setattr(server.uvicorn, "run", lambda app, **kw: captured.update(app=app, **kw))
+    server.main()
+    assert captured["host"] == "127.0.0.1" and captured["port"] == 8000
+    assert {"MasterYi", "Elise"} <= set(captured["app"].state.names)
+    assert TestClient(captured["app"]).get("/").status_code == 200
+    assert "offline" in capsys.readouterr().err.lower()

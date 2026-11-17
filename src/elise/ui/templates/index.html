@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Elise Companion</h1>
+<form hx-post="/plan" hx-target="#plan" class="lineup">
+  <fieldset>
+    <legend>Allies <span class="muted">(you're Elise)</span></legend>
+    {% for f in allies %}
+    <input name="{{ f }}" placeholder="Ally {{ loop.index }}" autocomplete="off" required>
+    {% endfor %}
+  </fieldset>
+  <fieldset>
+    <legend>Enemies</legend>
+    {% for f in enemies %}
+    <input name="{{ f }}" placeholder="Enemy {{ loop.index }}" autocomplete="off" required>
+    {% endfor %}
+  </fieldset>
+  <button type="submit">Game plan</button>
+</form>
+<section id="plan" aria-live="polite"></section>
+{% endblock %}

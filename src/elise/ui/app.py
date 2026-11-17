@@ -1,0 +1,62 @@
+"""FastAPI app: the input form and the game plan partial."""
+
+from pathlib import Path
+
+from fastapi import FastAPI, Request
+from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+
+from elise.content.models import Content
+from elise.engine.plan import InvalidLineup, build_plan
+from elise.engine.resolve import UnknownChampion, resolve_champion
+
+HERE = Path(__file__).parent
+ALLY_FIELDS = [f"ally{i}" for i in range(1, 5)]
+ENEMY_FIELDS = [f"enemy{i}" for i in range(1, 6)]
+
+
+def create_app(content: Content, names: dict[str, str]) -> FastAPI:
+    app = FastAPI(title="Elise Companion")
+    app.state.content = content
+    app.state.names = names
+    app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
+    templates = Jinja2Templates(directory=HERE / "templates")
+
+    @app.get("/", response_class=HTMLResponse)
+    def index(request: Request):
+        return templates.TemplateResponse(
+            request, "index.html", {"allies": ALLY_FIELDS, "enemies": ENEMY_FIELDS}
+        )
+
+    @app.post("/plan", response_class=HTMLResponse)
+    async def plan(request: Request):
+        form = await request.form()
+
+        def error(message: str):
+            return templates.TemplateResponse(
+                request, "error.html", {"message": message}, status_code=422
+            )
+
+        resolved: dict[str, str] = {}
+        for field in ALLY_FIELDS + ENEMY_FIELDS:
+            raw = str(form.get(field, ""))
+            label = f"{field[:-1]} {field[-1]}"
+            try:
+                resolved[field] = resolve_champion(raw, names)
+            except UnknownChampion:
+                if not raw.strip():
+                    return error(f"Fill in every box ({label} is empty).")
+                return error(f'Unknown champion: "{raw}" ({label})')
+        try:
+            game_plan = build_plan(
+                [resolved[f] for f in ALLY_FIELDS], [resolved[f] for f in ENEMY_FIELDS], content
+            )
+        except InvalidLineup as e:
+            return error(str(e))
+        return templates.TemplateResponse(
+            request, "plan.html", {"plan": game_plan, "names": names}
+        )
+
+    return app
+
