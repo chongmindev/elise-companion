@@ -1,0 +1,8 @@
+champion: Tryndamere
+tags:
+- mobility.dash
+- role.healing
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

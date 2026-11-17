@@ -1,0 +1,8 @@
+champion: Leblanc
+tags:
+- mobility.dash
+- role.burst
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

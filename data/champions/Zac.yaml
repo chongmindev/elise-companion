@@ -1,0 +1,23 @@
+champion: Zac
+tags:
+- cc.knockup
+- cc.aoe_engage
+- role.engage
+- role.healing
+as_enemy:
+  watch_out:
+  - text: When Zac is already airborne from Elastic Slingshot, Rappel to dodge the landing.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    roles:
+    - jungle
+  go_for:
+  - text: When Zac starts charging Elastic Slingshot, Cocoon him to cancel it.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    note: general knowledge; difficulty **disputed**
+    roles:
+    - jungle
+as_ally: []

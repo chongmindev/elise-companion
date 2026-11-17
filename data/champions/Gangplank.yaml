@@ -1,0 +1,15 @@
+champion: Gangplank
+tags:
+- cleanse
+- role.healing
+- role.poke
+- role.burst
+- threat.out_scales
+as_enemy:
+  watch_out:
+  - text: When Gangplank has Remove Scurvy up, expect him to cleanse Cocoon, so have your burst ready or gank after he uses it to heal.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+  go_for: []
+as_ally: []

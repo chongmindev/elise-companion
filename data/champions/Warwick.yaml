@@ -1,0 +1,15 @@
+champion: Warwick
+tags:
+- role.healing
+- threat.counter_jungle
+- role.engage
+as_enemy:
+  watch_out:
+  - text: When you are below half health, don't duel Warwick, because his healing and Blood Hunt speed beat you.
+    patch: '26.23'
+    verified: false
+    source: general knowledge; https://matchupcoach.gg/matchup/jungle/elise/ (hard)
+    roles:
+    - jungle
+  go_for: []
+as_ally: []

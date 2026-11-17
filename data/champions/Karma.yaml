@@ -1,0 +1,12 @@
+champion: Karma
+tags:
+- role.poke
+- role.peel
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally:
+- text: When Karma's tether or Zyra's Grasping Roots root the target, Cocoon after the root ends.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

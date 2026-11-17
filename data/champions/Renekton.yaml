@@ -1,0 +1,13 @@
+champion: Renekton
+tags:
+- cc.guaranteed
+- mobility.dash
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally:
+- text: When Renekton dives top with you, let him tank the tower and W-stun, Cocoon as his stun ends, and Rappel when the tower retargets you.
+  patch: '26.23'
+  verified: false
+  source: https://www.dodge.gg/en-US/lol/news/elise-build-2026 (dive pattern)
+  note: guide

@@ -1,0 +1,15 @@
+champion: Ezreal
+tags:
+- mobility.dash
+- role.poke
+- threat.out_scales
+as_enemy:
+  watch_out:
+  - text: When you are low and see their skillshot ultimate fired at you, Rappel so it passes through.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: https://wiki.leagueoflegends.com/en-us/Untargetability (skillshots ignore untargetable units)
+    note: wiki-confirmed rule
+  go_for: []
+as_ally: []

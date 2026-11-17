@@ -1,0 +1,20 @@
+champion: Amumu
+tags:
+- cc.aoe_engage
+- role.engage
+as_enemy:
+  watch_out:
+  - text: When Amumu has Bandage Toss up, stand behind your spiderlings so they absorb it.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    roles:
+    - jungle
+  go_for:
+  - text: At level 3, invade Amumu, because his single-target duel is weak early.
+    patch: '26.23'
+    verified: false
+    source: general knowledge; https://matchupcoach.gg/matchup/jungle/elise/ (easy)
+    roles:
+    - jungle
+as_ally: []

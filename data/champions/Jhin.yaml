@@ -1,0 +1,8 @@
+champion: Jhin
+tags:
+- role.poke
+- role.burst
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

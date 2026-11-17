@@ -1,0 +1,20 @@
+champion: Lillia
+tags:
+- cc.aoe_engage
+- role.engage
+as_enemy:
+  watch_out:
+  - text: When Lillia's Watch Out! is about to land near you, Rappel.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    roles:
+    - jungle
+  go_for:
+  - text: At level 3, invade Lillia, because her early duel is weak.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    roles:
+    - jungle
+as_ally: []

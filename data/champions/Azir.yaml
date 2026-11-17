@@ -1,0 +1,11 @@
+champion: Azir
+tags:
+- cc.aoe_engage
+- role.peel
+- role.poke
+- threat.anti_dive
+- threat.out_scales
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

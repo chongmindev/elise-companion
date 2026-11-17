@@ -1,0 +1,16 @@
+champion: Lissandra
+tags:
+- cc.guaranteed
+- stasis
+- mobility.dash
+- cc.aoe_engage
+- role.peel
+- threat.anti_dive
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally:
+- text: When Lissandra freezes the target with her ultimate, Cocoon as the freeze ends.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

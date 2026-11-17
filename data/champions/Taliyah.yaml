@@ -1,0 +1,20 @@
+champion: Taliyah
+tags:
+- cc.knockup
+- cc.aoe_engage
+- role.poke
+- threat.anti_dive
+as_enemy:
+  watch_out: []
+  go_for:
+  - text: At level 3, invade Taliyah, because her early duel is weak.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    roles:
+    - jungle
+as_ally:
+- text: When you gank with Taliyah, Cocoon first so she can Seismic Shove the stunned target into her boulders.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

@@ -1,0 +1,17 @@
+champion: Sivir
+tags:
+- spellshield
+- threat.out_scales
+as_enemy:
+  watch_out:
+  - text: When Sivir's Spell Shield is up as you arrive, don't throw Cocoon first, because she blocks it and gains a heal and a speed boost.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: https://wiki.leagueoflegends.com/en-us/Spell_shield
+  go_for:
+  - text: When Sivir spends Spell Shield blocking a lane trade, gank immediately.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+as_ally: []

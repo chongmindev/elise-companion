@@ -1,0 +1,15 @@
+champion: Mel
+tags:
+- projectile_block
+- role.poke
+- role.burst
+- threat.anti_dive
+as_enemy:
+  watch_out:
+  - text: When Mel has Rebuttal up, never open with Cocoon, because she destroys it, fires it back as damage and shields her allies.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: https://wiki.leagueoflegends.com/en-us/Projectile; https://ddragon.leagueoflegends.com/cdn/16.23.1/data/en_US/champion/Mel.json
+  go_for: []
+as_ally: []

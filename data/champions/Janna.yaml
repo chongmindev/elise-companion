@@ -1,0 +1,14 @@
+champion: Janna
+tags:
+- cc.knockup
+- role.peel
+- role.healing
+- threat.anti_dive
+as_enemy:
+  watch_out:
+  - text: When Janna's Monsoon is up, bait it before you Rappel in, because it knocks you out mid-burst and heals her carry.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+  go_for: []
+as_ally: []

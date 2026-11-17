@@ -1,0 +1,23 @@
+champion: Kayn
+tags:
+- mobility.dash
+- mobility.untargetable
+- role.burst
+- role.healing
+- threat.out_scales
+as_enemy:
+  watch_out: []
+  go_for:
+  - text: Before Kayn transforms, invade him, because he is weak early.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    roles:
+    - jungle
+  - text: When Kayn dives into a champion with Umbral Trespass, hold Cocoon for the moment he pops out.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    roles:
+    - jungle
+as_ally: []

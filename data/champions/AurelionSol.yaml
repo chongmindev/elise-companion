@@ -1,0 +1,9 @@
+champion: AurelionSol
+tags:
+- cc.knockup
+- cc.aoe_engage
+- threat.out_scales
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

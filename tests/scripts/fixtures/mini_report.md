@@ -12,6 +12,7 @@
 |---|---|---|---|---|
 | LeeSin | watch_out | When Lee Sin's Q lands on you, Rappel immediately. | [Aussyelo](https://www.aussyelo.com/guides/elise-guide) | guide (pre-15 patch) |
 | MasterYi | go_for | When Alpha Strike ends, Cocoon him. | general knowledge | general knowledge |
+| LeeSin | go_for | When Lee Sin has used W, Cocoon him. | general knowledge | general knowledge |
 
 ## Laners and supports beat Cocoon
 
@@ -26,6 +27,7 @@
 |---|---|---|---|
 | Leona | When Leona's stun is about to end, Cocoon. | general knowledge | general knowledge |
 | Nautilus | When you have a fog angle, Cocoon first. | [Mobafire (snippet)](https://www.mobafire.com/x) | search-snippet |
+| Leona, Nautilus | When their engage lands, follow with Cocoon. | general knowledge | general knowledge |
 
 ## Forty-four tag tips cover the long tail
 

@@ -1,0 +1,15 @@
+champion: Olaf
+tags:
+- cleanse
+- tenacity_high
+- threat.counter_jungle
+as_enemy:
+  watch_out:
+  - text: When Olaf activates Ragnarok, don't throw Cocoon, because he is CC-immune and cleansed.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: https://ddragon.leagueoflegends.com/cdn/16.23.1/data/en_US/champion/Olaf.json
+    note: wiki-confirmed (Data Dragon)
+  go_for: []
+as_ally: []

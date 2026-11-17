@@ -41,7 +41,7 @@ def champ(cid="Zed", tags=("role.burst",), tip=TIP):
 def test_loads_repo_seed_data():
     c = load_content(paths.data_dir())
     assert "MasterYi" in c.champions
-    assert c.champions["MasterYi"].as_enemy.go_for[0].priority == "high"
+    assert c.champions["MasterYi"].as_enemy.watch_out
     assert c.tricks[0].id == "plant-rappel"
     assert "cc.guaranteed" in c.tags
 

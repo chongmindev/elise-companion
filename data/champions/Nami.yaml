@@ -1,0 +1,14 @@
+champion: Nami
+tags:
+- cc.knockup
+- cc.aoe_engage
+- role.peel
+- role.healing
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally:
+- text: When you gank with Nami, Cocoon first so her Aqua Prison can't be dodged.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

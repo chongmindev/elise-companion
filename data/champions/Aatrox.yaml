@@ -1,0 +1,15 @@
+champion: Aatrox
+tags:
+- cc.knockup
+- cc.hook
+- mobility.dash
+- role.healing
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally:
+- text: When Aatrox has lane priority, invade the enemy jungler's top-side camps with him.
+  patch: '26.23'
+  verified: false
+  source: https://mobalytics.gg/blog/lol-best-top-and-jungle-synergy/
+  note: search-snippet

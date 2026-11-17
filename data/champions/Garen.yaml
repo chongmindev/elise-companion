@@ -1,0 +1,8 @@
+champion: Garen
+tags:
+- cc.guaranteed
+- tenacity_high
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

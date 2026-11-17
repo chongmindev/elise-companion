@@ -1,0 +1,30 @@
+champion: Khazix
+tags:
+- mobility.dash
+- role.burst
+- threat.counter_jungle
+as_enemy:
+  watch_out:
+  - text: When you duel Kha'Zix, keep your spiderlings around you so he never gets his isolation bonus on you.
+    patch: '26.23'
+    verified: false
+    source: https://www.unrankedsmurfs.com/blog/elise-guide
+    note: guide
+    roles:
+    - jungle
+  - text: When Cocoon is on cooldown, don't start a fight with Kha'Zix, because whoever lands their key skillshot wins the duel.
+    patch: '26.23'
+    verified: false
+    source: https://www.unrankedsmurfs.com/blog/elise-guide
+    note: guide
+    roles:
+    - jungle
+  go_for:
+  - text: When Kha'Zix goes invisible, throw Cocoon along his likely path, because a hit stuns him and reveals him through stealth.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: https://wiki.leagueoflegends.com/en-us/Elise (true sight)
+    roles:
+    - jungle
+as_ally: []

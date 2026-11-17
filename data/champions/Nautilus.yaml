@@ -1,0 +1,17 @@
+champion: Nautilus
+tags:
+- cc.guaranteed
+- cc.hook
+- cc.knockup
+- cc.aoe_engage
+- role.engage
+- role.peel
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally:
+- text: When you have a fog angle on the target, Cocoon first so Dredge Line can't miss, then let his passive root and Depth Charge extend the lock.
+  patch: '26.23'
+  verified: false
+  source: https://www.mobafire.com/league-of-legends/build/elise-jungle-guide-613065 for the synergy; combo is general knowledge
+  note: search-snippet

@@ -1,0 +1,11 @@
+champion: Maokai
+tags:
+- cc.guaranteed
+- cc.aoe_engage
+- role.engage
+- role.peel
+- role.healing
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

@@ -1,0 +1,16 @@
+champion: RekSai
+tags:
+- cc.knockup
+- mobility.untargetable
+- mobility.dash
+- threat.counter_jungle
+as_enemy:
+  watch_out: []
+  go_for:
+  - text: When Rek'Sai unburrows next to you, Cocoon her.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    roles:
+    - jungle
+as_ally: []

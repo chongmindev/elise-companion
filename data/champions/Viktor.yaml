@@ -1,0 +1,9 @@
+champion: Viktor
+tags:
+- role.poke
+- threat.out_scales
+- threat.anti_dive
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

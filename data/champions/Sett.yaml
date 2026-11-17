@@ -1,0 +1,13 @@
+champion: Sett
+tags:
+- cc.guaranteed
+- cc.hook
+- role.engage
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally:
+- text: When you gank with Sett, stand opposite him with the target between you so his Facebreaker stuns, then Cocoon after.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

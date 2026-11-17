@@ -1,0 +1,8 @@
+champion: Twitch
+tags:
+- threat.out_scales
+- role.burst
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

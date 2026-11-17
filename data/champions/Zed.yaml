@@ -1,0 +1,18 @@
+champion: Zed
+tags:
+- mobility.untargetable
+- mobility.dash
+- role.burst
+as_enemy:
+  watch_out:
+  - text: When Zed casts Death Mark on you, save Rappel for his follow-up, because the mark still detonates while you are lifted.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: https://wiki.leagueoflegends.com/en-us/Untargetability
+  go_for:
+  - text: When Zed has burned his shadow and ultimate, gank him, because he cannot escape Cocoon.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+as_ally: []

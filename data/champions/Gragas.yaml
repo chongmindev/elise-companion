@@ -1,0 +1,11 @@
+champion: Gragas
+tags:
+- mobility.dash
+- cc.aoe_engage
+- role.engage
+- role.peel
+- threat.anti_dive
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

@@ -1,0 +1,13 @@
+champion: Heimerdinger
+tags:
+- role.poke
+- threat.anti_dive
+as_enemy:
+  watch_out:
+  - text: When their summons stand between you and the target, angle Cocoon around them, because a pet in front absorbs it.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    note: general knowledge (**unconfirmed**)
+  go_for: []
+as_ally: []

@@ -48,12 +48,13 @@ def test_plan_renders_tips_and_badge(client):
     r = client.post("/plan", data=LINEUP)
     assert r.status_code == 200
     assert "Master Yi" in r.text and "Alpha Strike" in r.text
-    assert "badge-unverified" in r.text and "26.22" in r.text
+    assert "badge-unverified" in r.text and "26.23" in r.text
     assert "Wukong" in r.text and "MonkeyKing" not in r.text
 
 
-def test_plan_no_data_champion(client):
-    assert "No tips yet" in client.post("/plan", data=LINEUP).text
+def test_plan_no_data_champion():
+    app = create_app(_content_with([]), NAMES)
+    assert "No tips yet" in TestClient(app).post("/plan", data=LINEUP).text
 
 
 def test_unknown_champion_is_422_naming_input(client):

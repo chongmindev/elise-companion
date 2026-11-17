@@ -1,0 +1,22 @@
+champion: Lulu
+tags:
+- cc.guaranteed
+- cc.knockup
+- role.peel
+- threat.anti_dive
+as_enemy:
+  watch_out:
+  - text: When Lulu has Whimsy up, keep Rappel for your escape, because she can polymorph you mid-dive.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+  go_for:
+  - text: When Lulu walks up to poke, Cocoon Lulu herself.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+as_ally:
+- text: When Lulu is with you, use her Whimsy speed-up to reach a fog Cocoon, and have her save polymorph for after your stun.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

@@ -1,0 +1,10 @@
+champion: Yone
+tags:
+- cc.knockup
+- cc.aoe_engage
+- mobility.dash
+- threat.out_scales
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

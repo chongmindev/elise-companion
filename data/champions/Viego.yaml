@@ -1,0 +1,20 @@
+champion: Viego
+tags:
+- mobility.dash
+- threat.out_scales
+as_enemy:
+  watch_out:
+  - text: When Viego charges Spectral Maw, hold Cocoon until he has dashed.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    roles:
+    - jungle
+  go_for:
+  - text: When Viego possesses a fallen champion, Cocoon or kill the possessed body before he can reset into another.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    roles:
+    - jungle
+as_ally: []

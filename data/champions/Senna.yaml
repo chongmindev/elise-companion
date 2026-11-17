@@ -1,0 +1,9 @@
+champion: Senna
+tags:
+- role.poke
+- role.healing
+- threat.out_scales
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

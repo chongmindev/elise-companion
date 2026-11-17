@@ -1,0 +1,31 @@
+champion: Morgana
+tags:
+- spellshield
+- cc.aoe_engage
+- role.peel
+- threat.anti_dive
+as_enemy:
+  watch_out:
+  - text: When Black Shield is on your gank target, don't Cocoon that target, because the shield negates the stun and her Dark Binding can counter-gank you.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: https://wiki.leagueoflegends.com/en-us/Morgana
+  - text: When Morgana starts Soul Shackles near you, Rappel out of range before the tether latches, because Rappel won't break an attached tether.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: https://wiki.leagueoflegends.com/en-us/Untargetability
+    note: wiki-confirmed rule
+  go_for:
+  - text: When Morgana has spent Black Shield on her carry, Cocoon whoever is unshielded, or bait Dark Binding first.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: https://wiki.leagueoflegends.com/en-us/Morgana
+    note: wiki-confirmed mechanic
+as_ally:
+- text: When Morgana's Dark Binding lands, Cocoon near the end of the root instead of overlapping it.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

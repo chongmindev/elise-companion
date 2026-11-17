@@ -1,0 +1,23 @@
+champion: Evelynn
+tags:
+- cc.guaranteed
+- role.burst
+as_enemy:
+  watch_out:
+  - text: After Evelynn reaches level 6, carry a control ward and throw Cocoon along her approach, because a hit reveals her.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: https://wiki.leagueoflegends.com/en-us/Elise (true sight)
+    note: wiki-confirmed reveal; general knowledge tactic
+    roles:
+    - jungle
+  go_for:
+  - text: When your lanes have priority before Evelynn reaches level 6, invade her.
+    patch: '26.23'
+    verified: false
+    source: community guide snippet
+    note: search-snippet
+    roles:
+    - jungle
+as_ally: []

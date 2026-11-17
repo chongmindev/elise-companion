@@ -1,0 +1,25 @@
+champion: Shyvana
+tags:
+- cc.aoe_engage
+- role.engage
+- role.healing
+- threat.out_scales
+as_enemy:
+  watch_out:
+  - text: When Shyvana casts Dragon's Descent, don't throw Cocoon into her flight, because she is Unstoppable while she flies in.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: https://ddragon.leagueoflegends.com/cdn/16.23.1/data/en_US/champion/Shyvana.json (reworked kit)
+    note: wiki-confirmed (Data Dragon)
+    roles:
+    - jungle
+  go_for:
+  - text: At level 3, invade Shyvana and play to end early, because she out-scales Elise.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    note: general knowledge (**pre-rework assumption**; recheck)
+    roles:
+    - jungle
+as_ally: []

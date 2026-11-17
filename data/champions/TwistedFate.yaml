@@ -1,0 +1,11 @@
+champion: TwistedFate
+tags:
+- cc.guaranteed
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally:
+- text: When Twisted Fate walks up with a gold card, let his stun land and Cocoon as it ends.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

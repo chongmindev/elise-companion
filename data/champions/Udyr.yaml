@@ -1,0 +1,16 @@
+champion: Udyr
+tags:
+- cc.guaranteed
+- tenacity_high
+- threat.counter_jungle
+as_enemy:
+  watch_out:
+  - text: At levels 1–3, don't invade Udyr, because he clears faster and duels better early.
+    patch: '26.23'
+    verified: false
+    source: https://www.unrankedsmurfs.com/blog/elise-guide; https://matchupcoach.gg/matchup/jungle/elise/
+    note: guide (two sources agree)
+    roles:
+    - jungle
+  go_for: []
+as_ally: []

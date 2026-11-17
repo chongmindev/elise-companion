@@ -1,0 +1,13 @@
+champion: Camille
+tags:
+- mobility.dash
+- mobility.untargetable
+- role.burst
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally:
+- text: When you gank with Camille, Cocoon first so her Hookshot stun can't be dodged.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

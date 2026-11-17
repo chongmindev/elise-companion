@@ -1,0 +1,17 @@
+champion: Nunu
+tags:
+- cc.knockup
+- cc.aoe_engage
+- role.engage
+- role.healing
+as_enemy:
+  watch_out: []
+  go_for:
+  - text: When Nunu channels Absolute Zero, Cocoon him to cancel it.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    note: general knowledge; difficulty **disputed**
+    roles:
+    - jungle
+as_ally: []

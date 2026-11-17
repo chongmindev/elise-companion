@@ -1,0 +1,15 @@
+champion: Thresh
+tags:
+- cc.hook
+- cc.aoe_engage
+- role.engage
+- role.peel
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally:
+- text: When the target stands inside its wave, let Thresh hook first so the pull drags it clear of the minions, then Cocoon as the hook stun ends.
+  patch: '26.23'
+  verified: false
+  source: https://www.mobafire.com/league-of-legends/build/elise-jungle-guide-613065 for the synergy
+  note: search-snippet

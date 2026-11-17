@@ -1,0 +1,15 @@
+champion: Rakan
+tags:
+- cc.knockup
+- cc.aoe_engage
+- mobility.dash
+- role.engage
+- role.peel
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally:
+- text: When Rakan's Grand Entrance knock-up lands, Cocoon at the end of the airborne time.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

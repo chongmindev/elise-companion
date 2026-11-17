@@ -1,0 +1,22 @@
+champion: Nocturne
+tags:
+- spellshield
+- role.engage
+- role.burst
+as_enemy:
+  watch_out:
+  - text: When Nocturne has Shroud of Darkness up, pop it with Neurotoxin or Volatile Spiderling before you throw Cocoon.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: https://wiki.leagueoflegends.com/en-us/Spell_shield; https://wiki.leagueoflegends.com/en-us/Elise
+    roles:
+    - jungle
+  - text: When Nocturne casts Paranoia, group with a teammate or stand near a tower, because he dives the most isolated target.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    roles:
+    - jungle
+  go_for: []
+as_ally: []

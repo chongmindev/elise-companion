@@ -1,0 +1,9 @@
+champion: Vex
+tags:
+- cc.aoe_engage
+- role.burst
+- threat.anti_dive
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

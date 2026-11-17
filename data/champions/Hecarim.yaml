@@ -1,0 +1,16 @@
+champion: Hecarim
+tags:
+- cc.aoe_engage
+- role.engage
+- role.healing
+as_enemy:
+  watch_out: []
+  go_for:
+  - text: When Hecarim starts Devastating Charge toward you, Cocoon him before he connects to end the charge.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    note: general knowledge; difficulty **disputed**
+    roles:
+    - jungle
+as_ally: []

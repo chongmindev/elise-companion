@@ -1,0 +1,17 @@
+champion: Sejuani
+tags:
+- cc.guaranteed
+- cc.knockup
+- cc.aoe_engage
+- role.engage
+as_enemy:
+  watch_out: []
+  go_for:
+  - text: When you start red buff on Sejuani's side, invade her early to put her behind.
+    patch: '26.23'
+    verified: false
+    source: older Mobafire snippet
+    note: search-snippet; difficulty **disputed**
+    roles:
+    - jungle
+as_ally: []

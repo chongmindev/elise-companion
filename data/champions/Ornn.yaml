@@ -1,0 +1,13 @@
+champion: Ornn
+tags:
+- cc.knockup
+- cc.aoe_engage
+- role.engage
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally:
+- text: When you gank with Poppy or Ornn, Cocoon first so their wall stun or knock-up follows.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

@@ -1,0 +1,19 @@
+champion: Samira
+tags:
+- projectile_block
+- mobility.dash
+- role.burst
+as_enemy:
+  watch_out:
+  - text: When Samira has Blade Whirl available, throw Cocoon only from point-blank range or while she is mid-dash.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: https://wiki.leagueoflegends.com/en-us/Projectile
+    note: wiki-confirmed mechanic
+  go_for:
+  - text: When Samira spins to block a lane skillshot, gank right away.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+as_ally: []

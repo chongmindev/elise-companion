@@ -1,0 +1,13 @@
+champion: Leona
+tags:
+- cc.guaranteed
+- cc.aoe_engage
+- role.engage
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally:
+- text: When Leona lands Zenith Blade into Shield of Daybreak, hold Cocoon until her stun is about to end, so the stuns chain.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

@@ -1,0 +1,9 @@
+champion: Aurora
+tags:
+- mobility.dash
+- role.burst
+- role.healing
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

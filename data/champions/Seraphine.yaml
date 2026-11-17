@@ -1,0 +1,10 @@
+champion: Seraphine
+tags:
+- cc.aoe_engage
+- role.poke
+- role.healing
+- threat.anti_dive
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

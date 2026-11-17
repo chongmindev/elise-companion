@@ -1,0 +1,9 @@
+champion: Aphelios
+tags:
+- role.healing
+- role.poke
+- threat.out_scales
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

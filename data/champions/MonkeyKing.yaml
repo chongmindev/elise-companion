@@ -1,0 +1,17 @@
+champion: MonkeyKing
+tags:
+- cc.knockup
+- cc.aoe_engage
+- mobility.dash
+- role.engage
+as_enemy:
+  watch_out:
+  - text: When Wukong uses Warrior Trickster, don't Cocoon the visible Wukong, and wait for the real one to appear.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    note: general knowledge (whether clones block Cocoon is unconfirmed)
+    roles:
+    - jungle
+  go_for: []
+as_ally: []

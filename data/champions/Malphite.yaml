@@ -1,0 +1,17 @@
+champion: Malphite
+tags:
+- cc.guaranteed
+- cc.knockup
+- cc.aoe_engage
+- role.engage
+- role.burst
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally:
+- text: When their ultimate lands, Cocoon at the end of it, because knock-ups last their full duration even through Tenacity.
+  patch: '26.23'
+  verified: false
+  priority: high
+  source: https://wiki.leagueoflegends.com/en-us/Types_of_Crowd_Control
+  note: wiki-confirmed rule

@@ -1,0 +1,38 @@
+champion: Kindred
+tags:
+- mobility.dash
+- role.healing
+- threat.counter_jungle
+- threat.out_scales
+as_enemy:
+  watch_out:
+  - text: When Kindred casts Lamb's Respite, stop your burst or walk out of the circle until it ends, so you don't waste damage on the health floor.
+    patch: '26.23'
+    verified: false
+    source: https://matchupcoach.gg/matchup/jungle/elise-vs-kindred/
+    note: guide
+    roles:
+    - jungle
+  - text: Once Kindred has her first item and several marks, stop dueling her.
+    patch: '26.23'
+    verified: false
+    source: https://matchupcoach.gg/matchup/jungle/elise-vs-kindred/
+    note: guide
+    roles:
+    - jungle
+  go_for:
+  - text: When Kindred spends Dance of Arrows, throw Cocoon while she has no dash.
+    patch: '26.23'
+    verified: false
+    source: https://matchupcoach.gg/matchup/jungle/elise-vs-kindred/
+    note: guide (templated)
+    roles:
+    - jungle
+  - text: When Kindred marks one of your camps, ward it and set up an ambush there, because the mark pulls her to that camp.
+    patch: '26.23'
+    verified: false
+    source: https://matchupcoach.gg/matchup/jungle/elise-vs-kindred/
+    note: guide
+    roles:
+    - jungle
+as_ally: []

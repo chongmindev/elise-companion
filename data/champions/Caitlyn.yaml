@@ -1,0 +1,13 @@
+champion: Caitlyn
+tags:
+- mobility.dash
+- role.poke
+as_enemy:
+  watch_out:
+  - text: When Caitlyn channels Ace in the Hole on you, Rappel near the end of the channel to destroy the bullet.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: https://wiki.leagueoflegends.com/en-us/Untargetability
+  go_for: []
+as_ally: []

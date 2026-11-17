@@ -21,7 +21,7 @@ def test_parse_tables_finds_all_sections():
     tables = parse_tables(MINI.read_text())
     assert set(tables) == {"tags", "tag_tips", "junglers", "laners", "allies"}
     assert {k: len(v) for k, v in tables.items()} == {
-        "tags": 6, "tag_tips": 2, "junglers": 2, "laners": 2, "allies": 2}
+        "tags": 6, "tag_tips": 2, "junglers": 3, "laners": 2, "allies": 3}
     assert tables["junglers"][0]["ID"] == "LeeSin"
     assert tables["tag_tips"][1]["Side / kind"] == "enemy / watch_out"
 
@@ -80,3 +80,24 @@ def test_main_rejects_unknown_tags(tmp_path, capsys):
         assert e.code == 1
     assert "mobility.dash" in capsys.readouterr().out
     assert not (data / "champions").exists()
+
+
+def test_multi_champion_row_applies_to_each(tmp_path):
+    data = tmp_path / "data"
+    data.mkdir()
+    shutil.copy(paths.data_dir() / "tags.yaml", data / "tags.yaml")
+    main(MINI, data)
+    c = load_content(data)
+    for cid in ("Leona", "Nautilus"):
+        assert "When their engage lands, follow with Cocoon." in [
+            t.text for t in c.champions[cid].as_ally]
+
+
+def test_written_yaml_has_no_anchors(tmp_path):
+    data = tmp_path / "data"
+    data.mkdir()
+    shutil.copy(paths.data_dir() / "tags.yaml", data / "tags.yaml")
+    main(MINI, data)
+    for f in [*(data / "champions").glob("*.yaml"), data / "tag_tips.yaml"]:
+        text = f.read_text()
+        assert "&id" not in text and "*id" not in text, f.name

@@ -1,0 +1,17 @@
+champion: Ekko
+tags:
+- mobility.dash
+- mobility.untargetable
+- role.burst
+- role.healing
+- threat.anti_dive
+as_enemy:
+  watch_out: []
+  go_for:
+  - text: When Ekko casts Chronobreak, throw Cocoon at the spot where he will reappear.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    roles:
+    - jungle
+as_ally: []

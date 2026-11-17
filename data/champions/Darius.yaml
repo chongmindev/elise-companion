@@ -1,0 +1,7 @@
+champion: Darius
+tags:
+- cc.hook
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

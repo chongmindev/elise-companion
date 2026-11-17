@@ -1,1 +1,370 @@
-[]
+- tags:
+  - cc.guaranteed
+  side: ally
+  kind: tip
+  text: When this ally has their 확정 CC up, gank their lane and throw Cocoon only after their CC lands, so the stuns chain.
+  patch: '26.23'
+  verified: false
+  source: general knowledge; https://mobalytics.gg/lol/champions/elise/guide
+- tags:
+  - cc.guaranteed
+  side: ally
+  kind: tip
+  text: When you miss Cocoon next to this ally, don't back off; Rappel onto the target and let their point-and-click CC finish the lockdown.
+  patch: '26.23'
+  verified: false
+  source: general knowledge
+- tags:
+  - cc.guaranteed
+  side: enemy
+  kind: watch_out
+  text: Before you dive their lane, check that their point-and-click CC is down, because one stun on you with Rappel on cooldown means death.
+  patch: '26.23'
+  verified: false
+  source: general knowledge
+- tags:
+  - cc.guaranteed
+  side: enemy
+  kind: go_for
+  text: When you set up a gank, bait their point-and-click CC onto a frontliner first, then go in while it is on cooldown.
+  patch: '26.23'
+  verified: false
+  source: general knowledge
+- tags:
+  - cc.knockup
+  side: ally
+  kind: tip
+  text: When this ally's knock-up lands, time Cocoon to hit as it ends, so you extend the lockdown instead of stunning an airborne target.
+  patch: '26.23'
+  verified: false
+  source: https://wiki.leagueoflegends.com/en-us/Types_of_Crowd_Control
+- tags:
+  - cc.knockup
+  side: enemy
+  kind: watch_out
+  text: When you dive them, hold Rappel to dodge their knock-up, because Cleanse cannot remove airborne.
+  patch: '26.23'
+  verified: false
+  priority: high
+  source: https://wiki.leagueoflegends.com/en-us/Cleanse; https://www.skill-capped.com/lol/guides/m/builds/elise/jungle
+  note: wiki-confirmed (Cleanse) + guide
+- tags:
+  - cc.hook
+  side: ally
+  kind: tip
+  text: When their hook lands, Cocoon the pulled target immediately, before its allies body-block.
+  patch: '26.23'
+  verified: false
+  source: general knowledge
+- tags:
+  - cc.hook
+  side: enemy
+  kind: watch_out
+  text: When Rappel is on cooldown, keep a minion between you and their hook as you path through lane.
+  patch: '26.23'
+  verified: false
+  source: general knowledge
+- tags:
+  - cc.hook
+  side: enemy
+  kind: go_for
+  text: When their hook misses, gank right away, because they have little else to stop a dive.
+  patch: '26.23'
+  verified: false
+  source: general knowledge
+- tags:
+  - cc.aoe_engage
+  side: ally
+  kind: tip
+  text: When this ally starts a fight, Cocoon the carry who Flashes or dashes out of their engage.
+  patch: '26.23'
+  verified: false
+  source: https://www.esports.net/news/lol/how-to-play-elise-jungle-to-carry-your-team/
+  note: guide + general knowledge
+- tags:
+  - cc.aoe_engage
+  side: enemy
+  kind: watch_out
+  text: When their area engage is up, don't group in a choke, and save Rappel to dodge the engage.
+  patch: '26.23'
+  verified: false
+  source: https://www.skill-capped.com/lol/guides/m/builds/elise/jungle
+  note: guide
+- tags:
+  - mobility.untargetable
+  side: enemy
+  kind: watch_out
+  text: When their untargetable ability is up, hold Cocoon, and throw it where they land after they use it.
+  patch: '26.23'
+  verified: false
+  source: https://www.mobafire.com/league-of-legends/build/elise-in-depth-guide-580603
+  note: search-snippet
+- tags:
+  - mobility.untargetable
+  side: enemy
+  kind: go_for
+  text: When they go untargetable in a duel, Rappel at the same moment so their follow-up has nothing to hit.
+  patch: '26.23'
+  verified: false
+  source: https://wiki.leagueoflegends.com/en-us/Elise
+- tags:
+  - mobility.untargetable
+  side: ally
+  kind: tip
+  text: When this ally goes untargetable to reset a fight, Cocoon the enemy who turns to chase them.
+  patch: '26.23'
+  verified: false
+  source: general knowledge
+- tags:
+  - spellshield
+  side: enemy
+  kind: watch_out
+  text: When their spell shield is up, pop it with Neurotoxin or Volatile Spiderling before you throw Cocoon.
+  patch: '26.23'
+  verified: false
+  priority: high
+  source: https://wiki.leagueoflegends.com/en-us/Spell_shield
+- tags:
+  - spellshield
+  side: enemy
+  kind: go_for
+  text: When they spend their spell shield on a laner's ability, gank right away.
+  patch: '26.23'
+  verified: false
+  source: general knowledge
+- tags:
+  - spellshield
+  side: ally
+  kind: tip
+  text: When the enemy has an AP-heavy pick comp, buy Banshee's Veil so your own shield eats their first catch.
+  patch: '26.23'
+  verified: false
+  source: https://www.skill-capped.com/lol/guides/m/builds/elise/jungle
+  note: guide (build advice; spec lists builds as a non-goal)
+- tags:
+  - cleanse
+  side: enemy
+  kind: watch_out
+  text: When they have a cleanse up, have your burst ready before Cocoon, or throw it after an ally's CC has drawn the cleanse.
+  patch: '26.23'
+  verified: false
+  priority: high
+  source: https://wiki.leagueoflegends.com/en-us/Cleanse
+  note: wiki-confirmed + general knowledge
+- tags:
+  - cleanse
+  side: enemy
+  kind: go_for
+  text: When they have just used their cleanse in lane, gank before it comes back.
+  patch: '26.23'
+  verified: false
+  source: general knowledge
+- tags:
+  - cleanse
+  side: ally
+  kind: tip
+  text: When an ally's CC is about to land, stagger your Cocoon after it instead of on top of it.
+  patch: '26.23'
+  verified: false
+  source: general knowledge
+- tags:
+  - tenacity_high
+  side: enemy
+  kind: watch_out
+  text: When you Cocoon them, throw it from close range and start your full combo the instant it lands, because the stun is short.
+  patch: '26.23'
+  verified: false
+  source: general knowledge
+- tags:
+  - tenacity_high
+  side: enemy
+  kind: go_for
+  text: When your laner has follow-up damage ready, gank them, because a short Cocoon alone won't kill.
+  patch: '26.23'
+  verified: false
+  source: general knowledge
+- tags:
+  - role.engage
+  side: ally
+  kind: tip
+  text: In the mid game, play near this ally and Cocoon whoever tries to peel after they engage.
+  patch: '26.23'
+  verified: false
+  source: https://www.esports.net/news/lol/how-to-play-elise-jungle-to-carry-your-team/
+  note: guide + general knowledge
+- tags:
+  - role.engage
+  side: enemy
+  kind: watch_out
+  text: When this champion is missing, don't face-check river or brush in human form.
+  patch: '26.23'
+  verified: false
+  source: general knowledge
+- tags:
+  - role.peel
+  side: enemy
+  kind: watch_out
+  text: When this champion stands next to their carry, Cocoon the peeler first or gank another lane.
+  patch: '26.23'
+  verified: false
+  source: general knowledge
+- tags:
+  - role.peel
+  side: ally
+  kind: tip
+  text: When this ally is protecting your carry, spend Cocoon on picks at the edge of the fight.
+  patch: '26.23'
+  verified: false
+  source: general knowledge
+- tags:
+  - role.burst
+  side: enemy
+  kind: watch_out
+  text: When you duel them, hold Rappel until they commit their burst, then Rappel to dodge it.
+  patch: '26.23'
+  verified: false
+  source: https://www.skill-capped.com/lol/guides/m/builds/elise/jungle
+  note: guide
+- tags:
+  - role.burst
+  side: enemy
+  kind: go_for
+  text: Before their first item, gank them while your early damage is ahead of theirs.
+  patch: '26.23'
+  verified: false
+  source: https://www.esports.net/news/lol/how-to-play-elise-jungle-to-carry-your-team/
+  note: guide + general knowledge
+- tags:
+  - role.poke
+  side: enemy
+  kind: watch_out
+  text: When they are poking your team in a siege, rotate to a side gank instead of waiting it out.
+  patch: '26.23'
+  verified: false
+  source: general knowledge
+- tags:
+  - role.poke
+  side: enemy
+  kind: go_for
+  text: When you have a flank on their poke carry, open with Cocoon from fog.
+  patch: '26.23'
+  verified: false
+  source: https://www.skill-capped.com/lol/guides/m/builds/elise/jungle (flank rule)
+  note: guide
+- tags:
+  - role.healing
+  side: enemy
+  kind: watch_out
+  text: When their healing outlasts your burst, buy Grievous Wounds early.
+  patch: '26.23'
+  verified: false
+  source: general knowledge
+- tags:
+  - role.healing
+  side: enemy
+  kind: go_for
+  text: When you need to stop their sustain in a skirmish, Cocoon the healer rather than the target being healed.
+  patch: '26.23'
+  verified: false
+  source: general knowledge
+- tags:
+  - threat.counter_jungle
+  side: enemy
+  kind: watch_out
+  text: Early in the game, ward your buff entrances and farm on the side whose lane has priority, so their 카정 runs into your laners.
+  patch: '26.23'
+  verified: false
+  source: general knowledge
+- tags:
+  - threat.counter_jungle
+  side: enemy
+  kind: go_for
+  text: When your mid and one side lane have priority, 카정 them first with Cocoon from fog.
+  patch: '26.23'
+  verified: false
+  source: https://mobalytics.gg/lol/champions/elise/guide
+- tags:
+  - threat.anti_dive
+  side: enemy
+  kind: watch_out
+  text: When their anti-dive tool is up, don't tower-dive them, because Rappel sheds turret shots but not their CC after you land.
+  patch: '26.23'
+  verified: false
+  source: https://www.esports.net/news/lol/how-to-play-elise-jungle-to-carry-your-team/
+  note: guide + general knowledge
+- tags:
+  - threat.anti_dive
+  side: enemy
+  kind: go_for
+  text: When you want a kill on them, gank before the wave crashes or catch them in river instead of diving.
+  patch: '26.23'
+  verified: false
+  source: general knowledge
+- tags:
+  - threat.out_scales
+  side: enemy
+  kind: watch_out
+  text: When this champion out-scales you, skip long farming stretches, because every gank or invade before the 25-minute mark is worth more.
+  patch: '26.23'
+  verified: false
+  source: https://www.esports.net/news/lol/how-to-play-elise-jungle-to-carry-your-team/
+  note: guide
+- tags:
+  - threat.out_scales
+  side: enemy
+  kind: go_for
+  text: When you get a kill on their lane, turn it into an objective so the game ends before they scale.
+  patch: '26.23'
+  verified: false
+  source: https://mobalytics.gg/lol/champions/elise/guide
+  note: search-snippet
+- tags:
+  - threat.out_scales
+  side: ally
+  kind: tip
+  text: When this ally out-scales you, gank their lane and cover their side so they scale safely.
+  patch: '26.23'
+  verified: false
+  source: https://www.esports.net/news/lol/how-to-play-elise-jungle-to-carry-your-team/
+  note: guide
+- tags:
+  - mobility.dash
+  side: enemy
+  kind: watch_out
+  text: When their short-cooldown dash is up, hold Cocoon and throw it where they land.
+  patch: '26.23'
+  verified: false
+  source: general knowledge
+- tags:
+  - mobility.dash
+  side: enemy
+  kind: go_for
+  text: When you want to land Cocoon on them, threaten with spider form or Neurotoxin until they dash, then throw it.
+  patch: '26.23'
+  verified: false
+  source: general knowledge
+- tags:
+  - projectile_block
+  side: enemy
+  kind: watch_out
+  text: When their projectile block is up or about to come up, hold Cocoon or angle it around the block.
+  patch: '26.23'
+  verified: false
+  priority: high
+  source: https://wiki.leagueoflegends.com/en-us/Elise
+- tags:
+  - projectile_block
+  side: enemy
+  kind: go_for
+  text: When they spend their wall or block on your laner's ability, gank immediately.
+  patch: '26.23'
+  verified: false
+  source: general knowledge
+- tags:
+  - stasis
+  side: enemy
+  kind: watch_out
+  text: When they go into stasis under your combo, stop and hold your spider abilities until it ends.
+  patch: '26.23'
+  verified: false
+  source: general knowledge; https://wiki.leagueoflegends.com/en-us/Cleanse (Cleanse can't remove stasis)

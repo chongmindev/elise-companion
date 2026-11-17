@@ -1,0 +1,13 @@
+champion: Sylas
+tags:
+- cc.knockup
+- mobility.dash
+- role.healing
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally:
+- text: When Sylas lands his Abduct knock-up, Cocoon as it ends.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

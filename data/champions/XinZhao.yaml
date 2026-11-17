@@ -1,0 +1,22 @@
+champion: XinZhao
+tags:
+- cc.knockup
+- mobility.dash
+- threat.counter_jungle
+as_enemy:
+  watch_out:
+  - text: When Xin Zhao casts Crescent Guard, fight from inside the ring, because it blocks damage from outside.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    roles:
+    - jungle
+  go_for:
+  - text: When Xin Zhao starts Audacious Charge at you, Rappel so he loses his target.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    note: general knowledge; difficulty **disputed**
+    roles:
+    - jungle
+as_ally: []

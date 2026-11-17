@@ -93,7 +93,7 @@ def _tip(row: dict[str, str], roles: list[str] | None = None) -> dict:
     if note := to_note(row["Confidence"]):
         tip["note"] = note
     if roles:
-        tip["roles"] = roles
+        tip["roles"] = list(roles)  # a fresh list, so YAML has no &id anchors
     return tip
 
 
@@ -129,20 +129,22 @@ def main(report: Path, data_dir: Path) -> None:
         print(f"Unknown tags (add them to tags.yaml first): {', '.join(unknown)}")
         sys.exit(1)
 
+    def targets(row: dict[str, str]) -> list[dict]:
+        """A row may name several champions ("Karma, Zyra"); the tip goes to each."""
+        ids = [i.strip() for i in row["ID"].split(",") if i.strip()]
+        missing = [i for i in ids if i not in champions]
+        if missing:
+            print(f"Tips for champions missing from the tag table: {', '.join(missing)}")
+            sys.exit(1)
+        return [champions[i] for i in ids]
+
     for section, roles in (("junglers", ["jungle"]), ("laners", None)):
         for row in tables[section]:
-            champ = champions.setdefault(
-                row["ID"],
-                {
-                    "champion": row["ID"],
-                    "tags": [],
-                    "as_enemy": {"watch_out": [], "go_for": []},
-                    "as_ally": [],
-                },
-            )
-            champ["as_enemy"][row["Kind"]].append(_tip(row, roles))
+            for champ in targets(row):
+                champ["as_enemy"][row["Kind"]].append(_tip(row, roles))
     for row in tables["allies"]:
-        champions[row["ID"]]["as_ally"].append(_tip(row))
+        for champ in targets(row):
+            champ["as_ally"].append(_tip(row))
 
     out = data_dir / "champions"
     out.mkdir(exist_ok=True)

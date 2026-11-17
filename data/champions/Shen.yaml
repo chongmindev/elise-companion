@@ -1,0 +1,12 @@
+champion: Shen
+tags:
+- role.peel
+- role.engage
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally:
+- text: When Shen ults onto you mid-dive, Cocoon after his taunt ends and use his shield to stay under tower longer.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

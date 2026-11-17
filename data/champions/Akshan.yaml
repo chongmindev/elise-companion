@@ -1,0 +1,9 @@
+champion: Akshan
+tags:
+- mobility.dash
+- role.poke
+- role.burst
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

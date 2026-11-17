@@ -1,0 +1,13 @@
+champion: Ahri
+tags:
+- mobility.dash
+- role.burst
+- threat.anti_dive
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally:
+- text: When you gank with Ahri or Syndra, Cocoon first so their skillshot charm or stun can't miss.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

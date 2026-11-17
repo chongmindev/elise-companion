@@ -1,0 +1,9 @@
+champion: Kassadin
+tags:
+- mobility.dash
+- role.burst
+- threat.out_scales
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

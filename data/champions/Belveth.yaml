@@ -1,0 +1,23 @@
+champion: Belveth
+tags:
+- cc.knockup
+- mobility.dash
+- role.healing
+- threat.out_scales
+as_enemy:
+  watch_out:
+  - text: When Bel'Veth's attack-speed stacks are building, force your trades early and stop dueling once they are high.
+    patch: '26.23'
+    verified: false
+    source: https://matchupcoach.gg/matchup/jungle/elise/
+    note: guide
+    roles:
+    - jungle
+  go_for:
+  - text: When Bel'Veth channels Royal Maelstrom, Cocoon her to cut off the channel and its damage reduction.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    roles:
+    - jungle
+as_ally: []

@@ -1,0 +1,38 @@
+champion: Rengar
+tags:
+- cleanse
+- mobility.dash
+- role.burst
+- threat.counter_jungle
+as_enemy:
+  watch_out:
+  - text: When Rengar is at full Ferocity, bait his empowered Battle Roar before you commit Cocoon, because it cleanses the stun.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: 'Mechanic: https://ddragon.leagueoflegends.com/cdn/16.23.1/data/en_US/champion/Rengar.json; tactic: https://www.mobafire.com/league-of-legends/build/s14-14-13-rengar-guide-multiseason-challenger-pusi-guide-in-depth-589480'
+    note: wiki-confirmed (Data Dragon) mechanic; search-snippet tactic
+    roles:
+    - jungle
+  - text: When you path near Rengar, walk the middle of corridors away from brush, and fight at level 3 only after he has thrown Bola Strike.
+    patch: '26.23'
+    verified: false
+    source: https://matchupcoach.gg/matchup/jungle/elise-vs-rengar/
+    note: guide; difficulty **disputed**
+    roles:
+    - jungle
+  - text: When Rengar's ultimate pings on you, drop a control ward at your feet.
+    patch: '26.23'
+    verified: false
+    source: https://matchupcoach.gg/matchup/jungle/elise-vs-rengar/
+    note: guide
+    roles:
+    - jungle
+  go_for:
+  - text: When Rengar leaps out of a bush at you, throw Cocoon at his landing spot.
+    patch: '26.23'
+    verified: false
+    source: older guide snippets
+    roles:
+    - jungle
+as_ally: []

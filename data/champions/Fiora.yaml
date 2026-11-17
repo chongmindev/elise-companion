@@ -1,0 +1,10 @@
+champion: Fiora
+tags:
+- mobility.dash
+- role.healing
+- threat.anti_dive
+- threat.out_scales
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

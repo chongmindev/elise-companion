@@ -1,0 +1,9 @@
+champion: Kled
+tags:
+- cc.hook
+- mobility.dash
+- role.engage
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

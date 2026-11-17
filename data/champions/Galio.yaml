@@ -1,0 +1,15 @@
+champion: Galio
+tags:
+- cc.knockup
+- cc.aoe_engage
+- role.engage
+- role.peel
+- threat.anti_dive
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally:
+- text: When Galio ults onto your gank target, Cocoon as his knock-up and taunt end so the target can't Flash on landing.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

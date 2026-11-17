@@ -1,0 +1,22 @@
+champion: Alistar
+tags:
+- cc.guaranteed
+- cc.knockup
+- cc.aoe_engage
+- cleanse
+- role.engage
+- role.peel
+- role.healing
+as_enemy:
+  watch_out:
+  - text: When Alistar's Unbreakable Will is up, Cocoon his carry instead and dive only after he has used it.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+  go_for: []
+as_ally:
+- text: When you dive with Alistar, let his Headbutt-Pulverize land and tank the tower, Cocoon as the knock-up ends, and Rappel the moment tower aggro switches to you.
+  patch: '26.23'
+  verified: false
+  source: https://www.dodge.gg/en-US/lol/news/elise-build-2026 (dive pattern)
+  note: guide

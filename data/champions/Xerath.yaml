@@ -1,0 +1,8 @@
+champion: Xerath
+tags:
+- role.poke
+- threat.anti_dive
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

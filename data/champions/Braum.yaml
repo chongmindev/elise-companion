@@ -1,0 +1,23 @@
+champion: Braum
+tags:
+- projectile_block
+- cc.aoe_engage
+- role.peel
+- threat.anti_dive
+as_enemy:
+  watch_out:
+  - text: When Braum raises Unbreakable toward you, don't Cocoon into that side, because every projectile is destroyed.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: https://wiki.leagueoflegends.com/en-us/Projectile; https://wiki.leagueoflegends.com/en-us/Braum
+  go_for:
+  - text: When you gank a Braum lane, flank from behind the carry so his shield faces your laner.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+as_ally:
+- text: When Braum has passive stacks on the target, use spider autos and spiderlings to proc the stun, and save Cocoon for after it ends.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

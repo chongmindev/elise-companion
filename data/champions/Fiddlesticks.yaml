@@ -1,0 +1,24 @@
+champion: Fiddlesticks
+tags:
+- cc.guaranteed
+- cc.aoe_engage
+- role.engage
+- role.burst
+- role.healing
+as_enemy:
+  watch_out:
+  - text: When Fiddlesticks latches Bountiful Harvest onto you, walk out of the tether or Cocoon him, because Rappel does not break it.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: https://www.unrankedsmurfs.com/blog/elise-guide; https://wiki.leagueoflegends.com/en-us/Untargetability (tethers persist)
+    roles:
+    - jungle
+  go_for:
+  - text: When Fiddlesticks channels Crowstorm, Cocoon him to cancel it.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    roles:
+    - jungle
+as_ally: []

@@ -1,15 +1,30 @@
 champion: MasterYi
-tags: [mobility.untargetable, threat.out_scales, role.burst]
+tags:
+- mobility.untargetable
+- role.healing
+- threat.out_scales
 as_enemy:
   watch_out:
-    - text: "Alpha Strike makes him untargetable. Cocoon cast into it is wasted."
-      patch: "26.22"
-      verified: false
-      source: "general knowledge"
+  - text: Once Yi hits level 6, stop taking 1v1s and fight him only with a teammate's hard CC chained onto your Cocoon.
+    patch: '26.23'
+    verified: false
+    source: https://matchupcoach.gg/matchup/jungle/elise-vs-master-yi/
+    note: guide; difficulty **disputed**
+    roles:
+    - jungle
   go_for:
-    - text: "Cocoon right after Alpha Strike ends. His escape is on cooldown."
-      priority: high
-      patch: "26.22"
-      verified: false
-      source: "general knowledge"
+  - text: When Yi casts Alpha Strike, wait it out and throw Cocoon at the spot he reappears, before his double-strike passive stacks.
+    patch: '26.23'
+    verified: false
+    source: https://www.aussyelo.com/guides/elise-guide; https://matchupcoach.gg/matchup/jungle/elise-vs-master-yi/
+    note: guide
+    roles:
+    - jungle
+  - text: When Yi channels Meditate, Cocoon him to cancel the heal.
+    patch: '26.23'
+    verified: false
+    source: https://matchupcoach.gg/matchup/jungle/elise-vs-master-yi/
+    note: guide
+    roles:
+    - jungle
 as_ally: []

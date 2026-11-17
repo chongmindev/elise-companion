@@ -1,0 +1,22 @@
+champion: Briar
+tags:
+- cc.guaranteed
+- mobility.dash
+- role.engage
+- role.healing
+as_enemy:
+  watch_out:
+  - text: When Briar starts Blood Frenzy, back off or Rappel so her forced attacks hit a spiderling, then Cocoon her as it ends.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    roles:
+    - jungle
+  go_for:
+  - text: When Briar charges Chilling Scream, Cocoon her to interrupt it.
+    patch: '26.23'
+    verified: false
+    source: general knowledge (check vs current kit)
+    roles:
+    - jungle
+as_ally: []

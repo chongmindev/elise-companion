@@ -1,0 +1,10 @@
+champion: Kalista
+tags:
+- cc.knockup
+- mobility.dash
+- role.engage
+- role.peel
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

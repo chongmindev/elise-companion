@@ -1,0 +1,10 @@
+champion: Rammus
+tags:
+- cc.guaranteed
+- cc.knockup
+- role.engage
+- threat.anti_dive
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

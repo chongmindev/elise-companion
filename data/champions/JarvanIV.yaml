@@ -1,0 +1,24 @@
+champion: JarvanIV
+tags:
+- cc.knockup
+- cc.aoe_engage
+- mobility.dash
+- role.engage
+- threat.counter_jungle
+as_enemy:
+  watch_out:
+  - text: When Jarvan IV lines up his flag-and-Q combo, Rappel to dodge the knock-up.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    roles:
+    - jungle
+  - text: When Cataclysm traps you, try Rappelling onto an enemy to drop behind them, but test in practice tool whether this crosses the wall first.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    note: general knowledge (**unverified**)
+    roles:
+    - jungle
+  go_for: []
+as_ally: []

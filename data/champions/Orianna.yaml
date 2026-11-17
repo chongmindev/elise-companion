@@ -1,0 +1,15 @@
+champion: Orianna
+tags:
+- cc.aoe_engage
+- role.peel
+- role.poke
+- threat.anti_dive
+- threat.out_scales
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally:
+- text: When you plan a dive with Orianna, ask her to put her ball on you, then Cocoon whoever her Shockwave misses.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

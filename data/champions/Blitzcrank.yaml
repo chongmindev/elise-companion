@@ -1,0 +1,13 @@
+champion: Blitzcrank
+tags:
+- cc.hook
+- cc.knockup
+- role.engage
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally:
+- text: When Blitzcrank grabs someone, let the pull and Power Fist play out, then Cocoon the target as it lands.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

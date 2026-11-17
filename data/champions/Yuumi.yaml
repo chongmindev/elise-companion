@@ -1,0 +1,9 @@
+champion: Yuumi
+tags:
+- mobility.untargetable
+- role.healing
+- role.peel
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

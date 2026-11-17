@@ -1,0 +1,24 @@
+champion: Nidalee
+tags:
+- mobility.dash
+- role.poke
+- role.healing
+- threat.counter_jungle
+as_enemy:
+  watch_out:
+  - text: When Nidalee stands behind her camp, hold Cocoon, because the monster in front takes the stun.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: https://wiki.leagueoflegends.com/en-us/Elise (first enemy hit)
+    note: wiki-confirmed rule
+    roles:
+    - jungle
+  go_for:
+  - text: When Nidalee Pounces in cougar form, Cocoon the end of the leap, because the distance is fixed.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    roles:
+    - jungle
+as_ally: []

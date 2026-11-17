@@ -1,0 +1,10 @@
+champion: KSante
+tags:
+- cc.hook
+- mobility.dash
+- role.engage
+- role.peel
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

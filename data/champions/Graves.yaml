@@ -1,0 +1,29 @@
+champion: Graves
+tags:
+- mobility.dash
+- role.burst
+- threat.counter_jungle
+as_enemy:
+  watch_out:
+  - text: When you plan a level 2–3 invade, skip Graves's jungle, because he either wins the fight or outruns you.
+    patch: '26.23'
+    verified: false
+    source: Mobafire snippet (blocked)
+    note: search-snippet; **disputed**
+    roles:
+    - jungle
+  - text: When Graves drops Smoke Screen on you, back off instead of Rappelling blind.
+    patch: '26.23'
+    verified: false
+    source: Mobafire snippet (blocked)
+    note: search-snippet
+    roles:
+    - jungle
+  go_for:
+  - text: When you duel Graves, keep your spiderlings between you and him so they soak his shotgun blasts.
+    patch: '26.23'
+    verified: false
+    source: snippet; general knowledge
+    roles:
+    - jungle
+as_ally: []

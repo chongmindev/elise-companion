@@ -1,0 +1,24 @@
+champion: Diana
+tags:
+- cc.hook
+- cc.aoe_engage
+- mobility.dash
+- role.engage
+- role.burst
+as_enemy:
+  watch_out:
+  - text: When you think about escaping Diana with Rappel, don't count on it, because Lunar Rush follows you, so win the early 1v1 instead.
+    patch: '26.23'
+    verified: false
+    source: https://www.aussyelo.com/guides/elise-guide
+    note: guide
+    roles:
+    - jungle
+  go_for:
+  - text: When Diana has spent Lunar Rush, throw Cocoon.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    roles:
+    - jungle
+as_ally: []

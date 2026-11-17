@@ -1,0 +1,9 @@
+champion: Sona
+tags:
+- cc.aoe_engage
+- role.healing
+- role.poke
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

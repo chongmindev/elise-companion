@@ -1,0 +1,18 @@
+champion: Fizz
+tags:
+- mobility.untargetable
+- mobility.dash
+- role.burst
+as_enemy:
+  watch_out:
+  - text: When Fizz has Playful/Trickster up, hold Cocoon and Venomous Bite, because he dodges both and cancels Bite.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: https://wiki.leagueoflegends.com/en-us/Untargetability; https://wiki.leagueoflegends.com/en-us/Elise
+  go_for:
+  - text: When Fizz lands from Playful/Trickster, Cocoon his landing spot.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+as_ally: []

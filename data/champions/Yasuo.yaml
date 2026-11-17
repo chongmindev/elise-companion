@@ -1,0 +1,20 @@
+champion: Yasuo
+tags:
+- projectile_block
+- cc.knockup
+- cc.aoe_engage
+- mobility.dash
+- threat.out_scales
+as_enemy:
+  watch_out:
+  - text: When Yasuo has Wind Wall up, bait it with Neurotoxin or spider pressure before throwing Cocoon.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: https://wiki.leagueoflegends.com/en-us/Projectile
+  go_for:
+  - text: When Yasuo has just walled your laner's skillshot, or you Rappel down behind him, throw Cocoon from the side the wall isn't facing.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+as_ally: []

@@ -1,0 +1,18 @@
+champion: Vladimir
+tags:
+- mobility.untargetable
+- role.healing
+- threat.out_scales
+as_enemy:
+  watch_out:
+  - text: When Vladimir has Sanguine Pool up, hold Cocoon, because the pool makes it pass through.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: https://wiki.leagueoflegends.com/en-us/Untargetability
+  go_for:
+  - text: When Vladimir's pool is ending, Cocoon the spot where he resurfaces.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+as_ally: []

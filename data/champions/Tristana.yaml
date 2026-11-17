@@ -1,0 +1,10 @@
+champion: Tristana
+tags:
+- cc.guaranteed
+- mobility.dash
+- threat.out_scales
+- threat.anti_dive
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

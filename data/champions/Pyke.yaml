@@ -1,0 +1,10 @@
+champion: Pyke
+tags:
+- cc.hook
+- mobility.dash
+- role.engage
+- role.burst
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

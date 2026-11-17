@@ -1,0 +1,18 @@
+champion: Skarner
+tags:
+- cc.guaranteed
+- cc.hook
+- role.engage
+- role.peel
+as_enemy:
+  watch_out:
+  - text: When Skarner charges at you with Ixtal's Impact, move away from walls, because the charge stuns on terrain impact.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: https://ddragon.leagueoflegends.com/cdn/16.23.1/data/en_US/champion/Skarner.json (2024 rework kit)
+    note: wiki-confirmed (Data Dragon); whether Cocoon stops the charge is untested
+    roles:
+    - jungle
+  go_for: []
+as_ally: []

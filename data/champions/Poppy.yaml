@@ -1,0 +1,24 @@
+champion: Poppy
+tags:
+- cc.knockup
+- role.peel
+- threat.anti_dive
+as_enemy:
+  watch_out:
+  - text: When Poppy has Steadfast Presence up, don't engage with Venomous Bite, because the dash gets stopped and grounded.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: https://wiki.leagueoflegends.com/en-us/Poppy
+  go_for:
+  - text: When Poppy's W is up, engage with Rappel plus Cocoon instead, and Bite only after the aura ends.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: https://wiki.leagueoflegends.com/en-us/Poppy (untargetable doesn't trigger W)
+    note: wiki-confirmed rule; Rappel-into-Poppy untested in game
+as_ally:
+- text: When you gank with Poppy or Ornn, Cocoon first so their wall stun or knock-up follows.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

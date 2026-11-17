@@ -1,0 +1,21 @@
+champion: Karthus
+tags:
+- role.poke
+- threat.out_scales
+as_enemy:
+  watch_out:
+  - text: When Karthus casts Requiem and you are low, Rappel so you are airborne when it resolves.
+    patch: '26.23'
+    verified: false
+    source: https://www.unrankedsmurfs.com/blog/elise-guide
+    note: '**disputed**: the guide says it dodges, while the anti-Elise notes list Requiem as a likely non-dodge (unconfirmed)'
+    roles:
+    - jungle
+  go_for:
+  - text: At levels 2–3, invade Karthus, because his early duel is weak.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    roles:
+    - jungle
+as_ally: []

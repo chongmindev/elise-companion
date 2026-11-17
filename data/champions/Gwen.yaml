@@ -1,0 +1,15 @@
+champion: Gwen
+tags:
+- mobility.untargetable
+- mobility.dash
+- role.healing
+- threat.out_scales
+as_enemy:
+  watch_out:
+  - text: When Gwen stands in Hallowed Mist, don't throw Cocoon from outside it, because the mist pops projectiles entering it.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: https://wiki.leagueoflegends.com/en-us/Untargetability
+  go_for: []
+as_ally: []

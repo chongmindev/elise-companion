@@ -1,0 +1,8 @@
+champion: Trundle
+tags:
+- role.healing
+- threat.counter_jungle
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

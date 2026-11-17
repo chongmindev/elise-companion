@@ -1,0 +1,23 @@
+champion: Malzahar
+tags:
+- cc.guaranteed
+- threat.anti_dive
+as_enemy:
+  watch_out:
+  - text: When Malzahar walks into Nether Grasp range of you, Rappel pre-emptively, because you cannot Rappel once suppressed.
+    patch: '26.23'
+    verified: false
+    source: https://wiki.leagueoflegends.com/en-us/Elise
+    note: general knowledge (suppression blocks casting)
+  - text: When their summons stand between you and the target, angle Cocoon around them, because a pet in front absorbs it.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+    note: general knowledge (**unconfirmed**)
+  go_for:
+  - text: When Void Shift is up, pop it with Neurotoxin or Volatile Spiderling before you Cocoon, because Cocoon deals no damage and its stun is simply negated.
+    patch: '26.23'
+    verified: false
+    priority: high
+    source: https://wiki.leagueoflegends.com/en-us/Malzahar
+as_ally: []

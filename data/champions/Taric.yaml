@@ -1,0 +1,13 @@
+champion: Taric
+tags:
+- stasis
+- role.peel
+- threat.anti_dive
+as_enemy:
+  watch_out:
+  - text: When their death-denying or stasis ultimate is up, don't Rappel in for the kill, and track the cooldown and dive after.
+    patch: '26.23'
+    verified: false
+    source: general knowledge
+  go_for: []
+as_ally: []

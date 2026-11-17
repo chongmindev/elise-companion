@@ -1,0 +1,8 @@
+champion: Soraka
+tags:
+- role.healing
+- threat.anti_dive
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally: []

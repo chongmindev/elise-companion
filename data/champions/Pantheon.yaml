@@ -1,0 +1,14 @@
+champion: Pantheon
+tags:
+- cc.guaranteed
+- mobility.dash
+- role.burst
+- role.engage
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally:
+- text: When you gank with Pantheon, Cocoon first and let his Shield Vault stun land as yours ends.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

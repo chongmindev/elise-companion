@@ -1,0 +1,15 @@
+champion: Rell
+tags:
+- cc.knockup
+- cc.hook
+- cc.aoe_engage
+- role.engage
+- threat.anti_dive
+as_enemy:
+  watch_out: []
+  go_for: []
+as_ally:
+- text: When Rell crashes in with her W, let her tank the tower and stun the target, then Cocoon as her stun ends.
+  patch: '26.23'
+  verified: false
+  source: general knowledge
