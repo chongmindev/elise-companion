@@ -57,7 +57,7 @@ src/
 scripts/            # one-off jobs (refresh patch data, rebuild stats)
 tests/
 ```
-Tech stack is **TBD**. Ask the user before choosing one. Don't scaffold a framework without asking.
+**Tech stack** (decided 2026-11-17, see `docs/superpowers/specs/2026-11-17-tech-stack-design.md`): Python 3.12 + uv, FastAPI on localhost, Jinja2 templates + htmx (vendored, no npm/JS build), PyYAML + pydantic for content, httpx for ingest with on-disk cache, pandas for stats, pytest, ruff. Keep `src/engine` free of web code. Ask the user before adding a new framework or language.
 
 ---
 
