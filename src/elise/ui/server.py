@@ -38,7 +38,8 @@ def main() -> None:
 
     try:
         dd = DataDragon(httpx.Client(timeout=10), paths.cache_dir())
-        names = dd.champion_names(dd.latest_version())
+        version = dd.latest_version()
+        names = dd.champion_names(version)
         _warn_unknown_champion_files(content, names)
     except IngestError as e:
         print(
@@ -47,5 +48,14 @@ def main() -> None:
             file=sys.stderr,
         )
         names = {cid: cid for cid in content.champions} | {"Elise": "Elise"}
+        version = None
 
-    uvicorn.run(create_app(content, names), host="127.0.0.1", port=8000)
+    korean_names: dict[str, str] = {}
+    if version is not None:
+        try:
+            korean_names = dd.champion_names(version, "ko_KR")
+        except IngestError as e:
+            print(f"Warning: Korean champion names unavailable ({e}). "
+                  "English names still work.", file=sys.stderr)
+
+    uvicorn.run(create_app(content, names, korean_names), host="127.0.0.1", port=8000)

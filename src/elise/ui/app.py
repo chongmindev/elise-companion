@@ -16,10 +16,16 @@ ALLY_FIELDS = [f"ally{i}" for i in range(1, 5)]
 ENEMY_FIELDS = [f"enemy{i}" for i in range(1, 6)]
 
 
-def create_app(content: Content, names: dict[str, str]) -> FastAPI:
+def create_app(
+    content: Content, names: dict[str, str], korean_names: dict[str, str] | None = None
+) -> FastAPI:
+    """`names` are English display names (shown in the page); `korean_names` are also
+    accepted as input."""
+    korean_names = korean_names or {}
     app = FastAPI(title="Elise Companion")
     app.state.content = content
     app.state.names = names
+    app.state.korean_names = korean_names
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
     templates = Jinja2Templates(directory=HERE / "templates")
 
@@ -43,7 +49,7 @@ def create_app(content: Content, names: dict[str, str]) -> FastAPI:
             raw = str(form.get(field, ""))
             label = f"{field[:-1]} {field[-1]}"
             try:
-                resolved[field] = resolve_champion(raw, names)
+                resolved[field] = resolve_champion(raw, names, korean_names)
             except UnknownChampion:
                 if not raw.strip():
                     return error(f"Fill in every box ({label} is empty).")

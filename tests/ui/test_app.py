@@ -106,8 +106,46 @@ def test_main_warns_on_non_ddragon_champion_file(tmp_path, monkeypatch, capsys):
     (tmp_path / "champions" / "Wukong.yaml").write_text("champion: Wukong\ntags: []\n")
     monkeypatch.setenv("ELISE_DATA_DIR", str(tmp_path))
     monkeypatch.setattr(server.DataDragon, "latest_version", lambda self: "26.22.1")
-    monkeypatch.setattr(server.DataDragon, "champion_names", lambda self, v: NAMES)
+    monkeypatch.setattr(server.DataDragon, "champion_names", lambda self, v, locale="en_US": NAMES)
     monkeypatch.setattr(server.uvicorn, "run", lambda app, **kw: None)
     server.main()
     err = capsys.readouterr().err
     assert "Wukong.yaml" in err and "MonkeyKing" in err
+
+
+KO = {"MasterYi": "마스터 이", "MonkeyKing": "오공", "Kaisa": "카이사", "Elise": "엘리스",
+      "Leona": "레오나", "Ahri": "아리", "Jinx": "징크스", "Darius": "다리우스",
+      "Thresh": "쓰레쉬", "Syndra": "신드라", "Garen": "가렌"}
+
+
+def test_plan_accepts_korean_names():
+    app = create_app(load_content(paths.data_dir()), NAMES, KO)
+    data = {**LINEUP, "enemy1": "마스터 이", "enemy5": "오공", "ally1": "레오나"}
+    r = TestClient(app).post("/plan", data=data)
+    assert r.status_code == 200 and "Alpha Strike" in r.text
+
+
+def test_main_loads_korean_names(monkeypatch):
+    captured = {}
+    monkeypatch.setattr(server.DataDragon, "latest_version", lambda self: "26.22.1")
+    monkeypatch.setattr(server.DataDragon, "champion_names",
+                        lambda self, v, locale="en_US": KO if locale == "ko_KR" else NAMES)
+    monkeypatch.setattr(server.uvicorn, "run", lambda app, **kw: captured.update(app=app))
+    server.main()
+    r = TestClient(captured["app"]).post("/plan", data={**LINEUP, "enemy1": "마스터 이"})
+    assert "Alpha Strike" in r.text
+
+
+def test_main_korean_fetch_failure_keeps_english(monkeypatch, capsys):
+    def names(self, v, locale="en_US"):
+        if locale == "ko_KR":
+            raise IngestError("ko down")
+        return NAMES
+
+    captured = {}
+    monkeypatch.setattr(server.DataDragon, "latest_version", lambda self: "26.22.1")
+    monkeypatch.setattr(server.DataDragon, "champion_names", names)
+    monkeypatch.setattr(server.uvicorn, "run", lambda app, **kw: captured.update(app=app))
+    server.main()
+    assert TestClient(captured["app"]).post("/plan", data=LINEUP).status_code == 200
+    assert "korean" in capsys.readouterr().err.lower()

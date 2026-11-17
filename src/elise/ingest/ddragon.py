@@ -72,16 +72,17 @@ class DataDragon:
                 raise
             return _parse_versions(data)
 
-    def champion_names(self, version: str) -> dict[str, str]:
-        """{Data Dragon ID: display name}. Cached per version; a valid cache is never re-fetched."""
-        cached = self.root / version / "champion.json"
+    def champion_names(self, version: str, locale: str = "en_US") -> dict[str, str]:
+        """{Data Dragon ID: display name in `locale`} (e.g. "ko_KR" for Korean).
+        Cached per version and locale; a valid cache is never re-fetched."""
+        cached = self.root / version / locale / "champion.json"
         data = self._read(cached)
         if data is not None:
             try:
                 return _parse_champions(data)
             except IngestError:
                 pass  # corrupt cache: fetch again
-        data = self._get_json(f"{BASE}/cdn/{version}/data/en_US/champion.json")
+        data = self._get_json(f"{BASE}/cdn/{version}/data/{locale}/champion.json")
         names = _parse_champions(data)
         self._write(cached, data)
         return names

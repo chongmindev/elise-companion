@@ -28,7 +28,7 @@ def test_champion_names_parses_and_caches(tmp_path):
     assert reqs == ["https://ddragon.leagueoflegends.com/cdn/26.22.1/data/en_US/champion.json"]
     assert dd.champion_names("26.22.1") == names
     assert len(reqs) == 1
-    assert (tmp_path / "ddragon" / "26.22.1" / "champion.json").exists()
+    assert (tmp_path / "ddragon" / "26.22.1" / "en_US" / "champion.json").exists()
 
 
 def test_cached_version_never_refetched(tmp_path):
@@ -64,7 +64,7 @@ def test_http_error_is_ingest_error(tmp_path):
 
 
 def test_truncated_champion_cache_is_refetched(tmp_path):
-    cached = tmp_path / "ddragon" / "26.22.1" / "champion.json"
+    cached = tmp_path / "ddragon" / "26.22.1" / "en_US" / "champion.json"
     cached.parent.mkdir(parents=True)
     cached.write_text('{"data": {"Monk')
     reqs: list[str] = []
@@ -73,7 +73,7 @@ def test_truncated_champion_cache_is_refetched(tmp_path):
 
 
 def test_truncated_champion_cache_offline_is_ingest_error(tmp_path):
-    cached = tmp_path / "ddragon" / "26.22.1" / "champion.json"
+    cached = tmp_path / "ddragon" / "26.22.1" / "en_US" / "champion.json"
     cached.parent.mkdir(parents=True)
     cached.write_text('{"data": {"Monk')
     with pytest.raises(IngestError):
@@ -98,4 +98,21 @@ def test_unexpected_champion_shape_is_ingest_error_and_not_cached(tmp_path):
     client = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, json={})))
     with pytest.raises(IngestError):
         DataDragon(client, tmp_path).champion_names("26.22.1")
-    assert not (tmp_path / "ddragon" / "26.22.1" / "champion.json").exists()
+    assert not (tmp_path / "ddragon" / "26.22.1" / "en_US" / "champion.json").exists()
+
+
+def test_korean_names_fetched_and_cached_separately(tmp_path):
+    ko = {"data": {"MonkeyKing": {"id": "MonkeyKing", "name": "오공"}}}
+    reqs: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        reqs.append(str(request.url))
+        return httpx.Response(200, json=ko if "/ko_KR/" in request.url.path else CHAMPS)
+
+    dd = DataDragon(httpx.Client(transport=httpx.MockTransport(handler)), tmp_path)
+    assert dd.champion_names("26.22.1", "ko_KR") == {"MonkeyKing": "오공"}
+    assert dd.champion_names("26.22.1")["MonkeyKing"] == "Wukong"
+    assert reqs[0] == "https://ddragon.leagueoflegends.com/cdn/26.22.1/data/ko_KR/champion.json"
+    assert dd.champion_names("26.22.1", "ko_KR") == {"MonkeyKing": "오공"}
+    assert len(reqs) == 2
+    assert (tmp_path / "ddragon" / "26.22.1" / "ko_KR" / "champion.json").exists()
