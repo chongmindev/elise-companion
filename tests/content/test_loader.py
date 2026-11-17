@@ -10,10 +10,24 @@ from elise.content.models import ContentError
 TIP = {"text": "Cocoon after X.", "patch": "26.22", "verified": False}
 
 
-def make_data(tmp_path: Path, champions: dict[str, str | dict], tags: dict | None = None) -> Path:
+TAGS = {
+    "role.burst": {"label": "Burst", "gloss": "Kills quickly"},
+    "cc.hook": {"label": "Hook", "gloss": "Pulls a target"},
+}
+
+
+def make_data(
+    tmp_path: Path,
+    champions: dict[str, str | dict],
+    tags: dict | None = None,
+    tag_tips: list | str | None = None,
+) -> Path:
     d = tmp_path / "data"
     (d / "champions").mkdir(parents=True)
-    (d / "tags.yaml").write_text(yaml.safe_dump(tags or {"role.burst": "Burst"}))
+    (d / "tags.yaml").write_text(yaml.safe_dump(tags or TAGS, allow_unicode=True))
+    if tag_tips is not None:
+        text = tag_tips if isinstance(tag_tips, str) else yaml.safe_dump(tag_tips)
+        (d / "tag_tips.yaml").write_text(text)
     for name, body in champions.items():
         text = body if isinstance(body, str) else yaml.safe_dump(body)
         (d / "champions" / f"{name}.yaml").write_text(text)
@@ -93,3 +107,79 @@ def test_non_utf8_file_names_file(tmp_path):
     with pytest.raises(ContentError) as e:
         load_content(d)
     assert "Zed.yaml" in str(e.value) and "UTF-8" in str(e.value)
+
+
+TAG_TIP = {"tags": ["role.burst"], "side": "enemy", "kind": "watch_out", "text": "Do X.",
+           "patch": "26.23", "verified": False, "source": "general knowledge"}
+
+
+def test_repo_tags_have_label_and_gloss():
+    c = load_content(paths.data_dir())
+    assert all(t.label and t.gloss for t in c.tags.values())
+    assert "projectile_block" in c.tags
+    assert c.tags["cc.guaranteed"].label == "확정 CC"
+
+
+def test_tip_optional_fields(tmp_path):
+    tip = {**TIP, "source": "https://x", "note": "disputed: y", "roles": ["jungle"]}
+    c = load_content(make_data(tmp_path, {"Zed": champ(tip=tip)}))
+    t = c.champions["Zed"].as_enemy.watch_out[0]
+    assert (t.source, t.note, t.roles) == ("https://x", "disputed: y", ["jungle"])
+
+
+def test_tip_bad_role_rejected(tmp_path):
+    d = make_data(tmp_path, {"Zed": champ(tip={**TIP, "roles": ["adc"]})})
+    with pytest.raises(ContentError) as e:
+        load_content(d)
+    assert "Zed.yaml" in str(e.value)
+
+
+def test_tag_tips_load(tmp_path):
+    c = load_content(make_data(tmp_path, {}, tag_tips=[TAG_TIP]))
+    assert c.tag_tips[0].tags == ["role.burst"]
+
+
+def test_tag_tips_file_optional(tmp_path):
+    assert load_content(make_data(tmp_path, {})).tag_tips == []
+
+
+def test_tag_tip_unknown_tag(tmp_path):
+    d = make_data(tmp_path, {}, tag_tips=[{**TAG_TIP, "tags": ["cc.nope"]}])
+    with pytest.raises(ContentError) as e:
+        load_content(d)
+    assert "tag_tips.yaml" in str(e.value) and "cc.nope" in str(e.value)
+
+
+def test_tag_tip_ally_must_be_tip(tmp_path):
+    d = make_data(tmp_path, {}, tag_tips=[{**TAG_TIP, "side": "ally"}])
+    with pytest.raises(ContentError) as e:
+        load_content(d)
+    assert "tag_tips.yaml" in str(e.value)
+
+
+def test_tag_tip_enemy_cannot_be_tip(tmp_path):
+    d = make_data(tmp_path, {}, tag_tips=[{**TAG_TIP, "kind": "tip"}])
+    with pytest.raises(ContentError):
+        load_content(d)
+
+
+def test_tag_tip_requires_source(tmp_path):
+    entry = {k: v for k, v in TAG_TIP.items() if k != "source"}
+    d = make_data(tmp_path, {}, tag_tips=[entry])
+    with pytest.raises(ContentError) as e:
+        load_content(d)
+    assert "source" in str(e.value)
+
+
+def test_tag_tips_must_be_a_list(tmp_path):
+    d = make_data(tmp_path, {}, tag_tips="a: 1")
+    with pytest.raises(ContentError) as e:
+        load_content(d)
+    assert "tag_tips.yaml" in str(e.value)
+
+
+def test_old_string_tag_format_rejected(tmp_path):
+    d = make_data(tmp_path, {}, tags={"role.burst": "Burst"})
+    with pytest.raises(ContentError) as e:
+        load_content(d)
+    assert "tags.yaml" in str(e.value)

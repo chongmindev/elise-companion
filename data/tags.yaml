@@ -1,17 +1,65 @@
-# Shared tag vocabulary. Key = tag, value = English gloss.
-cc.guaranteed: "확정 CC — point-and-click or near-certain hard CC (e.g. Annie's stun, Lulu's polymorph)"
-cc.knockup: "Knock-up crowd control"
-cc.hook: "Hook / pull that drags a target"
-cc.aoe_engage: "Area crowd control that starts a teamfight"
-mobility.untargetable: "Can become untargetable (e.g. Master Yi's Alpha Strike, Fizz's Playful/Trickster)"
-spellshield: "Has a spell shield that can block Cocoon"
-cleanse: "Can remove crowd control from themselves"
-tenacity_high: "Unusually high tenacity; CC lasts shorter"
-role.engage: "Starts fights"
-role.peel: "Protects carries"
-role.burst: "Kills quickly with burst damage"
-role.poke: "Damages from long range before fights"
-role.healing: "Heals self or allies significantly (Grievous Wounds target)"
-threat.counter_jungle: "Likely to invade (카정) Elise's jungle"
-threat.anti_dive: "Punishes Elise diving in"
-threat.out_scales: "Gets stronger than Elise as the game goes long"
+# Shared tag vocabulary. Key = tag; label = short text shown on the page ("via <label>");
+# gloss = English explanation.
+cc.guaranteed:
+  label: "확정 CC"
+  gloss: "Point-and-click or near-certain hard CC (e.g. Annie's stun, Lulu's polymorph)"
+cc.knockup:
+  label: "Knock-up"
+  gloss: "Knock-up crowd control (ignores tenacity; Cleanse can't remove it)"
+cc.hook:
+  label: "Hook / pull"
+  gloss: "Hook or pull that drags a target"
+cc.aoe_engage:
+  label: "Area engage"
+  gloss: "Area crowd control that starts a teamfight"
+mobility.untargetable:
+  label: "Untargetable"
+  gloss: "Can become untargetable (e.g. Master Yi's Alpha Strike, Fizz's Playful/Trickster), making Cocoon miss"
+mobility.dash:
+  label: "Dash"
+  gloss: "Has a low-cooldown dash or blink that can sidestep Cocoon"
+projectile_block:
+  label: "Blocks Cocoon"
+  gloss: "Can block or destroy projectiles such as Cocoon (e.g. Yasuo's Wind Wall, Braum's Unbreakable, Samira's Blade Whirl, Mel's Rebuttal)"
+spellshield:
+  label: "Spell shield"
+  gloss: "Blocks or negates Cocoon's stun: spell shields (Sivir E, Nocturne W, Banshee's Veil) and CC-immunity shields (Morgana E, Malzahar passive)"
+stasis:
+  label: "Stasis"
+  gloss: "Can put themselves in stasis or invulnerability (e.g. Zhonya's-style, Bard R, Kayle R), wasting Elise's combo; Cleanse can't remove stasis"
+threat.cheat_death:
+  label: "Cheats death"
+  gloss: "Has an ultimate that stops them dying for a while (e.g. Kindred R, Tryndamere R, Zilean R)"
+stealth:
+  label: "Stealth"
+  gloss: "Can go invisible; Cocoon's true sight keeps a stunned stealthed target visible"
+cleanse:
+  label: "Cleanse"
+  gloss: "Can remove crowd control from themselves"
+tenacity_high:
+  label: "Tenacity"
+  gloss: "Unusually high tenacity; CC lasts shorter"
+role.engage:
+  label: "Engage"
+  gloss: "Starts fights"
+role.peel:
+  label: "Peel"
+  gloss: "Protects carries"
+role.burst:
+  label: "Burst"
+  gloss: "Kills quickly with burst damage"
+role.poke:
+  label: "Poke"
+  gloss: "Damages from long range before fights"
+role.healing:
+  label: "Healing"
+  gloss: "Heals self or allies significantly (Grievous Wounds target)"
+threat.counter_jungle:
+  label: "Invader (카정)"
+  gloss: "Likely to invade (카정) Elise's jungle"
+threat.anti_dive:
+  label: "Anti-dive"
+  gloss: "Punishes Elise diving in"
+threat.out_scales:
+  label: "Out-scales"
+  gloss: "Gets stronger than Elise as the game goes long"

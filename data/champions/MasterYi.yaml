@@ -5,9 +5,11 @@ as_enemy:
     - text: "Alpha Strike makes him untargetable. Cocoon cast into it is wasted."
       patch: "26.22"
       verified: false
+      source: "general knowledge"
   go_for:
     - text: "Cocoon right after Alpha Strike ends. His escape is on cooldown."
       priority: high
       patch: "26.22"
       verified: false
+      source: "general knowledge"
 as_ally: []

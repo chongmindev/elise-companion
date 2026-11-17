@@ -4,9 +4,9 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel, TypeAdapter, ValidationError
 
-from elise.content.models import ChampionFile, Content, ContentError, Trick
+from elise.content.models import ChampionFile, Content, ContentError, TagInfo, TagTip, Trick
 
 
 def _read_yaml(path: Path) -> Any:
@@ -23,8 +23,12 @@ def _read_yaml(path: Path) -> Any:
 
 
 def _validate[M: BaseModel](model: type[M], path: Path) -> M:
+    return _validate_as(TypeAdapter(model), path)
+
+
+def _validate_as(adapter: TypeAdapter, path: Path) -> Any:
     try:
-        return model.model_validate(_read_yaml(path))
+        return adapter.validate_python(_read_yaml(path))
     except ValidationError as e:
         problems = "; ".join(
             f"{'.'.join(str(p) for p in err['loc']) or '(file)'}: {err['msg']}"
@@ -39,9 +43,7 @@ def _yaml_files(directory: Path) -> list[Path]:
 
 def load_content(data_dir: Path) -> Content:
     tags_path = data_dir / "tags.yaml"
-    tags = _read_yaml(tags_path)
-    if not isinstance(tags, dict) or not all(isinstance(v, str) for v in tags.values()):
-        raise ContentError(tags_path, "must be a mapping of tag: English gloss")
+    tags = _validate_as(TypeAdapter(dict[str, TagInfo]), tags_path)
 
     champions: dict[str, ChampionFile] = {}
     for path in _yaml_files(data_dir / "champions"):
@@ -56,4 +58,12 @@ def load_content(data_dir: Path) -> Content:
         champions[champ.champion] = champ
 
     tricks = [_validate(Trick, path) for path in _yaml_files(data_dir / "tricks")]
-    return Content(tags=tags, champions=champions, tricks=tricks)
+
+    tag_tips_path = data_dir / "tag_tips.yaml"
+    tag_tips: list[TagTip] = []
+    if tag_tips_path.exists():
+        tag_tips = _validate_as(TypeAdapter(list[TagTip]), tag_tips_path) or []
+        unknown = sorted({t for tip in tag_tips for t in tip.tags if t not in tags})
+        if unknown:
+            raise ContentError(tag_tips_path, f"unknown tags {unknown}; add them to tags.yaml first")
+    return Content(tags=tags, champions=champions, tricks=tricks, tag_tips=tag_tips)

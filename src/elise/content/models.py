@@ -3,9 +3,11 @@
 from pathlib import Path
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 Patch = Annotated[str, Field(pattern=r"^\d+\.\d+$")]
+Role = Literal["top", "jungle", "mid", "bot", "support"]
+Priority = Literal["high", "normal", "low"]
 
 
 class _Strict(BaseModel):
@@ -16,7 +18,36 @@ class Tip(_Strict):
     text: str
     patch: Patch
     verified: bool
-    priority: Literal["high", "normal", "low"] = "normal"
+    priority: Priority = "normal"
+    source: str | None = None
+    note: str | None = None
+    roles: list[Role] | None = None
+
+
+class TagTip(_Strict):
+    """A tip written once for a tag; applies to every champion with any of `tags`."""
+
+    tags: Annotated[list[str], Field(min_length=1)]
+    side: Literal["ally", "enemy"]
+    kind: Literal["tip", "watch_out", "go_for"]
+    text: str
+    patch: Patch
+    verified: bool
+    source: str
+    note: str | None = None
+    priority: Priority = "normal"
+    roles: list[Role] | None = None
+
+    @model_validator(mode="after")
+    def _side_matches_kind(self) -> "TagTip":
+        if (self.side == "ally") != (self.kind == "tip"):
+            raise ValueError("ally tips use kind 'tip'; enemy tips use 'watch_out' or 'go_for'")
+        return self
+
+
+class TagInfo(_Strict):
+    label: str
+    gloss: str
 
 
 class EnemyTips(_Strict):
@@ -43,9 +74,10 @@ class Trick(_Strict):
 
 
 class Content(_Strict):
-    tags: dict[str, str]
+    tags: dict[str, TagInfo]
     champions: dict[str, ChampionFile]
     tricks: list[Trick]
+    tag_tips: list[TagTip] = []
 
 
 class ContentError(Exception):

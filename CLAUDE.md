@@ -71,19 +71,32 @@ tests/
 ## Tag system (how synergy and matchup logic works)
 Every champion file declares **tags**, and the engine matches tips through them. That way a tip like "wait for 확정 CC, then Cocoon" applies to every champion that has the right tag, and nobody has to write it 160 times.
 
-Examples of tags in `data/tags.yaml`:
-- `cc.guaranteed`: 확정 CC, meaning point-and-click or near-certain hard CC (for example, Annie's stunning ability, Lulu's polymorph)
-- `cc.knockup`, `cc.hook`, `cc.aoe_engage`
-- `mobility.untargetable`: Master Yi's Alpha Strike, Fizz's Playful/Trickster, and so on
-- `spellshield`, `cleanse`, `tenacity_high`
-- `role.engage`, `role.peel`, `role.burst`, `role.poke`
-- `threat.counter_jungle`, `threat.anti_dive`, `threat.out_scales`
+Each tag in `data/tags.yaml` has a short `label` (shown on the page as "via <label>") and an English `gloss`:
+```yaml
+cc.guaranteed:
+  label: "확정 CC"
+  gloss: "Point-and-click or near-certain hard CC (e.g. Annie's stun, Lulu's polymorph)"
+```
+Tags include `cc.guaranteed`, `cc.knockup`, `cc.hook`, `cc.aoe_engage`, `mobility.untargetable`, `mobility.dash`, `projectile_block`, `spellshield`, `stasis`, `threat.cheat_death`, `stealth`, `cleanse`, `tenacity_high`, `role.*`, `threat.*`. The file is the source of truth.
 
 **Ally tips** (feature 1) match on ally tags. Example: an ally with `cc.guaranteed` → "Hold Cocoon until their CC lands, then Cocoon to chain the stuns instead of overlapping them."
 
 **Enemy tips** (feature 2) match on enemy tags **plus** per-champion overrides for specifics. Example: Master Yi → "Don't throw Cocoon while he's in Alpha Strike. Wait until he comes out, then Cocoon." Lee Sin → "He can ward-hop over your Cocoon angle, so track his ward usage."
 
-Champion-specific tips always outrank tag-generated tips.
+Champion-specific tips always outrank tag-generated tips. At most 3 tag tips show per list.
+
+**Tag tips** live in `data/tag_tips.yaml`, written once per tag:
+```yaml
+- tags: [spellshield]          # matches a champion with any of these tags; shown once
+  side: enemy                  # ally (kind: tip) | enemy (kind: watch_out | go_for)
+  kind: watch_out
+  text: "When their spell shield is up, bait it with human Q before throwing Cocoon."
+  patch: "26.23"
+  verified: false
+  source: "https://wiki.leagueoflegends.com/en-us/Spell_shield"   # required
+  note: "disputed: ..."        # optional caveat shown under the tip
+  roles: [jungle]              # optional: only when the champion plays these positions
+```
 
 ### Champion file schema
 ```yaml
@@ -94,11 +107,15 @@ as_enemy:
     - text: "Alpha Strike makes him untargetable. Cocoon cast into it is wasted."
       patch: "26.22"
       verified: false
+      source: "general knowledge"     # URL(s) separated by "; ", "general knowledge", or "user"
   go_for:
     - text: "Cocoon right after Alpha Strike ends. His escape is on cooldown."
       priority: high
       patch: "26.22"
       verified: false
+      source: "general knowledge"
+      roles: [jungle]                 # optional: only shown when he's played in these positions
+      note: "..."                     # optional caveat (e.g. disputed, search-snippet only)
 as_ally: []
 ```
 
