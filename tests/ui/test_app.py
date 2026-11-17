@@ -98,3 +98,16 @@ def test_main_offline_falls_back(monkeypatch, capsys):
     assert {"MasterYi", "Elise"} <= set(captured["app"].state.names)
     assert TestClient(captured["app"]).get("/").status_code == 200
     assert "offline" in capsys.readouterr().err.lower()
+
+
+def test_main_warns_on_non_ddragon_champion_file(tmp_path, monkeypatch, capsys):
+    (tmp_path / "tags.yaml").write_text("{}")
+    (tmp_path / "champions").mkdir()
+    (tmp_path / "champions" / "Wukong.yaml").write_text("champion: Wukong\ntags: []\n")
+    monkeypatch.setenv("ELISE_DATA_DIR", str(tmp_path))
+    monkeypatch.setattr(server.DataDragon, "latest_version", lambda self: "26.22.1")
+    monkeypatch.setattr(server.DataDragon, "champion_names", lambda self, v: NAMES)
+    monkeypatch.setattr(server.uvicorn, "run", lambda app, **kw: None)
+    server.main()
+    err = capsys.readouterr().err
+    assert "Wukong.yaml" in err and "MonkeyKing" in err

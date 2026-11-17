@@ -7,9 +7,26 @@ import uvicorn
 
 from elise import paths
 from elise.content.loader import load_content
-from elise.content.models import ContentError
+from elise.content.models import Content, ContentError
+from elise.engine.resolve import UnknownChampion, resolve_champion
 from elise.ingest.ddragon import DataDragon, IngestError
 from elise.ui.app import create_app
+
+
+def _warn_unknown_champion_files(content: Content, names: dict[str, str]) -> None:
+    """A tip file keyed by a non-ID name would be silently ignored, so say so at startup."""
+    for cid in content.champions:
+        if cid in names:
+            continue
+        try:
+            hint = f' Did you mean "{resolve_champion(cid, names)}"?'
+        except UnknownChampion:
+            hint = ""
+        print(
+            f'Warning: champions/{cid}.yaml uses "{cid}", which is not a Data Dragon ID, '
+            f"so its tips will never show.{hint}",
+            file=sys.stderr,
+        )
 
 
 def main() -> None:
@@ -22,6 +39,7 @@ def main() -> None:
     try:
         dd = DataDragon(httpx.Client(timeout=10), paths.cache_dir())
         names = dd.champion_names(dd.latest_version())
+        _warn_unknown_champion_files(content, names)
     except IngestError as e:
         print(
             f"Warning: offline and no cached champion list ({e}). "

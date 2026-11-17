@@ -85,3 +85,11 @@ def test_missing_tags_file_is_content_error(tmp_path):
     with pytest.raises(ContentError) as e:
         load_content(tmp_path / "nowhere")
     assert "tags.yaml" in str(e.value)
+
+
+def test_non_utf8_file_names_file(tmp_path):
+    d = make_data(tmp_path, {})
+    (d / "champions" / "Zed.yaml").write_bytes("text: '마스터 이'".encode("cp949"))
+    with pytest.raises(ContentError) as e:
+        load_content(d)
+    assert "Zed.yaml" in str(e.value) and "UTF-8" in str(e.value)

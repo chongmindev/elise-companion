@@ -61,3 +61,41 @@ def test_http_error_is_ingest_error(tmp_path):
     client = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(500)))
     with pytest.raises(IngestError):
         DataDragon(client, tmp_path).champion_names("26.22.1")
+
+
+def test_truncated_champion_cache_is_refetched(tmp_path):
+    cached = tmp_path / "ddragon" / "26.22.1" / "champion.json"
+    cached.parent.mkdir(parents=True)
+    cached.write_text('{"data": {"Monk')
+    reqs: list[str] = []
+    assert DataDragon(fake(reqs), tmp_path).champion_names("26.22.1")["MonkeyKing"] == "Wukong"
+    assert len(reqs) == 1
+
+
+def test_truncated_champion_cache_offline_is_ingest_error(tmp_path):
+    cached = tmp_path / "ddragon" / "26.22.1" / "champion.json"
+    cached.parent.mkdir(parents=True)
+    cached.write_text('{"data": {"Monk')
+    with pytest.raises(IngestError):
+        DataDragon(fake([], offline=True), tmp_path).champion_names("26.22.1")
+
+
+def test_truncated_versions_cache_offline_is_ingest_error(tmp_path):
+    (tmp_path / "ddragon").mkdir()
+    (tmp_path / "ddragon" / "versions.json").write_text('["26.2')
+    with pytest.raises(IngestError):
+        DataDragon(fake([], offline=True), tmp_path).latest_version()
+
+
+@pytest.mark.parametrize("payload", [[], {"a": 1}])
+def test_unexpected_versions_shape_is_ingest_error(tmp_path, payload):
+    client = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, json=payload)))
+    with pytest.raises(IngestError):
+        DataDragon(client, tmp_path).latest_version()
+
+
+def test_unexpected_champion_shape_is_ingest_error_and_not_cached(tmp_path):
+    client = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, json={})))
+    with pytest.raises(IngestError):
+        DataDragon(client, tmp_path).champion_names("26.22.1")
+    assert not (tmp_path / "ddragon" / "26.22.1" / "champion.json").exists()

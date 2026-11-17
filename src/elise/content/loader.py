@@ -14,6 +14,10 @@ def _read_yaml(path: Path) -> Any:
         return yaml.safe_load(path.read_text(encoding="utf-8"))
     except FileNotFoundError as e:
         raise ContentError(path, "file not found") from e
+    except UnicodeDecodeError as e:
+        raise ContentError(path, "not valid UTF-8; re-save the file as UTF-8") from e
+    except OSError as e:
+        raise ContentError(path, f"cannot read file: {e}") from e
     except yaml.YAMLError as e:
         raise ContentError(path, f"invalid YAML: {e}") from e
 
