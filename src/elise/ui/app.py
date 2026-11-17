@@ -8,14 +8,12 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from elise.content.models import Content
-from elise.engine.plan import InvalidLineup, build_plan
+from elise.engine.plan import ALLY_ROLES, ENEMY_ROLES, InvalidLineup, build_plan
 from elise.engine.resolve import UnknownChampion, resolve_champion
 
 HERE = Path(__file__).parent
-# Scoreboard order. Elise is always your jungler, so allies have no jungle box.
+# Display labels in scoreboard order. Elise is always your jungler, so allies have no jungle box.
 ROLES = {"top": "Top", "jungle": "Jungle", "mid": "Mid", "bot": "Bot", "support": "Support"}
-ALLY_ROLES = ["top", "mid", "bot", "support"]
-ENEMY_ROLES = list(ROLES)
 ALLY_FIELDS = [f"ally_{r}" for r in ALLY_ROLES]
 ENEMY_FIELDS = [f"enemy_{r}" for r in ENEMY_ROLES]
 
@@ -68,20 +66,16 @@ def create_app(
                 return error(f'Unknown champion: "{raw}" ({label})')
         try:
             game_plan = build_plan(
-                [resolved[f] for f in ALLY_FIELDS], [resolved[f] for f in ENEMY_FIELDS], content
+                {r: resolved[f"ally_{r}"] for r in ALLY_ROLES},
+                {r: resolved[f"enemy_{r}"] for r in ENEMY_ROLES},
+                content,
             )
         except InvalidLineup as e:
             return error(str(e))
         return templates.TemplateResponse(
             request,
             "plan.html",
-            {
-                "plan": game_plan,
-                "names": names,
-                "roles": ROLES,
-                "ally_roles": ALLY_ROLES,
-                "enemy_roles": ENEMY_ROLES,
-            },
+            {"plan": game_plan, "names": names, "roles": ROLES},
         )
 
     return app

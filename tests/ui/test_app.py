@@ -175,3 +175,44 @@ def test_plan_labels_positions(client):
     html = client.post("/plan", data=LINEUP).text
     assert html.index("Top") < html.index("Wukong") < html.index("Jungle") < html.index("Master Yi")
     assert "Support" in html
+
+
+def _content_with(champions, tag_tips=()):
+    from elise.content.models import Content, TagInfo
+    tags = {"cc.guaranteed": TagInfo(label="확정 CC", gloss="g")}
+    return Content(tags=tags, tricks=[], champions={c.champion: c for c in champions},
+                   tag_tips=list(tag_tips))
+
+
+def test_plan_shows_via_label_note_and_source():
+    from elise.content.models import ChampionFile, TagTip
+    garen = ChampionFile(champion="Garen", tags=["cc.guaranteed"])
+    tt = TagTip(tags=["cc.guaranteed"], side="enemy", kind="watch_out", text="Tag tip text.",
+                patch="26.23", verified=False, note="disputed: x",
+                source="https://wiki.leagueoflegends.com/en-us/Elise; general knowledge")
+    app = create_app(_content_with([garen], [tt]), NAMES)
+    body = TestClient(app).post("/plan", data={**LINEUP, "enemy_top": "Garen"}).text
+    assert "Tag tip text." in body and "via 확정 CC" in body and "disputed: x" in body
+    assert 'href="https://wiki.leagueoflegends.com/en-us/Elise"' in body
+    assert "general knowledge" in body
+
+
+def test_general_knowledge_source_is_text():
+    from elise.content.models import ChampionFile, EnemyTips, Tip
+    garen = ChampionFile(champion="Garen", tags=[], as_enemy=EnemyTips(watch_out=[
+        Tip(text="Own tip.", patch="26.23", verified=False, source="general knowledge")]))
+    body = TestClient(create_app(_content_with([garen]), NAMES)).post(
+        "/plan", data={**LINEUP, "enemy_top": "Garen"}).text
+    assert "general knowledge" in body and 'href="general' not in body
+
+
+def test_off_role_tip_hidden_in_page():
+    from elise.content.models import ChampionFile, EnemyTips, Tip
+    garen = ChampionFile(champion="Garen", tags=[], as_enemy=EnemyTips(watch_out=[
+        Tip(text="Jungle only tip.", patch="26.23", verified=False, roles=["jungle"])]))
+    app = create_app(_content_with([garen]), NAMES)
+    body = TestClient(app).post("/plan", data={**LINEUP, "enemy_top": "Garen"}).text
+    assert "Jungle only tip." not in body
+    body = TestClient(app).post(
+        "/plan", data={**LINEUP, "enemy_top": "wukong", "enemy_jungle": "Garen"}).text
+    assert "Jungle only tip." in body

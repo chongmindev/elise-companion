@@ -32,3 +32,8 @@ button { justify-self: start; padding: 8px 16px; border: 0; border-radius: 6px; 
 .board input.enemy { border-left-color: var(--enemy); }
 .you { padding: 8px; border-radius: 6px; border: 1px dashed var(--accent); color: var(--accent); font-weight: 600; }
 .pos { font-size: .75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-right: 4px; }
+.champ li { margin: 4px 0; }
+.via { font-size: .75rem; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+.note { display: block; color: var(--warn-fg); font-size: .8rem; }
+.source { display: block; color: var(--muted); font-size: .75rem; }
+.source a { color: var(--muted); }

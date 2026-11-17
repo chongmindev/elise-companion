@@ -1,11 +1,20 @@
-{% macro tip_item(tip) -%}
-<li>{{ tip.text }}{% if not tip.verified %} <span class="badge-unverified">unverified · patch {{ tip.patch }}</span>{% endif %}</li>
+{% macro tip_item(pt) -%}
+{%- set tip = pt.tip -%}
+<li>{{ tip.text }}
+  {%- if pt.via_label %} <span class="via">via {{ pt.via_label }}</span>{% endif %}
+  {%- if not tip.verified %} <span class="badge-unverified">unverified · patch {{ tip.patch }}</span>{% endif %}
+  {%- if tip.note %}<small class="note">{{ tip.note }}</small>{% endif %}
+  {%- if tip.source %}<small class="source">Source:
+    {%- for part in tip.source.split(";") %}{% set part = part.strip() %}
+    {% if part.startswith("http") %}<a href="{{ part }}" target="_blank" rel="noopener">{{ part.split("/")[2] }}</a>{% else %}{{ part }}{% endif %}{% if not loop.last %};{% endif %}
+    {%- endfor %}</small>{% endif %}
+</li>
 {%- endmacro %}
 <h2>Enemies</h2>
 {% for e in plan.enemies %}
 <article class="champ">
-  <h3><span class="pos">{{ roles[enemy_roles[loop.index0]] }}</span> {{ names.get(e.champion, e.champion) }}</h3>
-  {% if not e.has_data %}<p class="muted">No tips yet</p>{% else %}
+  <h3><span class="pos">{{ roles[e.role] }}</span> {{ names.get(e.champion, e.champion) }}</h3>
+  {% if not e.watch_out and not e.go_for %}<p class="muted">No tips yet</p>{% else %}
   {% if e.watch_out %}<h4>Watch out</h4><ul>{% for t in e.watch_out %}{{ tip_item(t) }}{% endfor %}</ul>{% endif %}
   {% if e.go_for %}<h4>Go for</h4><ul>{% for t in e.go_for %}{{ tip_item(t) }}{% endfor %}</ul>{% endif %}
   {% endif %}
@@ -14,8 +23,8 @@
 <h2>Allies</h2>
 {% for a in plan.allies %}
 <article class="champ">
-  <h3><span class="pos">{{ roles[ally_roles[loop.index0]] }}</span> {{ names.get(a.champion, a.champion) }}</h3>
-  {% if not a.has_data or not a.tips %}<p class="muted">No tips yet</p>{% else %}
+  <h3><span class="pos">{{ roles[a.role] }}</span> {{ names.get(a.champion, a.champion) }}</h3>
+  {% if not a.tips %}<p class="muted">No tips yet</p>{% else %}
   <ul>{% for t in a.tips %}{{ tip_item(t) }}{% endfor %}</ul>
   {% endif %}
 </article>
