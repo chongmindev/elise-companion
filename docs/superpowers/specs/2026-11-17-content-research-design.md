@@ -1,11 +1,16 @@
 # Researched content: tag tips + champion tips — design
 
+**Status:** approved by the user 2026-11-17.
+
 ## Intent and why
 Features 1 (ally synergy tips) and 2 (enemy tips) from `CLAUDE.md` currently show "No tips yet" for almost every champion. The user wants Claude to **research** the content deeply online and draft it, with the user helping where Claude can't reach a source (e.g. fetching video/stream transcripts). The user then tests tips in game and flips `verified: true` themselves. Success: loading into a real game produces a plan where most of the 9 champions have specific, actionable tips, each traceable to a source.
 
 ## Decided by the user
 - **Approach A:** qualitative research now (forums, guides, wiki, one-trick players, general League knowledge); win-rate / synergy numbers later from the Riot API (stats feature, #4), which will re-rank tips. Not B (stats pipeline first).
 - Sources wanted: forums, tips pages, matchup pages, Elise one-trick players (OTPs), and general League knowledge that applies. The user will help with transcripts if a source can't be read directly.
+
+- **Draft right away** (approved 2026-11-17): content is drafted from the research report now; transcripts and pasted sources the user supplies later are backfilled as additional or corrected tips. No review gate between research and drafting.
+- Research report: `docs/research/reports/Elise jungle matchup tips.md` (the drafting source). Its conclusion stands: tag tips carry the reliable content; champion files hold confirmed interactions plus the clearly-labelled guide/general-knowledge tips; difficulty ratings stay out of tip text.
 
 ## Goals
 1. **Tags for every champion** (all of Data Dragon's roster except Elise, 172 today): a champion file per champion with `tags:` from `data/tags.yaml`, tips optional.
