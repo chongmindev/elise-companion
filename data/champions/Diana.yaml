@@ -11,7 +11,6 @@ as_enemy:
     patch: '26.23'
     verified: false
     source: https://www.aussyelo.com/guides/elise-guide
-    note: guide
     roles:
     - jungle
   go_for:

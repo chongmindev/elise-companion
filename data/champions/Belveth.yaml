@@ -10,7 +10,6 @@ as_enemy:
     patch: '26.23'
     verified: false
     source: https://matchupcoach.gg/matchup/jungle/elise/
-    note: guide
     roles:
     - jungle
   go_for:

@@ -10,6 +10,5 @@ as_enemy:
     verified: false
     priority: high
     source: https://ddragon.leagueoflegends.com/cdn/16.23.1/data/en_US/champion/Olaf.json
-    note: wiki-confirmed (Data Dragon)
   go_for: []
 as_ally: []

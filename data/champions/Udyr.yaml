@@ -9,7 +9,6 @@ as_enemy:
     patch: '26.23'
     verified: false
     source: https://www.unrankedsmurfs.com/blog/elise-guide; https://matchupcoach.gg/matchup/jungle/elise/
-    note: guide (two sources agree)
     roles:
     - jungle
   go_for: []

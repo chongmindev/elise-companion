@@ -11,21 +11,19 @@ as_enemy:
     verified: false
     priority: high
     source: 'Mechanic: https://ddragon.leagueoflegends.com/cdn/16.23.1/data/en_US/champion/Rengar.json; tactic: https://www.mobafire.com/league-of-legends/build/s14-14-13-rengar-guide-multiseason-challenger-pusi-guide-in-depth-589480'
-    note: wiki-confirmed (Data Dragon) mechanic; search-snippet tactic
+    note: Wiki-confirmed (Data Dragon) mechanic; search snippet only tactic
     roles:
     - jungle
   - text: When you path near Rengar, walk the middle of corridors away from brush, and fight at level 3 only after he has thrown Bola Strike.
     patch: '26.23'
     verified: false
     source: https://matchupcoach.gg/matchup/jungle/elise-vs-rengar/
-    note: guide; difficulty **disputed**
     roles:
     - jungle
   - text: When Rengar's ultimate pings on you, drop a control ward at your feet.
     patch: '26.23'
     verified: false
     source: https://matchupcoach.gg/matchup/jungle/elise-vs-rengar/
-    note: guide
     roles:
     - jungle
   go_for:

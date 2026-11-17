@@ -11,7 +11,7 @@ as_enemy:
     patch: '26.23'
     verified: false
     source: older Mobafire snippet
-    note: search-snippet; difficulty **disputed**
+    note: From a search snippet only; the full source couldn't be read.
     roles:
     - jungle
 as_ally: []

@@ -60,3 +60,36 @@ def test_coverage_floor(content):
 def test_repo_yaml_has_no_anchors():
     for f in paths.data_dir().rglob("*.yaml"):
         assert "&id" not in f.read_text(), f.name
+
+
+def _plan_texts(content, enemies):
+    from elise.engine.plan import build_plan
+    allies = {"top": "Renekton", "mid": "Ahri", "bot": "Jinx", "support": "Leona"}
+    plan = build_plan(allies, enemies, content)
+    return {e.role: [p.tip.text for p in e.watch_out + e.go_for] for e in plan.enemies}
+
+
+def test_laner_gets_no_invade_tag_tips(content):
+    enemies = {"top": "Graves", "jungle": "Nocturne", "mid": "Syndra", "bot": "Kaisa",
+               "support": "Morgana"}
+    for role, tips in _plan_texts(content, enemies).items():
+        if role != "jungle":
+            assert not [t for t in tips if "카정" in t], role
+
+
+def test_jungler_gets_no_lane_gank_tag_tips(content):
+    lane_only = {t.text for t in content.tag_tips if t.roles and "jungle" not in t.roles}
+    assert lane_only, "expected lane-only tag tips"
+    for jungler in ("Nocturne", "Khazix", "Rengar", "Graves", "Evelynn"):
+        enemies = {"top": "Garen", "jungle": jungler, "mid": "Syndra", "bot": "Kaisa",
+                   "support": "Morgana"}
+        assert not lane_only & set(_plan_texts(content, enemies)["jungle"]), jungler
+
+
+def test_no_build_advice_tag_tips(content):
+    assert not [t.text for t in content.tag_tips if "buy " in t.text.lower()]
+
+
+def test_notes_have_no_markdown(content):
+    bad = [t.note for t in all_tips(content) if t.note and ("**" in t.note or "](" in t.note)]
+    assert bad == []

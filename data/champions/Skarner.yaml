@@ -11,7 +11,7 @@ as_enemy:
     verified: false
     priority: high
     source: https://ddragon.leagueoflegends.com/cdn/16.23.1/data/en_US/champion/Skarner.json (2024 rework kit)
-    note: wiki-confirmed (Data Dragon); whether Cocoon stops the charge is untested
+    note: Wiki-confirmed (Data Dragon); whether Cocoon stops the charge is untested
     roles:
     - jungle
   go_for: []

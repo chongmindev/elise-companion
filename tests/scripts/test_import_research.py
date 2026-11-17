@@ -1,6 +1,7 @@
 import shutil
 from pathlib import Path
 
+import pytest
 import yaml
 
 from elise import paths
@@ -15,6 +16,15 @@ from scripts.import_research import (
 )
 
 MINI = Path(__file__).parent / "fixtures" / "mini_report.md"
+
+
+@pytest.fixture(autouse=True)
+def no_overrides(monkeypatch):
+    """The real overrides target the full report; the mini report uses none unless a test sets them."""
+    import scripts.import_research as ir
+
+    monkeypatch.setattr(ir, "TAG_TIP_ROLES", {})
+    monkeypatch.setattr(ir, "TAG_TIP_DROP", set())
 
 
 def test_parse_tables_finds_all_sections():
@@ -34,9 +44,30 @@ def test_to_source_extracts_urls():
 
 def test_to_note_and_priority():
     assert (to_note("wiki-confirmed"), to_priority("wiki-confirmed")) == (None, "high")
-    assert to_note("general knowledge") is None
-    assert (to_note("guide (templated)"), to_priority("guide (templated)")) == (
-        "guide (templated)", "normal")
+    assert to_priority("wiki-confirmed rule") == "high"
+    assert to_priority("guide (templated)") == "normal"
+
+
+@pytest.mark.parametrize("label", [
+    "general knowledge", "guide", "wiki-confirmed rule", "wiki-confirmed (Data Dragon) mechanic",
+    "guide + general knowledge", "general knowledge; difficulty **disputed**",
+    "guide; difficulty **disputed**", "guide (two sources agree)",
+])
+def test_to_note_drops_labels_without_a_caveat(label):
+    assert to_note(label) is None
+
+
+def test_to_note_keeps_caveats_cleanly():
+    snippet = to_note("search-snippet")
+    assert "search snippet" in snippet
+    disputed = to_note("**disputed** for Rappel: the wiki says X ([Untargetability wiki](https://w))")
+    assert disputed.startswith("Disputed") and "**" not in disputed and "](" not in disputed
+    assert "Untargetability wiki" in disputed
+    shaco = to_note('**disputed**: no source confirms it. (The original note said "Deceive", but no.)')
+    assert "original note" not in shaco and shaco.startswith("Disputed")
+    assert "pre-rework" in to_note("general knowledge (**pre-rework assumption**; recheck)")
+    assert "older guide" in to_note("guide (pre-15 patch)").lower()
+    assert to_note("search-snippet; difficulty **disputed**") == to_note("search-snippet")
 
 
 def test_parse_tags_borderline():
@@ -55,7 +86,7 @@ def test_main_writes_valid_content(tmp_path, capsys):
     lee = c.champions["LeeSin"]
     assert lee.as_enemy.watch_out[0].roles == ["jungle"]
     assert lee.as_enemy.watch_out[0].source == "https://www.aussyelo.com/guides/elise-guide"
-    assert lee.as_enemy.watch_out[0].note == "guide (pre-15 patch)"
+    assert "older guide" in lee.as_enemy.watch_out[0].note.lower()
     sivir = c.champions["Sivir"].as_enemy.watch_out[0]
     assert sivir.roles is None and sivir.priority == "high" and sivir.note is None
     assert c.champions["Leona"].as_ally[0].text.startswith("When Leona")
@@ -101,3 +132,27 @@ def test_written_yaml_has_no_anchors(tmp_path):
     for f in [*(data / "champions").glob("*.yaml"), data / "tag_tips.yaml"]:
         text = f.read_text()
         assert "&id" not in text and "*id" not in text, f.name
+
+
+def test_tag_tip_overrides(tmp_path, monkeypatch):
+    import scripts.import_research as ir
+    monkeypatch.setattr(ir, "TAG_TIP_ROLES", {"When their dash is up, hold Cocoon.": ["jungle"]})
+    monkeypatch.setattr(ir, "TAG_TIP_DROP", {"When their hook lands, Cocoon the pulled target."})
+    data = tmp_path / "data"
+    data.mkdir()
+    shutil.copy(paths.data_dir() / "tags.yaml", data / "tags.yaml")
+    main(MINI, data)
+    c = load_content(data)
+    assert [t.text for t in c.tag_tips] == ["When their dash is up, hold Cocoon."]
+    assert c.tag_tips[0].roles == ["jungle"]
+
+
+def test_stale_override_is_an_error(tmp_path, monkeypatch, capsys):
+    import scripts.import_research as ir
+    monkeypatch.setattr(ir, "TAG_TIP_DROP", {"No such tip."})
+    data = tmp_path / "data"
+    data.mkdir()
+    shutil.copy(paths.data_dir() / "tags.yaml", data / "tags.yaml")
+    with pytest.raises(SystemExit):
+        main(MINI, data)
+    assert "No such tip." in capsys.readouterr().out

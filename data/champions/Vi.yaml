@@ -9,7 +9,7 @@ as_enemy:
     patch: '26.23'
     verified: false
     source: general knowledge
-    note: '**disputed** for Rappel: the note says Rappel won''t stop it, but the wiki says untargetability interrupts targeted commands ([Untargetability wiki](https://wiki.leagueoflegends.com/en-us/Untargetability)); test in practice tool'
+    note: 'Disputed for Rappel: the note says Rappel won''t stop it, but the wiki says untargetability interrupts targeted commands (Untargetability wiki); test in practice tool'
     roles:
     - jungle
   go_for:

@@ -16,14 +16,12 @@ as_enemy:
     verified: false
     priority: high
     source: https://wiki.leagueoflegends.com/en-us/Untargetability
-    note: wiki-confirmed rule
   go_for:
   - text: When Morgana has spent Black Shield on her carry, Cocoon whoever is unshielded, or bait Dark Binding first.
     patch: '26.23'
     verified: false
     priority: high
     source: https://wiki.leagueoflegends.com/en-us/Morgana
-    note: wiki-confirmed mechanic
 as_ally:
 - text: When Morgana's Dark Binding lands, Cocoon near the end of the root instead of overlapping it.
   patch: '26.23'

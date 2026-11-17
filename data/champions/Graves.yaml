@@ -9,14 +9,14 @@ as_enemy:
     patch: '26.23'
     verified: false
     source: Mobafire snippet (blocked)
-    note: search-snippet; **disputed**
+    note: Search snippet only; disputed
     roles:
     - jungle
   - text: When Graves drops Smoke Screen on you, back off instead of Rappelling blind.
     patch: '26.23'
     verified: false
     source: Mobafire snippet (blocked)
-    note: search-snippet
+    note: From a search snippet only; the full source couldn't be read.
     roles:
     - jungle
   go_for:

@@ -8,7 +8,7 @@ as_enemy:
     patch: '26.23'
     verified: false
     source: https://www.unrankedsmurfs.com/blog/elise-guide
-    note: '**disputed**: the guide says it dodges, while the anti-Elise notes list Requiem as a likely non-dodge (unconfirmed)'
+    note: 'Disputed: the guide says it dodges, while the anti-Elise notes list Requiem as a likely non-dodge (unconfirmed)'
     roles:
     - jungle
   go_for:

@@ -9,14 +9,12 @@ as_enemy:
     patch: '26.23'
     verified: false
     source: https://www.unrankedsmurfs.com/blog/elise-guide
-    note: guide
     roles:
     - jungle
   - text: When Cocoon is on cooldown, don't start a fight with Kha'Zix, because whoever lands their key skillshot wins the duel.
     patch: '26.23'
     verified: false
     source: https://www.unrankedsmurfs.com/blog/elise-guide
-    note: guide
     roles:
     - jungle
   go_for:

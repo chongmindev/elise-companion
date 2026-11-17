@@ -10,7 +10,7 @@ as_enemy:
     patch: '26.23'
     verified: false
     source: general knowledge
-    note: general knowledge (**unconfirmed**)
+    note: General knowledge (unconfirmed)
   go_for: []
 as_ally:
 - text: When Annie has her stun stored, let her open with it and Cocoon as it ends.

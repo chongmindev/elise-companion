@@ -9,7 +9,6 @@ as_enemy:
     patch: '26.23'
     verified: false
     source: https://matchupcoach.gg/matchup/jungle/elise-vs-master-yi/
-    note: guide; difficulty **disputed**
     roles:
     - jungle
   go_for:
@@ -17,14 +16,12 @@ as_enemy:
     patch: '26.23'
     verified: false
     source: https://www.aussyelo.com/guides/elise-guide; https://matchupcoach.gg/matchup/jungle/elise-vs-master-yi/
-    note: guide
     roles:
     - jungle
   - text: When Yi channels Meditate, Cocoon him to cancel the heal.
     patch: '26.23'
     verified: false
     source: https://matchupcoach.gg/matchup/jungle/elise-vs-master-yi/
-    note: guide
     roles:
     - jungle
 as_ally: []

@@ -9,7 +9,7 @@ as_enemy:
     patch: '26.23'
     verified: false
     source: general knowledge
-    note: '**disputed**: the notes say the clone eats Cocoon, but no source confirms that clones block it. (The original note said "Deceive", but the clone comes from R.)'
+    note: 'Disputed: the notes say the clone eats Cocoon, but no source confirms that clones block it.'
     roles:
     - jungle
   - text: When you enter Shaco's jungle at levels 2–3, sweep for boxes first.

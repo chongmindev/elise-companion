@@ -8,13 +8,12 @@ as_enemy:
     patch: '26.23'
     verified: false
     source: general knowledge
-    note: general knowledge (**unconfirmed**)
+    note: General knowledge (unconfirmed)
   go_for:
   - text: Early in the game, invade Ivern, because he cannot duel.
     patch: '26.23'
     verified: false
     source: general knowledge
-    note: general knowledge; difficulty **disputed**
     roles:
     - jungle
 as_ally: []

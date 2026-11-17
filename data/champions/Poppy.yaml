@@ -16,7 +16,7 @@ as_enemy:
     verified: false
     priority: high
     source: https://wiki.leagueoflegends.com/en-us/Poppy (untargetable doesn't trigger W)
-    note: wiki-confirmed rule; Rappel-into-Poppy untested in game
+    note: Wiki-confirmed rule; Rappel-into-Poppy untested in game
 as_ally:
 - text: When you gank with Poppy or Ornn, Cocoon first so their wall stun or knock-up follows.
   patch: '26.23'

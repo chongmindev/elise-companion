@@ -17,7 +17,7 @@ as_enemy:
     patch: '26.23'
     verified: false
     source: general knowledge
-    note: general knowledge (**unverified**)
+    note: General knowledge (unverified)
     roles:
     - jungle
   go_for: []

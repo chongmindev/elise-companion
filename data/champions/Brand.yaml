@@ -9,6 +9,5 @@ as_enemy:
     verified: false
     priority: high
     source: https://wiki.leagueoflegends.com/en-us/Untargetability (skillshots ignore untargetable units)
-    note: wiki-confirmed rule
   go_for: []
 as_ally: []

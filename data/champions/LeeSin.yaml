@@ -10,28 +10,25 @@ as_enemy:
     patch: '26.23'
     verified: false
     source: https://www.aussyelo.com/guides/elise-guide
-    note: guide (pre-15 patch)
+    note: From an older guide (before patch 15); may be outdated.
     roles:
     - jungle
   - text: When you trade with Lee Sin, open with Cocoon rather than spider form, because eating his Q in spider form loses the burst trade.
     patch: '26.23'
     verified: false
     source: https://www.aussyelo.com/guides/elise-guide
-    note: guide
     roles:
     - jungle
   - text: At levels 1–2, path away from Lee Sin, and fight him at level 3 only beside a laner who can follow, because Safeguard lets him escape a solo fight.
     patch: '26.23'
     verified: false
     source: https://matchupcoach.gg/matchup/jungle/elise-vs-lee-sin/
-    note: guide (templated)
     roles:
     - jungle
   - text: When Lee Sin walks up to kick you with Dragon's Rage, pre-cast Rappel, because it only dodges the kick if you are already lifted when he casts.
     patch: '26.23'
     verified: false
     source: https://www.aussyelo.com/guides/elise-guide
-    note: guide
     roles:
     - jungle
   go_for:

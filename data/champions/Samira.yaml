@@ -10,7 +10,6 @@ as_enemy:
     verified: false
     priority: high
     source: https://wiki.leagueoflegends.com/en-us/Projectile
-    note: wiki-confirmed mechanic
   go_for:
   - text: When Samira spins to block a lane skillshot, gank right away.
     patch: '26.23'

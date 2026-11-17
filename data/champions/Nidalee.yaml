@@ -11,7 +11,6 @@ as_enemy:
     verified: false
     priority: high
     source: https://wiki.leagueoflegends.com/en-us/Elise (first enemy hit)
-    note: wiki-confirmed rule
     roles:
     - jungle
   go_for:

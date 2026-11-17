@@ -11,7 +11,6 @@ as_enemy:
     verified: false
     priority: high
     source: https://ddragon.leagueoflegends.com/cdn/16.23.1/data/en_US/champion/Shyvana.json (reworked kit)
-    note: wiki-confirmed (Data Dragon)
     roles:
     - jungle
   go_for:
@@ -19,7 +18,7 @@ as_enemy:
     patch: '26.23'
     verified: false
     source: general knowledge
-    note: general knowledge (**pre-rework assumption**; recheck)
+    note: General knowledge (pre-rework assumption; recheck)
     roles:
     - jungle
 as_ally: []

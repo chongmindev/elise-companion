@@ -22,6 +22,11 @@
   patch: '26.23'
   verified: false
   source: general knowledge
+  roles:
+  - top
+  - mid
+  - bot
+  - support
 - tags:
   - cc.guaranteed
   side: enemy
@@ -30,6 +35,11 @@
   patch: '26.23'
   verified: false
   source: general knowledge
+  roles:
+  - top
+  - mid
+  - bot
+  - support
 - tags:
   - cc.knockup
   side: ally
@@ -47,7 +57,6 @@
   verified: false
   priority: high
   source: https://wiki.leagueoflegends.com/en-us/Cleanse; https://www.skill-capped.com/lol/guides/m/builds/elise/jungle
-  note: wiki-confirmed (Cleanse) + guide
 - tags:
   - cc.hook
   side: ally
@@ -64,6 +73,11 @@
   patch: '26.23'
   verified: false
   source: general knowledge
+  roles:
+  - top
+  - mid
+  - bot
+  - support
 - tags:
   - cc.hook
   side: enemy
@@ -72,6 +86,11 @@
   patch: '26.23'
   verified: false
   source: general knowledge
+  roles:
+  - top
+  - mid
+  - bot
+  - support
 - tags:
   - cc.aoe_engage
   side: ally
@@ -80,7 +99,6 @@
   patch: '26.23'
   verified: false
   source: https://www.esports.net/news/lol/how-to-play-elise-jungle-to-carry-your-team/
-  note: guide + general knowledge
 - tags:
   - cc.aoe_engage
   side: enemy
@@ -89,7 +107,6 @@
   patch: '26.23'
   verified: false
   source: https://www.skill-capped.com/lol/guides/m/builds/elise/jungle
-  note: guide
 - tags:
   - mobility.untargetable
   side: enemy
@@ -98,7 +115,7 @@
   patch: '26.23'
   verified: false
   source: https://www.mobafire.com/league-of-legends/build/elise-in-depth-guide-580603
-  note: search-snippet
+  note: From a search snippet only; the full source couldn't be read.
 - tags:
   - mobility.untargetable
   side: enemy
@@ -132,15 +149,11 @@
   patch: '26.23'
   verified: false
   source: general knowledge
-- tags:
-  - spellshield
-  side: ally
-  kind: tip
-  text: When the enemy has an AP-heavy pick comp, buy Banshee's Veil so your own shield eats their first catch.
-  patch: '26.23'
-  verified: false
-  source: https://www.skill-capped.com/lol/guides/m/builds/elise/jungle
-  note: guide (build advice; spec lists builds as a non-goal)
+  roles:
+  - top
+  - mid
+  - bot
+  - support
 - tags:
   - cleanse
   side: enemy
@@ -150,7 +163,6 @@
   verified: false
   priority: high
   source: https://wiki.leagueoflegends.com/en-us/Cleanse
-  note: wiki-confirmed + general knowledge
 - tags:
   - cleanse
   side: enemy
@@ -159,14 +171,11 @@
   patch: '26.23'
   verified: false
   source: general knowledge
-- tags:
-  - cleanse
-  side: ally
-  kind: tip
-  text: When an ally's CC is about to land, stagger your Cocoon after it instead of on top of it.
-  patch: '26.23'
-  verified: false
-  source: general knowledge
+  roles:
+  - top
+  - mid
+  - bot
+  - support
 - tags:
   - tenacity_high
   side: enemy
@@ -183,6 +192,11 @@
   patch: '26.23'
   verified: false
   source: general knowledge
+  roles:
+  - top
+  - mid
+  - bot
+  - support
 - tags:
   - role.engage
   side: ally
@@ -191,7 +205,6 @@
   patch: '26.23'
   verified: false
   source: https://www.esports.net/news/lol/how-to-play-elise-jungle-to-carry-your-team/
-  note: guide + general knowledge
 - tags:
   - role.engage
   side: enemy
@@ -224,7 +237,6 @@
   patch: '26.23'
   verified: false
   source: https://www.skill-capped.com/lol/guides/m/builds/elise/jungle
-  note: guide
 - tags:
   - role.burst
   side: enemy
@@ -233,7 +245,11 @@
   patch: '26.23'
   verified: false
   source: https://www.esports.net/news/lol/how-to-play-elise-jungle-to-carry-your-team/
-  note: guide + general knowledge
+  roles:
+  - top
+  - mid
+  - bot
+  - support
 - tags:
   - role.poke
   side: enemy
@@ -250,15 +266,6 @@
   patch: '26.23'
   verified: false
   source: https://www.skill-capped.com/lol/guides/m/builds/elise/jungle (flank rule)
-  note: guide
-- tags:
-  - role.healing
-  side: enemy
-  kind: watch_out
-  text: When their healing outlasts your burst, buy Grievous Wounds early.
-  patch: '26.23'
-  verified: false
-  source: general knowledge
 - tags:
   - role.healing
   side: enemy
@@ -275,6 +282,8 @@
   patch: '26.23'
   verified: false
   source: general knowledge
+  roles:
+  - jungle
 - tags:
   - threat.counter_jungle
   side: enemy
@@ -283,6 +292,8 @@
   patch: '26.23'
   verified: false
   source: https://mobalytics.gg/lol/champions/elise/guide
+  roles:
+  - jungle
 - tags:
   - threat.anti_dive
   side: enemy
@@ -291,7 +302,11 @@
   patch: '26.23'
   verified: false
   source: https://www.esports.net/news/lol/how-to-play-elise-jungle-to-carry-your-team/
-  note: guide + general knowledge
+  roles:
+  - top
+  - mid
+  - bot
+  - support
 - tags:
   - threat.anti_dive
   side: enemy
@@ -300,6 +315,11 @@
   patch: '26.23'
   verified: false
   source: general knowledge
+  roles:
+  - top
+  - mid
+  - bot
+  - support
 - tags:
   - threat.out_scales
   side: enemy
@@ -308,7 +328,6 @@
   patch: '26.23'
   verified: false
   source: https://www.esports.net/news/lol/how-to-play-elise-jungle-to-carry-your-team/
-  note: guide
 - tags:
   - threat.out_scales
   side: enemy
@@ -317,7 +336,12 @@
   patch: '26.23'
   verified: false
   source: https://mobalytics.gg/lol/champions/elise/guide
-  note: search-snippet
+  note: From a search snippet only; the full source couldn't be read.
+  roles:
+  - top
+  - mid
+  - bot
+  - support
 - tags:
   - threat.out_scales
   side: ally
@@ -326,7 +350,6 @@
   patch: '26.23'
   verified: false
   source: https://www.esports.net/news/lol/how-to-play-elise-jungle-to-carry-your-team/
-  note: guide
 - tags:
   - mobility.dash
   side: enemy
@@ -360,6 +383,11 @@
   patch: '26.23'
   verified: false
   source: general knowledge
+  roles:
+  - top
+  - mid
+  - bot
+  - support
 - tags:
   - stasis
   side: enemy

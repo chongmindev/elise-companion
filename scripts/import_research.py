@@ -15,6 +15,45 @@ import yaml
 PATCH = "26.23"
 _LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 
+# Tag tips the report wrote without positions. Lane-gank / tower-dive advice makes no sense
+# for an enemy jungler, and 카정 advice makes no sense for a laner.
+_LANES = ["top", "mid", "bot", "support"]
+TAG_TIP_ROLES: dict[str, list[str]] = {
+    "Before you dive their lane, check that their point-and-click CC is down, because one stun "
+    "on you with Rappel on cooldown means death.": _LANES,
+    "When you set up a gank, bait their point-and-click CC onto a frontliner first, then go in "
+    "while it is on cooldown.": _LANES,
+    "When Rappel is on cooldown, keep a minion between you and their hook as you path through "
+    "lane.": _LANES,
+    "When their hook misses, gank right away, because they have little else to stop a dive.": _LANES,
+    "When they spend their spell shield on a laner's ability, gank right away.": _LANES,
+    "When they have just used their cleanse in lane, gank before it comes back.": _LANES,
+    "When your laner has follow-up damage ready, gank them, because a short Cocoon alone won't "
+    "kill.": _LANES,
+    "Before their first item, gank them while your early damage is ahead of theirs.": _LANES,
+    "When their anti-dive tool is up, don't tower-dive them, because Rappel sheds turret shots "
+    "but not their CC after you land.": _LANES,
+    "When you want a kill on them, gank before the wave crashes or catch them in river instead "
+    "of diving.": _LANES,
+    "When you get a kill on their lane, turn it into an objective so the game ends before they "
+    "scale.": _LANES,
+    "When they spend their wall or block on your laner's ability, gank immediately.": _LANES,
+    "Early in the game, ward your buff entrances and farm on the side whose lane has priority, "
+    "so their 카정 runs into your laners.": ["jungle"],
+    "When your mid and one side lane have priority, 카정 them first with Cocoon from fog.": [
+        "jungle"
+    ],
+}
+# Out of scope (builds are a non-goal) or not about the tagged ally.
+TAG_TIP_DROP: set[str] = {
+    (
+        "When the enemy has an AP-heavy pick comp, buy Banshee's Veil so your own shield eats "
+        "their first catch."
+    ),
+    "When their healing outlasts your burst, buy Grievous Wounds early.",
+    "When an ally's CC is about to land, stagger your Cocoon after it instead of on top of it.",
+}
+
 # (section key, heading substring, header row) — a table belongs to the section of the
 # nearest preceding heading, and must have exactly this header.
 _SECTIONS = [
@@ -59,9 +98,25 @@ def to_source(cell: str) -> str:
     return "; ".join(p.strip() for p in text.split(";") if p.strip())
 
 
+_LINK_TEXT = re.compile(r"\[([^\]]*)\]\([^)]+\)")
+# A note is shown to the player only when it carries a real caveat.
+_CAVEATS = ("disputed", "unconfirmed", "untested", "unverified", "snippet", "pre-", "recheck")
+
+
 def to_note(confidence: str) -> str | None:
-    c = confidence.strip()
-    return None if c in ("general knowledge", "wiki-confirmed") else c
+    """Player-facing caveat from the report's confidence label, or None if there's none."""
+    c = _LINK_TEXT.sub(r"\1", confidence).replace("**", "")
+    c = re.sub(r"\(The original note[^)]*\)\.?", "", c)  # reviewer remark, not a caveat
+    c = re.sub(r";?\s*difficulty disputed", "", c)  # difficulty is never shown
+    c = c.strip(" ;")
+    if "pre-15 patch" in c:
+        return "From an older guide (before patch 15); may be outdated."
+    c = c.replace("search-snippet", "search snippet only")
+    if c == "search snippet only":
+        return "From a search snippet only; the full source couldn't be read."
+    if not any(k in c.lower() for k in _CAVEATS):
+        return None
+    return c[0].upper() + c[1:]
 
 
 def to_priority(confidence: str) -> str:
@@ -115,10 +170,23 @@ def main(report: Path, data_dir: Path) -> None:
             borderline[row["ID"]] = maybe
 
     tag_tips = []
+    seen: set[str] = set()
     for row in tables["tag_tips"]:
-        side, kind = (s.strip() for s in row["Side / kind"].split("/"))
+        text = row["Tip"]
+        seen.add(text)
+        if text in TAG_TIP_DROP:
+            continue
+        side, kind = (p.strip() for p in row["Side / kind"].split("/"))
         tags = [_tag_name(t) for t in row["Tag"].split(",")]
-        tag_tips.append({"tags": tags, "side": side, "kind": kind, **_tip(row)})
+        tag_tips.append(
+            {"tags": tags, "side": side, "kind": kind, **_tip(row, TAG_TIP_ROLES.get(text))}
+        )
+    stale = sorted((set(TAG_TIP_ROLES) | TAG_TIP_DROP) - seen)
+    if stale:
+        print("Overrides that match no tag tip in the report (update the importer):")
+        for text in stale:
+            print(f"- {text}")
+        sys.exit(1)
 
     unknown = sorted(
         {t for c in champions.values() for t in c["tags"]}

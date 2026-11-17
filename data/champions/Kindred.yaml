@@ -10,14 +10,12 @@ as_enemy:
     patch: '26.23'
     verified: false
     source: https://matchupcoach.gg/matchup/jungle/elise-vs-kindred/
-    note: guide
     roles:
     - jungle
   - text: Once Kindred has her first item and several marks, stop dueling her.
     patch: '26.23'
     verified: false
     source: https://matchupcoach.gg/matchup/jungle/elise-vs-kindred/
-    note: guide
     roles:
     - jungle
   go_for:
@@ -25,14 +23,12 @@ as_enemy:
     patch: '26.23'
     verified: false
     source: https://matchupcoach.gg/matchup/jungle/elise-vs-kindred/
-    note: guide (templated)
     roles:
     - jungle
   - text: When Kindred marks one of your camps, ward it and set up an ambush there, because the mark pulls her to that camp.
     patch: '26.23'
     verified: false
     source: https://matchupcoach.gg/matchup/jungle/elise-vs-kindred/
-    note: guide
     roles:
     - jungle
 as_ally: []

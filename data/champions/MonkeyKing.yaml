@@ -10,7 +10,7 @@ as_enemy:
     patch: '26.23'
     verified: false
     source: general knowledge
-    note: general knowledge (whether clones block Cocoon is unconfirmed)
+    note: General knowledge (whether clones block Cocoon is unconfirmed)
     roles:
     - jungle
   go_for: []
