@@ -1,27 +1,43 @@
 """Build a game plan from a resolved lineup. Pure Python; no web code here."""
 
+from typing import Literal
+
 from pydantic import BaseModel
 
-from elise.content.models import Content, Tip
+from elise.content.models import ChampionFile, Content, Role, TagTip, Tip
 
 ELISE = "Elise"
+ALLY_ROLES: list[Role] = ["top", "mid", "bot", "support"]  # Elise is always your jungler
+ENEMY_ROLES: list[Role] = ["top", "jungle", "mid", "bot", "support"]
+TAG_TIP_LIMIT = 3  # per list; keeps a loading-screen read short
 _PRIORITY = {"high": 0, "normal": 1, "low": 2}
+
+Side = Literal["ally", "enemy"]
+Kind = Literal["tip", "watch_out", "go_for"]
 
 
 class InvalidLineup(ValueError):
     pass
 
 
+class PlanTip(BaseModel):
+    tip: Tip | TagTip
+    via_tag: str | None = None
+    via_label: str | None = None
+
+
 class AllySection(BaseModel):
+    role: Role
     champion: str
-    tips: list[Tip]
+    tips: list[PlanTip]
     has_data: bool
 
 
 class EnemySection(BaseModel):
+    role: Role
     champion: str
-    watch_out: list[Tip]
-    go_for: list[Tip]
+    watch_out: list[PlanTip]
+    go_for: list[PlanTip]
     has_data: bool
 
 
@@ -30,12 +46,12 @@ class GamePlan(BaseModel):
     enemies: list[EnemySection]
 
 
-def _check_lineup(allies: list[str], enemies: list[str]) -> None:
-    if len(allies) != 4 or len(enemies) != 5:
+def _check_lineup(allies: dict[Role, str], enemies: dict[Role, str]) -> None:
+    if set(allies) != set(ALLY_ROLES) or set(enemies) != set(ENEMY_ROLES):
         raise InvalidLineup(
-            f"Enter 4 allies and 5 enemies (got {len(allies)} and {len(enemies)})."
+            "Enter one ally for top, mid, bot and support, and one enemy for every position."
         )
-    everyone = allies + enemies
+    everyone = list(allies.values()) + list(enemies.values())
     if ELISE in everyone:
         raise InvalidLineup("Elise is you. Leave her out; she's always on your team.")
     dupes = sorted({c for c in everyone if everyone.count(c) > 1})
@@ -43,28 +59,61 @@ def _check_lineup(allies: list[str], enemies: list[str]) -> None:
         raise InvalidLineup(f"Each champion can only appear once: {', '.join(dupes)}.")
 
 
-def build_plan(allies: list[str], enemies: list[str], content: Content) -> GamePlan:
+def _fits_role(tip: Tip | TagTip, role: Role) -> bool:
+    return tip.roles is None or role in tip.roles
+
+
+def _tips_for(
+    champ: ChampionFile | None, role: Role, side: Side, kind: Kind, content: Content
+) -> list[PlanTip]:
+    if champ is None:
+        return []
+    if side == "ally":
+        own = champ.as_ally
+    else:
+        own = champ.as_enemy.watch_out if kind == "watch_out" else champ.as_enemy.go_for
+    result = [
+        PlanTip(tip=t)
+        for t in sorted(own, key=lambda t: _PRIORITY[t.priority])
+        if _fits_role(t, role)
+    ]
+
+    matched: list[tuple[int, int, PlanTip]] = []
+    for entry in content.tag_tips:
+        if entry.side != side or entry.kind != kind or not _fits_role(entry, role):
+            continue
+        via = next((t for t in entry.tags if t in champ.tags), None)
+        if via is None:
+            continue
+        plan_tip = PlanTip(tip=entry, via_tag=via, via_label=content.tags[via].label)
+        matched.append((_PRIORITY[entry.priority], champ.tags.index(via), plan_tip))
+    matched.sort(key=lambda m: m[:2])
+    return result + [m[2] for m in matched[:TAG_TIP_LIMIT]]
+
+
+def build_plan(allies: dict[Role, str], enemies: dict[Role, str], content: Content) -> GamePlan:
     _check_lineup(allies, enemies)
     champs = content.champions
-    ally_sections = [
-        AllySection(
-            champion=cid,
-            tips=list(champs[cid].as_ally) if cid in champs else [],
-            has_data=cid in champs,
-        )
-        for cid in allies
-    ]
-    enemy_sections = []
-    for cid in enemies:
-        data = champs.get(cid)
-        enemy_sections.append(
-            EnemySection(
+    return GamePlan(
+        allies=[
+            AllySection(
+                role=role,
                 champion=cid,
-                watch_out=list(data.as_enemy.watch_out) if data else [],
-                go_for=sorted(data.as_enemy.go_for, key=lambda t: _PRIORITY[t.priority])
-                if data
-                else [],
-                has_data=data is not None,
+                tips=_tips_for(champs.get(cid), role, "ally", "tip", content),
+                has_data=cid in champs,
             )
-        )
-    return GamePlan(allies=ally_sections, enemies=enemy_sections)
+            for role in ALLY_ROLES
+            for cid in [allies[role]]
+        ],
+        enemies=[
+            EnemySection(
+                role=role,
+                champion=cid,
+                watch_out=_tips_for(champs.get(cid), role, "enemy", "watch_out", content),
+                go_for=_tips_for(champs.get(cid), role, "enemy", "go_for", content),
+                has_data=cid in champs,
+            )
+            for role in ENEMY_ROLES
+            for cid in [enemies[role]]
+        ],
+    )
