@@ -1,0 +1,13 @@
+champion: MasterYi
+tags: [mobility.untargetable, threat.out_scales, role.burst]
+as_enemy:
+  watch_out:
+    - text: "Alpha Strike makes him untargetable. Cocoon cast into it is wasted."
+      patch: "26.22"
+      verified: false
+  go_for:
+    - text: "Cocoon right after Alpha Strike ends. His escape is on cooldown."
+      priority: high
+      patch: "26.22"
+      verified: false
+as_ally: []

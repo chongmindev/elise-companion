@@ -1,0 +1,10 @@
+id: plant-rappel
+title: "Leave plants unpopped so you can Rappel onto them"
+category: mobility
+description: "A plant you haven't popped can be a Rappel landing target, giving you an extra escape or gap-close route through terrain."
+how_to:
+  - "Note which plants near your path you haven't popped yet."
+  - "In spider form, cast E (Rappel) and target the unpopped plant to drop onto it."
+patch: "26.22"
+verified: false
+source: "user"
