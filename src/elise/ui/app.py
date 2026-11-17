@@ -12,8 +12,12 @@ from elise.engine.plan import InvalidLineup, build_plan
 from elise.engine.resolve import UnknownChampion, resolve_champion
 
 HERE = Path(__file__).parent
-ALLY_FIELDS = [f"ally{i}" for i in range(1, 5)]
-ENEMY_FIELDS = [f"enemy{i}" for i in range(1, 6)]
+# Scoreboard order. Elise is always your jungler, so allies have no jungle box.
+ROLES = {"top": "Top", "jungle": "Jungle", "mid": "Mid", "bot": "Bot", "support": "Support"}
+ALLY_ROLES = ["top", "mid", "bot", "support"]
+ENEMY_ROLES = list(ROLES)
+ALLY_FIELDS = [f"ally_{r}" for r in ALLY_ROLES]
+ENEMY_FIELDS = [f"enemy_{r}" for r in ENEMY_ROLES]
 
 
 def create_app(
@@ -40,7 +44,7 @@ def create_app(
         return templates.TemplateResponse(
             request,
             "index.html",
-            {"allies": ALLY_FIELDS, "enemies": ENEMY_FIELDS, "suggestions": suggestions},
+            {"roles": ROLES, "suggestions": suggestions},
         )
 
     @app.post("/plan", response_class=HTMLResponse)
@@ -55,7 +59,7 @@ def create_app(
         resolved: dict[str, str] = {}
         for field in ALLY_FIELDS + ENEMY_FIELDS:
             raw = str(form.get(field, ""))
-            label = f"{field[:-1]} {field[-1]}"
+            label = field.replace("_", " ")
             try:
                 resolved[field] = resolve_champion(raw, names, korean_names)
             except UnknownChampion:
@@ -69,7 +73,15 @@ def create_app(
         except InvalidLineup as e:
             return error(str(e))
         return templates.TemplateResponse(
-            request, "plan.html", {"plan": game_plan, "names": names}
+            request,
+            "plan.html",
+            {
+                "plan": game_plan,
+                "names": names,
+                "roles": ROLES,
+                "ally_roles": ALLY_ROLES,
+                "enemy_roles": ENEMY_ROLES,
+            },
         )
 
     return app

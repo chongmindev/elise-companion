@@ -15,9 +15,9 @@ NAMES = {
     "Thresh": "Thresh", "Syndra": "Syndra", "Garen": "Garen",
 }
 LINEUP = {
-    "ally1": "Leona", "ally2": "Ahri", "ally3": "Jinx", "ally4": "Darius",
-    "enemy1": "master yi", "enemy2": "Thresh", "enemy3": "kai'sa", "enemy4": "Syndra",
-    "enemy5": "wukong",
+    "ally_top": "Darius", "ally_mid": "Ahri", "ally_bot": "Jinx", "ally_support": "Leona",
+    "enemy_top": "wukong", "enemy_jungle": "master yi", "enemy_mid": "Syndra",
+    "enemy_bot": "kai'sa", "enemy_support": "Thresh",
 }
 
 
@@ -28,10 +28,11 @@ def client() -> TestClient:
 
 def test_index_has_nine_inputs_and_local_htmx(client):
     html = client.get("/").text
-    for i in range(1, 5):
-        assert f'name="ally{i}"' in html
-    for i in range(1, 6):
-        assert f'name="enemy{i}"' in html
+    for role in ("top", "mid", "bot", "support"):
+        assert f'name="ally_{role}"' in html
+    for role in ("top", "jungle", "mid", "bot", "support"):
+        assert f'name="enemy_{role}"' in html
+    assert 'name="ally_jungle"' not in html
     assert "/static/htmx.min.js" in html and "unpkg" not in html
 
 
@@ -56,18 +57,18 @@ def test_plan_no_data_champion(client):
 
 
 def test_unknown_champion_is_422_naming_input(client):
-    r = client.post("/plan", data={**LINEUP, "enemy3": "Yii"})
+    r = client.post("/plan", data={**LINEUP, "enemy_mid": "Yii"})
     assert r.status_code == 422
-    assert "Yii" in r.text and "enemy 3" in r.text
+    assert "Yii" in r.text and "enemy mid" in r.text
 
 
 def test_empty_box_is_422(client):
-    r = client.post("/plan", data={**LINEUP, "ally2": ""})
-    assert r.status_code == 422 and "ally 2" in r.text
+    r = client.post("/plan", data={**LINEUP, "ally_support": ""})
+    assert r.status_code == 422 and "ally support" in r.text
 
 
 def test_elise_enemy_is_422(client):
-    r = client.post("/plan", data={**LINEUP, "enemy1": "Elise"})
+    r = client.post("/plan", data={**LINEUP, "enemy_jungle": "Elise"})
     assert r.status_code == 422 and "Elise" in r.text
 
 
@@ -120,7 +121,7 @@ KO = {"MasterYi": "마스터 이", "MonkeyKing": "오공", "Kaisa": "카이사",
 
 def test_plan_accepts_korean_names():
     app = create_app(load_content(paths.data_dir()), NAMES, KO)
-    data = {**LINEUP, "enemy1": "마스터 이", "enemy5": "오공", "ally1": "레오나"}
+    data = {**LINEUP, "enemy_jungle": "마스터 이", "enemy_top": "오공", "ally_support": "레오나"}
     r = TestClient(app).post("/plan", data=data)
     assert r.status_code == 200 and "Alpha Strike" in r.text
 
@@ -132,7 +133,7 @@ def test_main_loads_korean_names(monkeypatch):
                         lambda self, v, locale="en_US": KO if locale == "ko_KR" else NAMES)
     monkeypatch.setattr(server.uvicorn, "run", lambda app, **kw: captured.update(app=app))
     server.main()
-    r = TestClient(captured["app"]).post("/plan", data={**LINEUP, "enemy1": "마스터 이"})
+    r = TestClient(captured["app"]).post("/plan", data={**LINEUP, "enemy_jungle": "마스터 이"})
     assert "Alpha Strike" in r.text
 
 
@@ -158,3 +159,19 @@ def test_inputs_offer_champion_suggestions():
     assert '<option value="Master Yi">' in html and '<option value="마스터 이">' in html
     assert '<option value="Wukong">' in html and '<option value="오공">' in html
     assert 'value="Elise"' not in html and 'value="엘리스"' not in html
+
+
+def test_index_rows_follow_positions(client):
+    html = client.get("/").text
+    order = [html.index(f'name="enemy_{r}"') for r in ("top", "jungle", "mid", "bot", "support")]
+    assert order == sorted(order)
+    for label in ("Top", "Jungle", "Mid", "Bot", "Support"):
+        assert f">{label}<" in html
+    jungle_row = html[html.index(">Jungle<"):html.index('name="enemy_jungle"')]
+    assert "Elise (you)" in jungle_row
+
+
+def test_plan_labels_positions(client):
+    html = client.post("/plan", data=LINEUP).text
+    assert html.index("Top") < html.index("Wukong") < html.index("Jungle") < html.index("Master Yi")
+    assert "Support" in html

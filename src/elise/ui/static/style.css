@@ -1,11 +1,11 @@
 :root {
   --bg: #fafaf9; --fg: #1c1917; --muted: #78716c; --card: #ffffff; --line: #e7e5e4;
-  --accent: #7c3aed; --warn-bg: #fef3c7; --warn-fg: #92400e; --err: #b91c1c;
+  --accent: #7c3aed; --ally: #2563eb; --enemy: #dc2626; --warn-bg: #fef3c7; --warn-fg: #92400e; --err: #b91c1c;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #1c1917; --fg: #f5f5f4; --muted: #a8a29e; --card: #292524; --line: #44403c;
-    --accent: #a78bfa; --warn-bg: #451a03; --warn-fg: #fcd34d; --err: #f87171;
+    --accent: #a78bfa; --ally: #60a5fa; --enemy: #f87171; --warn-bg: #451a03; --warn-fg: #fcd34d; --err: #f87171;
   }
 }
 * { box-sizing: border-box; }
@@ -16,8 +16,6 @@ h2 { margin: 32px 0 8px; font-size: 1.1rem; text-transform: uppercase; letter-sp
 h3 { margin: 0 0 4px; }
 h4 { margin: 8px 0 0; font-size: .9rem; color: var(--muted); }
 .lineup { display: grid; gap: 12px; }
-fieldset { border: 1px solid var(--line); border-radius: 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; padding: 12px; }
-legend { padding: 0 4px; font-weight: 600; }
 input { padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--fg); font: inherit; }
 button { justify-self: start; padding: 8px 16px; border: 0; border-radius: 6px; background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
 .champ { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin: 8px 0; }
@@ -25,3 +23,12 @@ button { justify-self: start; padding: 8px 16px; border: 0; border-radius: 6px; 
 .muted { color: var(--muted); }
 .badge-unverified { font-size: .75rem; background: var(--warn-bg); color: var(--warn-fg); border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
 .error { color: var(--err); font-weight: 600; }
+.board { display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px 12px; align-items: center; }
+.board-head { font-weight: 600; color: var(--ally); border-bottom: 2px solid var(--ally); padding-bottom: 4px; }
+.board-head:first-child { border: 0; }
+.board-head.enemy { color: var(--enemy); border-color: var(--enemy); }
+.role { font-size: .85rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.board input { width: 100%; min-width: 0; border-left: 3px solid var(--ally); }
+.board input.enemy { border-left-color: var(--enemy); }
+.you { padding: 8px; border-radius: 6px; border: 1px dashed var(--accent); color: var(--accent); font-weight: 600; }
+.pos { font-size: .75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-right: 4px; }

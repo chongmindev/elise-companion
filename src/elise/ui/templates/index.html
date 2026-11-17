@@ -2,18 +2,20 @@
 {% block content %}
 <h1>Elise Companion</h1>
 <form hx-post="/plan" hx-target="#plan" class="lineup">
-  <fieldset>
-    <legend>Allies <span class="muted">(you're Elise)</span></legend>
-    {% for f in allies %}
-    <input name="{{ f }}" placeholder="Ally {{ loop.index }}" list="champions" autocomplete="off" required>
+  <div class="board" role="group" aria-label="Lineup by position">
+    <div class="board-head"></div>
+    <div class="board-head">Your team</div>
+    <div class="board-head enemy">Enemy team</div>
+    {% for role, label in roles.items() %}
+    <div class="role">{{ label }}</div>
+    {% if role == "jungle" %}
+    <div class="you">Elise (you)</div>
+    {% else %}
+    <input name="ally_{{ role }}" aria-label="Your {{ label }}" placeholder="{{ label }}" list="champions" autocomplete="off" required>
+    {% endif %}
+    <input name="enemy_{{ role }}" aria-label="Enemy {{ label }}" placeholder="{{ label }}" list="champions" autocomplete="off" required class="enemy">
     {% endfor %}
-  </fieldset>
-  <fieldset>
-    <legend>Enemies</legend>
-    {% for f in enemies %}
-    <input name="{{ f }}" placeholder="Enemy {{ loop.index }}" list="champions" autocomplete="off" required>
-    {% endfor %}
-  </fieldset>
+  </div>
   <datalist id="champions">
     {%- for name in suggestions %}
     <option value="{{ name }}">
