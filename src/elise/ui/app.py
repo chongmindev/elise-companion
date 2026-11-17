@@ -28,11 +28,19 @@ def create_app(
     app.state.korean_names = korean_names
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
     templates = Jinja2Templates(directory=HERE / "templates")
+    # Dropdown suggestions: English names, then Korean. Elise is you, so she's left out.
+    suggestions = [
+        name
+        for source in (names, korean_names)
+        for name in sorted(n for cid, n in source.items() if cid != "Elise")
+    ]
 
     @app.get("/", response_class=HTMLResponse)
     def index(request: Request):
         return templates.TemplateResponse(
-            request, "index.html", {"allies": ALLY_FIELDS, "enemies": ENEMY_FIELDS}
+            request,
+            "index.html",
+            {"allies": ALLY_FIELDS, "enemies": ENEMY_FIELDS, "suggestions": suggestions},
         )
 
     @app.post("/plan", response_class=HTMLResponse)

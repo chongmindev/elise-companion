@@ -149,3 +149,12 @@ def test_main_korean_fetch_failure_keeps_english(monkeypatch, capsys):
     server.main()
     assert TestClient(captured["app"]).post("/plan", data=LINEUP).status_code == 200
     assert "korean" in capsys.readouterr().err.lower()
+
+
+def test_inputs_offer_champion_suggestions():
+    html = TestClient(create_app(load_content(paths.data_dir()), NAMES, KO)).get("/").text
+    assert '<datalist id="champions">' in html
+    assert html.count('list="champions"') == 9
+    assert '<option value="Master Yi">' in html and '<option value="마스터 이">' in html
+    assert '<option value="Wukong">' in html and '<option value="오공">' in html
+    assert 'value="Elise"' not in html and 'value="엘리스"' not in html

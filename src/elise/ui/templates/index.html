@@ -5,15 +5,20 @@
   <fieldset>
     <legend>Allies <span class="muted">(you're Elise)</span></legend>
     {% for f in allies %}
-    <input name="{{ f }}" placeholder="Ally {{ loop.index }}" autocomplete="off" required>
+    <input name="{{ f }}" placeholder="Ally {{ loop.index }}" list="champions" autocomplete="off" required>
     {% endfor %}
   </fieldset>
   <fieldset>
     <legend>Enemies</legend>
     {% for f in enemies %}
-    <input name="{{ f }}" placeholder="Enemy {{ loop.index }}" autocomplete="off" required>
+    <input name="{{ f }}" placeholder="Enemy {{ loop.index }}" list="champions" autocomplete="off" required>
     {% endfor %}
   </fieldset>
+  <datalist id="champions">
+    {%- for name in suggestions %}
+    <option value="{{ name }}">
+    {%- endfor %}
+  </datalist>
   <button type="submit">Game plan</button>
 </form>
 <section id="plan" aria-live="polite"></section>
