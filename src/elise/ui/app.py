@@ -1,48 +1,82 @@
 """FastAPI app: the input form and the game plan partial."""
 
+import json
 from pathlib import Path
 
-from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from elise.content.models import Content
 from elise.engine.plan import ALLY_ROLES, ENEMY_ROLES, InvalidLineup, build_plan
 from elise.engine.resolve import UnknownChampion, resolve_champion
+from elise.ingest.ddragon import IngestError
+from elise.ingest.icons import IconCache
+from elise.ui.abilities import ability_icons
 
 HERE = Path(__file__).parent
 # Display labels in scoreboard order. Elise is always your jungler, so allies have no jungle box.
 ROLES = {"top": "Top", "jungle": "Jungle", "mid": "Mid", "bot": "Bot", "support": "Support"}
 ALLY_FIELDS = [f"ally_{r}" for r in ALLY_ROLES]
 ENEMY_FIELDS = [f"enemy_{r}" for r in ENEMY_ROLES]
+ICON_CACHE_HEADERS = {"Cache-Control": "public, max-age=604800"}
+
+
+def _script_json(data) -> str:
+    """JSON that is safe inside a <script> element (no "</script>" can appear)."""
+    return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e")
 
 
 def create_app(
-    content: Content, names: dict[str, str], korean_names: dict[str, str] | None = None
+    content: Content,
+    names: dict[str, str],
+    korean_names: dict[str, str] | None = None,
+    icons: IconCache | None = None,
 ) -> FastAPI:
     """`names` are English display names (shown in the page); `korean_names` are also
-    accepted as input."""
+    accepted as input. Without `icons`, icon URLs 404 and the page shows plain letters."""
     korean_names = korean_names or {}
     app = FastAPI(title="Elise Companion")
     app.state.content = content
     app.state.names = names
     app.state.korean_names = korean_names
+    app.state.icons = icons
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
     templates = Jinja2Templates(directory=HERE / "templates")
-    # Dropdown suggestions: English names, then Korean. Elise is you, so she's left out.
-    suggestions = [
-        name
-        for source in (names, korean_names)
-        for name in sorted(n for cid, n in source.items() if cid != "Elise")
-    ]
+    templates.env.filters["ability_icons"] = ability_icons
+    # Dropdown entries, sorted by English name. Elise is you, so she's left out.
+    champion_data = _script_json(sorted(
+        ({"id": cid, "en": en, "ko": korean_names.get(cid, "")}
+         for cid, en in names.items() if cid != "Elise"),
+        key=lambda c: c["en"],
+    ))
+
+    def _icon(fetch, key: str) -> FileResponse:
+        if icons is None:
+            raise HTTPException(404)
+        try:
+            path = fetch(key)
+        except (KeyError, IngestError):
+            raise HTTPException(404) from None
+        return FileResponse(path, media_type="image/png", headers=ICON_CACHE_HEADERS)
+
+    @app.get("/icons/ability/{name}.png")
+    def ability_icon(name: str):
+        return _icon(lambda n: icons.ability(n), name)
+
+    @app.get("/icons/champion/{champion_id}.png")
+    def champion_icon(champion_id: str):
+        if champion_id not in names:
+            raise HTTPException(404)
+        return _icon(lambda c: icons.champion(c), champion_id)
 
     @app.get("/", response_class=HTMLResponse)
     def index(request: Request):
         return templates.TemplateResponse(
             request,
             "index.html",
-            {"roles": ROLES, "suggestions": suggestions},
+            {"roles": ROLES, "champion_data": champion_data},
         )
 
     @app.post("/plan", response_class=HTMLResponse)

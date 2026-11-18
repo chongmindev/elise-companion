@@ -10,6 +10,7 @@ from elise.content.loader import load_content
 from elise.content.models import Content, ContentError
 from elise.engine.resolve import UnknownChampion, resolve_champion
 from elise.ingest.ddragon import DataDragon, IngestError
+from elise.ingest.icons import IconCache
 from elise.ui.app import create_app
 
 
@@ -36,8 +37,9 @@ def main() -> None:
         print(f"Content error: {e}", file=sys.stderr)
         sys.exit(1)
 
+    client = httpx.Client(timeout=10)
     try:
-        dd = DataDragon(httpx.Client(timeout=10), paths.cache_dir())
+        dd = DataDragon(client, paths.cache_dir())
         version = dd.latest_version()
         names = dd.champion_names(version)
         _warn_unknown_champion_files(content, names)
@@ -58,4 +60,7 @@ def main() -> None:
             print(f"Warning: Korean champion names unavailable ({e}). "
                   "English names still work.", file=sys.stderr)
 
-    uvicorn.run(create_app(content, names, korean_names), host="127.0.0.1", port=8000)
+    # Offline, ability icons still work from the cache; champion icons need a version.
+    icons = IconCache(client, paths.cache_dir(), version)
+    app = create_app(content, names, korean_names, icons=icons)
+    uvicorn.run(app, host="127.0.0.1", port=8000)

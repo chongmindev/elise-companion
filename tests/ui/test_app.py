@@ -136,6 +136,19 @@ def test_main_loads_korean_names(monkeypatch):
     server.main()
     r = TestClient(captured["app"]).post("/plan", data={**LINEUP, "enemy_jungle": "마스터 이"})
     assert "Alpha Strike" in r.text
+    assert captured["app"].state.icons.version == "26.22.1"
+
+
+def test_main_offline_still_has_ability_icons(monkeypatch):
+    def offline(self):
+        raise IngestError("offline")
+
+    captured = {}
+    monkeypatch.setattr(server.DataDragon, "latest_version", offline)
+    monkeypatch.setattr(server.uvicorn, "run", lambda app, **kw: captured.update(app=app))
+    server.main()
+    icons = captured["app"].state.icons
+    assert icons is not None and icons.version is None
 
 
 def test_main_korean_fetch_failure_keeps_english(monkeypatch, capsys):
@@ -153,13 +166,33 @@ def test_main_korean_fetch_failure_keeps_english(monkeypatch, capsys):
     assert "korean" in capsys.readouterr().err.lower()
 
 
-def test_inputs_offer_champion_suggestions():
+def _champion_data(html: str) -> list[dict]:
+    start = html.index('<script type="application/json" id="champion-data">')
+    body = html[html.index(">", start) + 1 : html.index("</script>", start)]
+    return json.loads(body)
+
+
+def test_inputs_use_custom_dropdown():
     html = TestClient(create_app(load_content(paths.data_dir()), NAMES, KO)).get("/").text
-    assert '<datalist id="champions">' in html
-    assert html.count('list="champions"') == 9
-    assert '<option value="Master Yi">' in html and '<option value="마스터 이">' in html
-    assert '<option value="Wukong">' in html and '<option value="오공">' in html
-    assert 'value="Elise"' not in html and 'value="엘리스"' not in html
+    assert "<datalist" not in html and 'list="champions"' not in html
+    assert html.count("data-combobox") == 9
+    assert "/static/combobox.js" in html
+    data = _champion_data(html)
+    assert {"id": "MasterYi", "en": "Master Yi", "ko": "마스터 이"} in data
+    assert {"id": "MonkeyKing", "en": "Wukong", "ko": "오공"} in data
+    assert all(c["id"] != "Elise" for c in data)
+    assert [c["en"] for c in data] == sorted(c["en"] for c in data)
+
+
+def test_champion_data_is_script_safe():
+    names = {**NAMES, "Garen": "</script><b>x"}
+    html = TestClient(create_app(load_content(paths.data_dir()), names)).get("/").text
+    assert "</script><b>x" not in html
+    assert {"id": "Garen", "en": "</script><b>x", "ko": ""} in _champion_data(html)
+
+
+def test_static_combobox_served(client):
+    assert client.get("/static/combobox.js").status_code == 200
 
 
 def test_index_rows_follow_positions(client):
@@ -185,7 +218,7 @@ def _content_with(champions, tag_tips=()):
                    tag_tips=list(tag_tips))
 
 
-def test_plan_shows_via_label_note_and_source():
+def test_plan_shows_via_label_and_note_but_no_source():
     from elise.content.models import ChampionFile, TagTip
     garen = ChampionFile(champion="Garen", tags=["cc.guaranteed"])
     tt = TagTip(tags=["cc.guaranteed"], side="enemy", kind="watch_out", text="Tag tip text.",
@@ -194,17 +227,59 @@ def test_plan_shows_via_label_note_and_source():
     app = create_app(_content_with([garen], [tt]), NAMES)
     body = TestClient(app).post("/plan", data={**LINEUP, "enemy_top": "Garen"}).text
     assert "Tag tip text." in body and "via 확정 CC" in body and "disputed: x" in body
-    assert 'href="https://wiki.leagueoflegends.com/en-us/Elise"' in body
-    assert "general knowledge" in body
+    assert "wiki.leagueoflegends.com" not in body and "general knowledge" not in body
+    assert "Source" not in body
 
 
-def test_general_knowledge_source_is_text():
+def test_plan_shows_ability_icons_in_tips():
     from elise.content.models import ChampionFile, EnemyTips, Tip
     garen = ChampionFile(champion="Garen", tags=[], as_enemy=EnemyTips(watch_out=[
-        Tip(text="Own tip.", patch="26.23", verified=False, source="general knowledge")]))
+        Tip(text="Rappel his ult, then Cocoon.", patch="26.23", verified=False)]))
     body = TestClient(create_app(_content_with([garen]), NAMES)).post(
         "/plan", data={**LINEUP, "enemy_top": "Garen"}).text
-    assert "general knowledge" in body and 'href="general' not in body
+    assert 'aria-label="Rappel (spider E)"' in body and 'aria-label="Cocoon (human E)"' in body
+    assert "ab-legend" in body
+
+
+PNG = b"\x89PNG fake"
+
+
+def _icon_app(requests: list[str]):
+    import httpx
+
+    from elise.ingest.icons import IconCache
+
+    def handler(request):
+        requests.append(str(request.url))
+        return httpx.Response(200, content=PNG)
+
+    def build(tmp_path):
+        icons = IconCache(httpx.Client(transport=httpx.MockTransport(handler)), tmp_path,
+                          version="16.23.1")
+        return TestClient(create_app(load_content(paths.data_dir()), NAMES, icons=icons))
+    return build
+
+
+def test_icon_routes_serve_cached_png(tmp_path):
+    reqs: list[str] = []
+    client = _icon_app(reqs)(tmp_path)
+    r = client.get("/icons/ability/elisehumane.png")
+    assert r.status_code == 200 and r.content == PNG and r.headers["content-type"] == "image/png"
+    r = client.get("/icons/champion/MasterYi.png")
+    assert r.status_code == 200 and r.content == PNG
+    assert "max-age" in r.headers["cache-control"]
+
+
+def test_icon_routes_reject_unknown_names(tmp_path):
+    reqs: list[str] = []
+    client = _icon_app(reqs)(tmp_path)
+    assert client.get("/icons/ability/nope.png").status_code == 404
+    assert client.get("/icons/champion/NotAChamp.png").status_code == 404
+    assert reqs == []
+
+
+def test_icon_routes_404_without_icon_cache(client):
+    assert client.get("/icons/ability/eliser.png").status_code == 404
 
 
 def test_off_role_tip_hidden_in_page():

@@ -1,15 +1,12 @@
 {% macro tip_item(pt) -%}
 {%- set tip = pt.tip -%}
-<li>{{ tip.text }}
+<li>{{ tip.text | ability_icons }}
   {%- if pt.via_label %} <span class="via">via {{ pt.via_label }}</span>{% endif %}
   {%- if not tip.verified %} <span class="badge-unverified">unverified · patch {{ tip.patch }}</span>{% endif %}
-  {%- if tip.note %}<small class="note">{{ tip.note }}</small>{% endif %}
-  {%- if tip.source %}<small class="source">Source:
-    {%- for part in tip.source.split(";") %}{% set part = part.strip() %}
-    {% if part.startswith("http") %}<a href="{{ part }}" target="_blank" rel="noopener">{{ part.split("/")[2] }}</a>{% else %}{{ part }}{% endif %}{% if not loop.last %};{% endif %}
-    {%- endfor %}</small>{% endif %}
+  {%- if tip.note %}<small class="note">{{ tip.note | ability_icons }}</small>{% endif %}
 </li>
 {%- endmacro %}
+<p class="ab-legend"><span class="ab ab-human" aria-hidden="true" style="--icon:url(/icons/ability/elisehumanq.png)"><b>Q</b></span> human form <span class="ab ab-spider" aria-hidden="true" style="--icon:url(/icons/ability/elisespiderq.png)"><b>Q</b></span> spider form <span class="muted">· hover an icon for its name</span></p>
 <h2>Enemies</h2>
 {% for e in plan.enemies %}
 <article class="champ">

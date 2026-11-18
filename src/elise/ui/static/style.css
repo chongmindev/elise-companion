@@ -37,3 +37,29 @@ button { justify-self: start; padding: 8px 16px; border: 0; border-radius: 6px; 
 .note { display: block; color: var(--warn-fg); font-size: .8rem; }
 .source { display: block; color: var(--muted); font-size: .75rem; }
 .source a { color: var(--muted); }
+/* Elise ability chips: the spell icon, its key, and a ring for the form it's cast in */
+:root { --human: #7c3aed; --spider: #e11d48; }
+@media (prefers-color-scheme: dark) { :root { --human: #a78bfa; --spider: #fb7185; } }
+.ab { position: relative; display: inline-block; width: 1.6em; height: 1.6em; vertical-align: -0.45em; margin: 0 1px;
+  border-radius: 5px; border: 2px solid var(--human); background: var(--human) var(--icon, none) center / cover no-repeat; }
+.ab-spider { border-color: var(--spider); background-color: var(--spider); }
+.ab b { position: absolute; right: -4px; bottom: -5px; min-width: 1.05em; padding: 0 2px; border-radius: 3px;
+  font-size: .7em; font-weight: 800; line-height: 1.25; text-align: center; color: #fff; background: var(--human); }
+.ab-spider b { background: var(--spider); }
+.ab-legend { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: .85rem; margin: 16px 0 0; }
+.ab-legend .ab { margin-left: 8px; }
+.ab-legend .ab:first-child { margin-left: 0; }
+
+/* Champion picker */
+.combo { position: relative; min-width: 0; }
+.combo input { width: 100%; }
+.board .combo input.picked { padding-left: 38px; background: var(--card) var(--champ-icon) 6px center / 24px 24px no-repeat; }
+.listbox { position: absolute; z-index: 10; top: calc(100% + 4px); left: 0; right: 0; max-height: 300px; overflow-y: auto;
+  margin: 0; padding: 4px; list-style: none; background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / .18); }
+.listbox li { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 6px; cursor: pointer; }
+.listbox li[aria-selected="true"], .listbox li:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.listbox img { width: 28px; height: 28px; border-radius: 4px; flex: none; background: var(--line); }
+.listbox img.missing { visibility: hidden; }
+.listbox .ko { margin-left: auto; color: var(--muted); font-size: .85rem; }
+.listbox .empty { color: var(--muted); cursor: default; }

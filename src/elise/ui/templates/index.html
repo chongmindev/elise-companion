@@ -11,17 +11,14 @@
     {% if role == "jungle" %}
     <div class="you">Elise (you)</div>
     {% else %}
-    <input name="ally_{{ role }}" aria-label="Your {{ label }}" placeholder="{{ label }}" list="champions" autocomplete="off" required>
+    <input name="ally_{{ role }}" aria-label="Your {{ label }}" placeholder="{{ label }}" data-combobox autocomplete="off" spellcheck="false" required>
     {% endif %}
-    <input name="enemy_{{ role }}" aria-label="Enemy {{ label }}" placeholder="{{ label }}" list="champions" autocomplete="off" required class="enemy">
+    <input name="enemy_{{ role }}" aria-label="Enemy {{ label }}" placeholder="{{ label }}" data-combobox autocomplete="off" spellcheck="false" required class="enemy">
     {% endfor %}
   </div>
-  <datalist id="champions">
-    {%- for name in suggestions %}
-    <option value="{{ name }}">
-    {%- endfor %}
-  </datalist>
   <button type="submit">Game plan</button>
 </form>
 <section id="plan" aria-live="polite"></section>
+<script type="application/json" id="champion-data">{{ champion_data | safe }}</script>
+<script src="/static/combobox.js"></script>
 {% endblock %}
