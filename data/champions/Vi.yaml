@@ -20,3 +20,17 @@ as_enemy:
     roles:
     - jungle
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: even
+    2:
+      rating: even
+    3:
+      rating: even
+    6:
+      rating: even
+      why: Her ult can't be stopped; Rappel after it lands.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

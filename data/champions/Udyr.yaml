@@ -13,3 +13,18 @@ as_enemy:
     - jungle
   go_for: []
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: unfavored
+      why: His stances out-duel you early.
+    2:
+      rating: unfavored
+    3:
+      rating: even
+    6:
+      rating: unfavored
+      why: His sustain wins long fights; don't take them.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

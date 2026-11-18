@@ -22,3 +22,18 @@ as_enemy:
     - jungle
   go_for: []
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: even
+    2:
+      rating: even
+    3:
+      rating: favored
+      why: Cocoon after his flag-and-drag is used.
+    6:
+      rating: even
+      why: His ult traps you; Rappel out of it.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

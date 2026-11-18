@@ -292,3 +292,24 @@ def test_off_role_tip_hidden_in_page():
     body = TestClient(app).post(
         "/plan", data={**LINEUP, "enemy_top": "wukong", "enemy_jungle": "Garen"}).text
     assert "Jungle only tip." in body
+
+
+def test_plan_shows_duel_row_for_enemy_jungler():
+    from elise.content.models import ChampionFile, Duel
+    d = Duel(patch="26.23", verified=False, source="general knowledge", levels={
+        1: {"rating": "favored"}, 2: {"rating": "favored"}, 3: {"rating": "even"},
+        6: {"rating": "unfavored", "why": "Alpha Strike dodges Cocoon."}})
+    yi = ChampionFile(champion="MasterYi", tags=[], duel=d)
+    body = TestClient(create_app(_content_with([yi]), NAMES)).post("/plan", data=LINEUP).text
+    assert body.count('class="duel"') == 1
+    row = body[body.index('class="duel"'):]
+    for level in ("Lv 1", "Lv 2", "Lv 3", "Lv 6"):
+        assert level in row
+    assert "duel-favored" in row and "duel-even" in row and "duel-unfavored" in row
+    assert 'aria-label="Cocoon (human E)"' in row
+    assert "unverified" in row
+
+
+def test_plan_says_when_jungler_has_no_duel(client):
+    body = TestClient(create_app(_content_with([]), NAMES)).post("/plan", data=LINEUP).text
+    assert "No 1v1 rating yet" in body

@@ -7,3 +7,18 @@ as_enemy:
   watch_out: []
   go_for: []
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: even
+    2:
+      rating: even
+    3:
+      rating: even
+      why: Cocoon her before her pack burst.
+    6:
+      rating: even
+      why: Her burst can kill you before you swap forms.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

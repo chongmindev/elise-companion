@@ -19,3 +19,17 @@ as_enemy:
     roles:
     - jungle
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: favored
+      why: He has no escape; dive him whenever you see him.
+    2:
+      rating: favored
+    3:
+      rating: favored
+    6:
+      rating: favored
+  patch: '26.23'
+  verified: false
+  source: general knowledge

@@ -20,3 +20,18 @@ as_enemy:
     - jungle
   go_for: []
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: even
+    2:
+      rating: even
+      why: His boxes fear you; fight away from box spots.
+    3:
+      rating: favored
+    6:
+      rating: even
+      why: Cocoon the real Shaco, not his clone.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

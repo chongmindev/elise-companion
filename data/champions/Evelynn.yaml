@@ -20,3 +20,18 @@ as_enemy:
     roles:
     - jungle
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: favored
+      why: She is weak before 6; invade and fight her.
+    2:
+      rating: favored
+    3:
+      rating: favored
+    6:
+      rating: even
+      why: She strikes from camouflage; keep Cocoon for her.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

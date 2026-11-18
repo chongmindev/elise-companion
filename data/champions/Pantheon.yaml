@@ -12,3 +12,18 @@ as_ally:
   patch: '26.23'
   verified: false
   source: general knowledge
+duel:
+  levels:
+    1:
+      rating: unfavored
+      why: His early damage is very high.
+    2:
+      rating: unfavored
+    3:
+      rating: even
+      why: Cocoon him before his stun lands.
+    6:
+      rating: even
+  patch: '26.23'
+  verified: false
+  source: general knowledge

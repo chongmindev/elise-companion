@@ -25,3 +25,18 @@ as_enemy:
     roles:
     - jungle
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: favored
+      why: Fight him early, before his double-strike stacks.
+    2:
+      rating: favored
+    3:
+      rating: even
+    6:
+      rating: unfavored
+      why: Alpha Strike dodges Cocoon; fight only with a teammate's CC.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

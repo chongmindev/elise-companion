@@ -15,3 +15,18 @@ as_enemy:
     roles:
     - jungle
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: even
+    2:
+      rating: even
+    3:
+      rating: favored
+      why: Cocoon after his dash, while his escape is down.
+    6:
+      rating: even
+      why: His ult undoes your burst; bait it first.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

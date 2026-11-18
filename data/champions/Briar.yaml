@@ -20,3 +20,19 @@ as_enemy:
     roles:
     - jungle
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: unfavored
+      why: Her self-heal out-sustains your early trades.
+    2:
+      rating: even
+    3:
+      rating: even
+      why: Cocoon stops her frenzy chase.
+    6:
+      rating: unfavored
+      why: Her ult engages from far; don't fight her healthy.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

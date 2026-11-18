@@ -20,3 +20,18 @@ as_enemy:
     roles:
     - jungle
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: favored
+    2:
+      rating: favored
+      why: His early damage is low; burst him.
+    3:
+      rating: favored
+    6:
+      rating: even
+      why: His blobs keep him alive; kill him fast.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

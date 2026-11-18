@@ -4,7 +4,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from elise.content.models import ChampionFile, Content, Role, TagTip, Tip
+from elise.content.models import ChampionFile, Content, Duel, Role, TagTip, Tip
 
 ELISE = "Elise"
 ALLY_ROLES: list[Role] = ["top", "mid", "bot", "support"]  # Elise is always your jungler
@@ -39,6 +39,7 @@ class EnemySection(BaseModel):
     watch_out: list[PlanTip]
     go_for: list[PlanTip]
     has_data: bool
+    duel: Duel | None = None  # only for the enemy jungler, who is the one Elise fights
 
 
 class GamePlan(BaseModel):
@@ -112,6 +113,7 @@ def build_plan(allies: dict[Role, str], enemies: dict[Role, str], content: Conte
                 watch_out=_tips_for(champs.get(cid), role, "enemy", "watch_out", content),
                 go_for=_tips_for(champs.get(cid), role, "enemy", "go_for", content),
                 has_data=cid in champs,
+                duel=champs[cid].duel if role == "jungle" and cid in champs else None,
             )
             for role in ENEMY_ROLES
             for cid in [enemies[role]]

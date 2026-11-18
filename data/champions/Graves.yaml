@@ -27,3 +27,19 @@ as_enemy:
     roles:
     - jungle
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: unfavored
+      why: His shotgun trades harder early.
+    2:
+      rating: unfavored
+    3:
+      rating: even
+      why: Land Cocoon or don't fight him.
+    6:
+      rating: unfavored
+      why: His burst and dash win a fair fight.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

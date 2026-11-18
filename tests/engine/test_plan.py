@@ -169,3 +169,23 @@ def test_engine_has_no_web_imports():
         bad = [m for m in mods
                if m.split(".")[0] in {"fastapi", "jinja2", "starlette"} or m.startswith("elise.ui")]
         assert not bad, f"{f.name} imports {bad}"
+
+
+def duel(*ratings):
+    from elise.content.models import Duel
+    return Duel(patch="26.23", verified=False, source="general knowledge",
+                levels={lv: {"rating": r} for lv, r in zip((1, 2, 3, 6), ratings)})
+
+
+def test_duel_shown_only_for_enemy_jungler():
+    d = duel("even", "favored", "favored", "unfavored")
+    yi = ChampionFile(champion="MasterYi", tags=[], duel=d)
+    graves = ChampionFile(champion="Graves", tags=[], duel=d)
+    plan = build_plan(ALLIES, {**ENEMIES, "top": "Graves"}, content([yi, graves]))
+    assert plan.enemies[1].duel == d
+    assert plan.enemies[0].duel is None
+
+
+def test_jungler_without_duel_is_none():
+    plan = build_plan(ALLIES, ENEMIES, content([ChampionFile(champion="MasterYi", tags=[])]))
+    assert plan.enemies[1].duel is None

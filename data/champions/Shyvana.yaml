@@ -22,3 +22,18 @@ as_enemy:
     roles:
     - jungle
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: favored
+    2:
+      rating: favored
+      why: She is weak before her items; take her camps.
+    3:
+      rating: favored
+    6:
+      rating: unfavored
+      why: Dragon form out-tanks your burst.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

@@ -26,3 +26,18 @@ as_enemy:
     roles:
     - jungle
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: even
+    2:
+      rating: even
+    3:
+      rating: even
+      why: Fight him in open space, not near walls.
+    6:
+      rating: unfavored
+      why: Isolated, he out-bursts you; fight only with help.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

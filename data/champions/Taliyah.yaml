@@ -18,3 +18,18 @@ as_ally:
   patch: '26.23'
   verified: false
   source: general knowledge
+duel:
+  levels:
+    1:
+      rating: favored
+    2:
+      rating: favored
+      why: She is fragile early; dive her.
+    3:
+      rating: favored
+    6:
+      rating: even
+      why: Her wall splits fights; don't chase over it.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

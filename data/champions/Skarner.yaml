@@ -16,3 +16,18 @@ as_enemy:
     - jungle
   go_for: []
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: even
+    2:
+      rating: favored
+    3:
+      rating: favored
+      why: Cocoon him before he grabs you.
+    6:
+      rating: even
+      why: His ult drags you to his team; keep Rappel.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

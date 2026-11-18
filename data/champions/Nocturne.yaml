@@ -20,3 +20,18 @@ as_enemy:
     - jungle
   go_for: []
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: even
+    2:
+      rating: even
+    3:
+      rating: favored
+      why: Bait his spell shield before Cocoon.
+    6:
+      rating: unfavored
+      why: His ult blinds you and dives you; don't fight alone.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

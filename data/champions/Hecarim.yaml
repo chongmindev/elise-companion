@@ -13,3 +13,18 @@ as_enemy:
     roles:
     - jungle
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: even
+    2:
+      rating: favored
+    3:
+      rating: favored
+      why: Cocoon him before his charge lands.
+    6:
+      rating: even
+      why: His ult fear wins if you can't Rappel it.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

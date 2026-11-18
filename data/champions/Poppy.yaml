@@ -22,3 +22,18 @@ as_ally:
   patch: '26.23'
   verified: false
   source: general knowledge
+duel:
+  levels:
+    1:
+      rating: even
+    2:
+      rating: even
+    3:
+      rating: even
+      why: Her W stops your Venomous Bite dash.
+    6:
+      rating: unfavored
+      why: Her ult throws you out of fights.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

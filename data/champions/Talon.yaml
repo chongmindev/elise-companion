@@ -6,3 +6,18 @@ as_enemy:
   watch_out: []
   go_for: []
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: even
+    2:
+      rating: favored
+      why: He clears fast but duels poorly early.
+    3:
+      rating: favored
+    6:
+      rating: even
+      why: His roam burst kills you if you're caught.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

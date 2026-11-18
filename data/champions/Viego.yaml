@@ -18,3 +18,18 @@ as_enemy:
     roles:
     - jungle
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: even
+    2:
+      rating: even
+    3:
+      rating: favored
+      why: Cocoon him before he resets.
+    6:
+      rating: unfavored
+      why: His possession resets win teamfights.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

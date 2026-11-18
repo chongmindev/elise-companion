@@ -21,3 +21,18 @@ as_enemy:
     roles:
     - jungle
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: even
+    2:
+      rating: favored
+    3:
+      rating: favored
+      why: Cocoon her before she can dash in.
+    6:
+      rating: even
+      why: Her ult burst evens it out; dodge her Q.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

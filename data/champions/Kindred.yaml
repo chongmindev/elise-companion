@@ -32,3 +32,18 @@ as_enemy:
     roles:
     - jungle
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: even
+    2:
+      rating: even
+    3:
+      rating: favored
+      why: Cocoon her before she jumps away.
+    6:
+      rating: unfavored
+      why: Her ult stops anyone dying; back off while it's up.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

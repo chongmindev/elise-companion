@@ -11,3 +11,17 @@ as_enemy:
     source: https://wiki.leagueoflegends.com/en-us/Untargetability (skillshots ignore untargetable units)
   go_for: []
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: favored
+      why: He has no escape; dive him.
+    2:
+      rating: favored
+    3:
+      rating: favored
+    6:
+      rating: favored
+  patch: '26.23'
+  verified: false
+  source: general knowledge

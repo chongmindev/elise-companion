@@ -17,3 +17,17 @@ as_enemy:
     roles:
     - jungle
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: favored
+      why: He has almost no 1v1 damage; invade him.
+    2:
+      rating: favored
+    3:
+      rating: favored
+    6:
+      rating: favored
+  patch: '26.23'
+  verified: false
+  source: general knowledge

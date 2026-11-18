@@ -34,3 +34,18 @@ as_enemy:
     roles:
     - jungle
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: unfavored
+      why: His leap burst wins early skirmishes.
+    2:
+      rating: even
+    3:
+      rating: even
+    6:
+      rating: unfavored
+      why: His ult finds you in fog; keep Cocoon for his leap.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

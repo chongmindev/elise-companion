@@ -93,3 +93,25 @@ def test_no_build_advice_tag_tips(content):
 def test_notes_have_no_markdown(content):
     bad = [t.note for t in all_tips(content) if t.note and ("**" in t.note or "](" in t.note)]
     assert bad == []
+
+
+COMMON_JUNGLERS = {"Rammus", "Volibear", "Gragas", "Jax", "Poppy", "Pantheon", "Naafiri",
+                   "Talon", "Trundle", "Maokai", "Brand", "Zyra"}
+
+
+def test_every_jungler_has_a_duel_rating(content):
+    junglers = {cid for cid, c in content.champions.items()
+                if any(t.roles == ["jungle"] for t in c.as_enemy.watch_out + c.as_enemy.go_for)}
+    missing = sorted((junglers | COMMON_JUNGLERS) - {cid for cid, c in content.champions.items()
+                                                      if c.duel})
+    assert missing == []
+
+
+def test_duel_reasons_are_short_and_unverified(content):
+    for cid, c in content.champions.items():
+        if not c.duel:
+            continue
+        assert not c.duel.verified, cid
+        assert any(lv.why for lv in c.duel.levels.values()), f"{cid}: give at least one reason"
+        for lv in c.duel.levels.values():
+            assert lv.why is None or (len(lv.why) <= 90 and "%" not in lv.why), (cid, lv.why)

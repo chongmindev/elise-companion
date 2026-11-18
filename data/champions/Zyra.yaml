@@ -17,3 +17,17 @@ as_ally:
   patch: '26.23'
   verified: false
   source: general knowledge
+duel:
+  levels:
+    1:
+      rating: favored
+      why: She has no escape; dive her.
+    2:
+      rating: favored
+    3:
+      rating: favored
+    6:
+      rating: favored
+  patch: '26.23'
+  verified: false
+  source: general knowledge

@@ -15,3 +15,18 @@ as_enemy:
     roles:
     - jungle
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: favored
+    2:
+      rating: favored
+      why: Her early damage is low; trade with full combos.
+    3:
+      rating: favored
+    6:
+      rating: even
+      why: Her ult stun swings fights; dodge it.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

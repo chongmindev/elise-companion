@@ -6,3 +6,18 @@ as_enemy:
   watch_out: []
   go_for: []
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: unfavored
+      why: His pillar and bite win early trades.
+    2:
+      rating: unfavored
+    3:
+      rating: even
+    6:
+      rating: unfavored
+      why: His ult steals your resistances.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

@@ -117,6 +117,15 @@ as_enemy:
       roles: [jungle]                 # optional: only shown when he's played in these positions
       note: "..."                     # optional caveat (e.g. disputed, search-snippet only)
 as_ally: []
+duel:                                 # optional; shown only when they're the enemy jungler
+  levels:                             # exactly levels 1, 2, 3 and 6
+    1: {rating: favored, why: "Fight him early, before his double-strike stacks."}
+    2: {rating: favored}
+    3: {rating: even}
+    6: {rating: unfavored, why: "Alpha Strike dodges Cocoon; fight only with a teammate's CC."}
+  patch: "26.23"                      # rating is from Elise's side: favored | even | unfavored
+  verified: false
+  source: "general knowledge"
 ```
 
 ---

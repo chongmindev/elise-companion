@@ -21,3 +21,17 @@ as_enemy:
     roles:
     - jungle
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: even
+    2:
+      rating: even
+      why: Both are early junglers; whoever lands their skillshot wins.
+    3:
+      rating: even
+    6:
+      rating: even
+  patch: '26.23'
+  verified: false
+  source: general knowledge

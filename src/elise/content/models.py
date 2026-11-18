@@ -55,11 +55,37 @@ class EnemyTips(_Strict):
     go_for: list[Tip] = []
 
 
+DUEL_LEVELS = (1, 2, 3, 6)
+
+
+class DuelLevel(_Strict):
+    rating: Literal["favored", "even", "unfavored"]  # from Elise's side
+    why: str | None = None
+
+
+class Duel(_Strict):
+    """Who wins a fair 1v1 between Elise and this jungler, by level."""
+
+    levels: dict[Literal[1, 2, 3, 6], DuelLevel]
+    patch: Patch
+    verified: bool
+    source: str
+    note: str | None = None
+
+    @model_validator(mode="after")
+    def _all_levels(self) -> "Duel":
+        if set(self.levels) != set(DUEL_LEVELS):
+            raise ValueError(f"duel needs exactly levels {', '.join(map(str, DUEL_LEVELS))}")
+        self.levels = {lv: self.levels[lv] for lv in DUEL_LEVELS}
+        return self
+
+
 class ChampionFile(_Strict):
     champion: str
     tags: list[str]
     as_enemy: EnemyTips = EnemyTips()
     as_ally: list[Tip] = []
+    duel: Duel | None = None
 
 
 class Trick(_Strict):

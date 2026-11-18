@@ -19,3 +19,18 @@ as_enemy:
     roles:
     - jungle
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: unfavored
+      why: His knock-up and sustain win early trades.
+    2:
+      rating: unfavored
+    3:
+      rating: even
+    6:
+      rating: unfavored
+      why: His ult blocks ranged damage; fight him later.
+  patch: '26.23'
+  verified: false
+  source: general knowledge

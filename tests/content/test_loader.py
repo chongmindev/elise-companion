@@ -183,3 +183,42 @@ def test_old_string_tag_format_rejected(tmp_path):
     with pytest.raises(ContentError) as e:
         load_content(d)
     assert "tags.yaml" in str(e.value)
+
+
+DUEL = {
+    "patch": "26.23", "verified": False, "source": "general knowledge",
+    "levels": {
+        1: {"rating": "even"},
+        2: {"rating": "favored", "why": "Two spells each form."},
+        3: {"rating": "favored"},
+        6: {"rating": "unfavored", "why": "Their ult wins the fight."},
+    },
+}
+
+
+def test_duel_loads(tmp_path):
+    d = make_data(tmp_path, {"Zed": {**champ(), "duel": DUEL}})
+    duel = load_content(d).champions["Zed"].duel
+    assert [lv for lv in duel.levels] == [1, 2, 3, 6]
+    assert duel.levels[6].rating == "unfavored" and duel.levels[1].why is None
+
+
+def test_duel_optional(tmp_path):
+    assert load_content(make_data(tmp_path, {"Zed": champ()})).champions["Zed"].duel is None
+
+
+@pytest.mark.parametrize("levels", [
+    {1: {"rating": "even"}, 2: {"rating": "even"}, 3: {"rating": "even"}},
+    {**DUEL["levels"], 4: {"rating": "even"}},
+    {**DUEL["levels"], 1: {"rating": "winning"}},
+])
+def test_duel_needs_exactly_levels_1_2_3_6_with_known_ratings(tmp_path, levels):
+    d = make_data(tmp_path, {"Zed": {**champ(), "duel": {**DUEL, "levels": levels}}})
+    with pytest.raises(ContentError, match="Zed.yaml"):
+        load_content(d)
+
+
+def test_duel_requires_source(tmp_path):
+    duel = {k: v for k, v in DUEL.items() if k != "source"}
+    with pytest.raises(ContentError):
+        load_content(make_data(tmp_path, {"Zed": {**champ(), "duel": duel}}))

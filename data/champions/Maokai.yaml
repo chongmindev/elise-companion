@@ -9,3 +9,18 @@ as_enemy:
   watch_out: []
   go_for: []
 as_ally: []
+duel:
+  levels:
+    1:
+      rating: even
+    2:
+      rating: favored
+    3:
+      rating: favored
+      why: Cocoon him before his root lands.
+    6:
+      rating: even
+      why: His ult roots you; dodge it with Rappel.
+  patch: '26.23'
+  verified: false
+  source: general knowledge
