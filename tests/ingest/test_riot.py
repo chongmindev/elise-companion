@@ -138,3 +138,22 @@ def test_elise_jungler_found():
 
 def test_elise_not_jungle_is_ignored():
     assert elise_jungler(_match(("Elise", "UTILITY"), ("LeeSin", "JUNGLE"))) is None
+
+
+def test_waits_and_retries_are_reported(tmp_path):
+    calls = []
+    notes: list[str] = []
+
+    def handler(req):
+        calls.append(1)
+        if len(calls) == 1:
+            return httpx.Response(429, headers={"Retry-After": "30"})
+        return httpx.Response(200, json={"entries": []})
+
+    clock = FakeClock()
+    limiter = RateLimiter([(20, 1)], clock.time, clock.sleep)
+    c = RiotClient(httpx.Client(transport=httpx.MockTransport(handler)), KEY, tmp_path, limiter,
+                   sleep=clock.sleep, today=lambda: "d", note=notes.append)
+    c.ladder("challenger")
+    assert any("429" in n and "30" in n for n in notes)
+    assert KEY not in " ".join(notes)

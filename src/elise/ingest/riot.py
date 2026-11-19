@@ -75,6 +75,7 @@ class RiotClient:
         limiter: RateLimiter,
         sleep: Callable[[float], None] = time.sleep,
         today: Callable[[], str] = lambda: date.today().isoformat(),
+        note: Callable[[str], None] = lambda s: None,
     ):
         self.http = http
         self.key = api_key
@@ -82,6 +83,7 @@ class RiotClient:
         self.limiter = limiter
         self.sleep = sleep
         self.today = today
+        self.note = note  # reports waits and retries, so a long pause is never silent
 
     def _cached(self, path: Path, url: str, params: dict | None = None) -> Any:
         try:
@@ -104,8 +106,9 @@ class RiotClient:
                 r = self.http.get(url, params=params, headers={"X-Riot-Token": self.key},
                                   timeout=20)
             except httpx.HTTPError as e:
+                last = f"network error: {e!r}"
+                self.note(f"{last}; retrying in {2 ** attempt}s")
                 self.sleep(2 ** attempt)
-                last = f"network error: {e}"
                 continue
             if r.status_code == 200:
                 return r.json()
@@ -115,12 +118,16 @@ class RiotClient:
                 raise RiotError(f"{r.status_code} from Riot: the API key is missing, wrong or "
                                 "expired (dev keys last 24 hours). Update RIOT_API_KEY in .env.")
             if r.status_code == 429:
-                self.sleep(float(r.headers.get("Retry-After", "10")))
+                wait = float(r.headers.get("Retry-After", "10"))
+                kind = r.headers.get("X-Rate-Limit-Type", "unknown")
                 last = "rate limited"
+                self.note(f"429 rate limited ({kind} limit); Riot says wait {wait:.0f}s")
+                self.sleep(wait)
                 continue
             if r.status_code >= 500:
-                self.sleep(2 ** attempt)
                 last = f"server error {r.status_code}"
+                self.note(f"{last}; retrying in {2 ** attempt}s")
+                self.sleep(2 ** attempt)
                 continue
             raise RiotError(f"{r.status_code} from {url}")
         raise RiotError(f"gave up on {url} ({last})")
