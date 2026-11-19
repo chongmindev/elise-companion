@@ -1,0 +1,160 @@
+"""Riot API client for the Korean server: rate-limited, with an on-disk cache.
+
+Games and timelines never change, so they are cached forever. Ladders, mastery and match
+lists do change, so their cache entries are keyed by date and refreshed once a day.
+The API key is only ever sent in the request header; it never reaches the cache or logs.
+"""
+
+import json
+import os
+import tempfile
+import time
+from collections import deque
+from collections.abc import Callable
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+import httpx
+
+PLATFORM = "https://kr.api.riotgames.com"
+REGION = "https://asia.api.riotgames.com"
+SOLO_QUEUE = 420
+DEV_KEY_LIMITS = [(20, 1.0), (100, 120.0)]  # (requests, seconds), from X-App-Rate-Limit
+_MISSING = {"__missing__": True}  # cached 404
+
+
+class RiotError(Exception):
+    pass
+
+
+def load_api_key(env_path: Path) -> str:
+    try:
+        lines = env_path.read_text(encoding="utf-8").splitlines()
+    except OSError as e:
+        raise RiotError(f"can't read {env_path}; put RIOT_API_KEY=... in it") from e
+    for line in lines:
+        name, sep, value = line.partition("=")
+        if sep and name.strip() == "RIOT_API_KEY" and value.strip().strip("\"'"):
+            return value.strip().strip("\"'")
+    raise RiotError(f"no RIOT_API_KEY in {env_path}")
+
+
+class RateLimiter:
+    """Sliding windows: blocks until one more request fits every (count, seconds) limit."""
+
+    def __init__(self, limits, clock=time.monotonic, sleep=time.sleep):
+        self.limits = limits
+        self.clock = clock
+        self.sleep = sleep
+        self.sent: deque[float] = deque()
+
+    def wait(self) -> None:
+        while True:
+            now = self.clock()
+            longest = max(s for _, s in self.limits)
+            while self.sent and now - self.sent[0] >= longest:
+                self.sent.popleft()
+            delay = 0.0
+            for count, seconds in self.limits:
+                recent = [t for t in self.sent if now - t < seconds]
+                if len(recent) >= count:
+                    delay = max(delay, recent[-count] + seconds - now)
+            if delay <= 0:
+                self.sent.append(now)
+                return
+            self.sleep(delay + 0.05)
+
+
+class RiotClient:
+    def __init__(
+        self,
+        http: httpx.Client,
+        api_key: str,
+        cache_dir: Path,
+        limiter: RateLimiter,
+        sleep: Callable[[float], None] = time.sleep,
+        today: Callable[[], str] = lambda: date.today().isoformat(),
+    ):
+        self.http = http
+        self.key = api_key
+        self.root = cache_dir / "riot"
+        self.limiter = limiter
+        self.sleep = sleep
+        self.today = today
+
+    def _cached(self, path: Path, url: str, params: dict | None = None) -> Any:
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            return None if data == _MISSING else data
+        except (OSError, ValueError):
+            pass
+        data = self._fetch(url, params)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(_MISSING if data is None else data, f)
+        os.replace(tmp, path)
+        return data
+
+    def _fetch(self, url: str, params: dict | None) -> Any:
+        for attempt in range(6):
+            self.limiter.wait()
+            try:
+                r = self.http.get(url, params=params, headers={"X-Riot-Token": self.key},
+                                  timeout=20)
+            except httpx.HTTPError as e:
+                self.sleep(2 ** attempt)
+                last = f"network error: {e}"
+                continue
+            if r.status_code == 200:
+                return r.json()
+            if r.status_code == 404:
+                return None
+            if r.status_code in (401, 403):
+                raise RiotError(f"{r.status_code} from Riot: the API key is missing, wrong or "
+                                "expired (dev keys last 24 hours). Update RIOT_API_KEY in .env.")
+            if r.status_code == 429:
+                self.sleep(float(r.headers.get("Retry-After", "10")))
+                last = "rate limited"
+                continue
+            if r.status_code >= 500:
+                self.sleep(2 ** attempt)
+                last = f"server error {r.status_code}"
+                continue
+            raise RiotError(f"{r.status_code} from {url}")
+        raise RiotError(f"gave up on {url} ({last})")
+
+    def ladder(self, tier: str) -> list[dict]:
+        """tier: challenger | grandmaster | master. Entries carry puuid."""
+        url = f"{PLATFORM}/lol/league/v4/{tier}leagues/by-queue/RANKED_SOLO_5x5"
+        data = self._cached(self.root / "ladder" / self.today() / f"{tier}.json", url)
+        return (data or {}).get("entries", [])
+
+    def mastery(self, puuid: str, champion_key: int) -> dict | None:
+        url = (f"{PLATFORM}/lol/champion-mastery/v4/champion-masteries/by-puuid/{puuid}"
+               f"/by-champion/{champion_key}")
+        path = self.root / "mastery" / self.today() / f"{champion_key}" / f"{puuid}.json"
+        return self._cached(path, url)
+
+    def match_ids(self, puuid: str, start_time: int) -> list[str]:
+        url = f"{REGION}/lol/match/v5/matches/by-puuid/{puuid}/ids"
+        params = {"queue": SOLO_QUEUE, "type": "ranked", "startTime": start_time, "count": 100}
+        path = self.root / "match_ids" / self.today() / f"{puuid}.json"
+        return self._cached(path, url, params) or []
+
+    def match(self, match_id: str) -> dict | None:
+        return self._cached(self.root / "matches" / f"{match_id}.json",
+                            f"{REGION}/lol/match/v5/matches/{match_id}")
+
+    def timeline(self, match_id: str) -> dict | None:
+        return self._cached(self.root / "timelines" / f"{match_id}.json",
+                            f"{REGION}/lol/match/v5/matches/{match_id}/timeline")
+
+
+def elise_jungler(match: dict) -> dict | None:
+    """The participant playing Elise in the jungle, if any."""
+    for p in match.get("info", {}).get("participants", []):
+        if p.get("championName") == "Elise" and p.get("teamPosition") == "JUNGLE":
+            return p
+    return None

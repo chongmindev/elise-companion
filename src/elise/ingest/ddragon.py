@@ -72,17 +72,29 @@ class DataDragon:
                 raise
             return _parse_versions(data)
 
-    def champion_names(self, version: str, locale: str = "en_US") -> dict[str, str]:
-        """{Data Dragon ID: display name in `locale`} (e.g. "ko_KR" for Korean).
-        Cached per version and locale; a valid cache is never re-fetched."""
+    def _champion_json(self, version: str, locale: str) -> Any:
+        """champion.json, cached per version and locale; a valid cache is never re-fetched."""
         cached = self.root / version / locale / "champion.json"
         data = self._read(cached)
         if data is not None:
             try:
-                return _parse_champions(data)
+                _parse_champions(data)
+                return data
             except IngestError:
                 pass  # corrupt cache: fetch again
         data = self._get_json(f"{BASE}/cdn/{version}/data/{locale}/champion.json")
-        names = _parse_champions(data)
+        _parse_champions(data)
         self._write(cached, data)
-        return names
+        return data
+
+    def champion_names(self, version: str, locale: str = "en_US") -> dict[str, str]:
+        """{Data Dragon ID: display name in `locale`} (e.g. "ko_KR" for Korean)."""
+        return _parse_champions(self._champion_json(version, locale))
+
+    def champion_keys(self, version: str) -> dict[str, int]:
+        """{Data Dragon ID: numeric champion key} (the number the Riot API uses)."""
+        data = self._champion_json(version, "en_US")
+        try:
+            return {c["id"]: int(c["key"]) for c in data["data"].values()}
+        except (KeyError, TypeError, ValueError) as e:
+            raise IngestError(f"unexpected champion.json shape: {e!r}") from e

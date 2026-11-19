@@ -116,3 +116,13 @@ def test_korean_names_fetched_and_cached_separately(tmp_path):
     assert dd.champion_names("26.22.1", "ko_KR") == {"MonkeyKing": "오공"}
     assert len(reqs) == 2
     assert (tmp_path / "ddragon" / "26.22.1" / "ko_KR" / "champion.json").exists()
+
+
+def test_champion_keys_from_same_cached_file(tmp_path):
+    data = {"data": {"Elise": {"id": "Elise", "name": "Elise", "key": "60"}}}
+
+    def handler(request):
+        return httpx.Response(200, json=data)
+
+    dd = DataDragon(httpx.Client(transport=httpx.MockTransport(handler)), tmp_path)
+    assert dd.champion_keys("26.22.1") == {"Elise": 60}

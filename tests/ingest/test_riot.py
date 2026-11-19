@@ -1,0 +1,140 @@
+import httpx
+import pytest
+
+from elise.ingest.riot import (
+    RateLimiter,
+    RiotClient,
+    RiotError,
+    elise_jungler,
+    load_api_key,
+)
+
+KEY = "RGAPI-test-key"
+
+
+class FakeClock:
+    def __init__(self):
+        self.now = 0.0
+        self.slept: list[float] = []
+
+    def time(self):
+        return self.now
+
+    def sleep(self, s):
+        self.slept.append(s)
+        self.now += s
+
+
+def client(handler, tmp_path, clock=None):
+    clock = clock or FakeClock()
+    limiter = RateLimiter([(20, 1), (100, 120)], clock.time, clock.sleep)
+    http = httpx.Client(transport=httpx.MockTransport(handler))
+    return RiotClient(http, KEY, tmp_path, limiter, sleep=clock.sleep, today=lambda: "2026-11-19")
+
+
+def test_load_api_key(tmp_path):
+    env = tmp_path / ".env"
+    env.write_text("# comment\nRIOT_API_KEY= RGAPI-abc \n")
+    assert load_api_key(env) == "RGAPI-abc"
+
+
+@pytest.mark.parametrize("text", ["", "RIOT_API_KEY=\n", "OTHER=1\n"])
+def test_missing_key_is_clear_error(tmp_path, text):
+    env = tmp_path / ".env"
+    env.write_text(text)
+    with pytest.raises(RiotError, match="RIOT_API_KEY"):
+        load_api_key(env)
+
+
+def test_rate_limiter_waits_for_the_window():
+    clock = FakeClock()
+    rl = RateLimiter([(2, 1)], clock.time, clock.sleep)
+    for _ in range(3):
+        rl.wait()
+    assert clock.slept and clock.now >= 1.0
+
+
+def test_rate_limiter_long_window():
+    clock = FakeClock()
+    rl = RateLimiter([(20, 1), (100, 120)], clock.time, clock.sleep)
+    for _ in range(101):
+        rl.wait()
+    assert clock.now >= 120
+
+
+def test_sends_key_header_and_caches_matches(tmp_path):
+    seen = []
+
+    def handler(req):
+        seen.append(req)
+        return httpx.Response(200, json={"metadata": {"matchId": "KR_1"}})
+
+    c = client(handler, tmp_path)
+    assert c.match("KR_1")["metadata"]["matchId"] == "KR_1"
+    assert c.match("KR_1")["metadata"]["matchId"] == "KR_1"
+    assert len(seen) == 1
+    assert seen[0].headers["X-Riot-Token"] == KEY
+    assert str(seen[0].url) == "https://asia.api.riotgames.com/lol/match/v5/matches/KR_1"
+    assert KEY not in "".join(p.read_text() for p in tmp_path.rglob("*.json"))
+
+
+def test_retries_after_429(tmp_path):
+    calls = []
+
+    def handler(req):
+        calls.append(1)
+        if len(calls) == 1:
+            return httpx.Response(429, headers={"Retry-After": "7"})
+        return httpx.Response(200, json={"entries": []})
+
+    clock = FakeClock()
+    assert client(handler, tmp_path, clock).ladder("challenger") == []
+    assert 7 in clock.slept and len(calls) == 2
+
+
+def test_404_mastery_is_none_and_cached(tmp_path):
+    calls = []
+
+    def handler(req):
+        calls.append(str(req.url))
+        return httpx.Response(404, json={"status": {"status_code": 404}})
+
+    c = client(handler, tmp_path)
+    assert c.mastery("p1", 60) is None and c.mastery("p1", 60) is None
+    assert len(calls) == 1
+    assert calls[0] == ("https://kr.api.riotgames.com/lol/champion-mastery/v4/champion-masteries/"
+                        "by-puuid/p1/by-champion/60")
+
+
+def test_403_is_an_error_naming_the_key(tmp_path):
+    c = client(lambda req: httpx.Response(403), tmp_path)
+    with pytest.raises(RiotError, match="key"):
+        c.ladder("challenger")
+
+
+def test_match_ids_query(tmp_path):
+    seen = []
+
+    def handler(req):
+        seen.append(req.url)
+        return httpx.Response(200, json=["KR_1", "KR_2"])
+
+    assert client(handler, tmp_path).match_ids("p1", start_time=1000) == ["KR_1", "KR_2"]
+    assert seen[0].path == "/lol/match/v5/matches/by-puuid/p1/ids"
+    assert dict(seen[0].params) == {"queue": "420", "type": "ranked", "startTime": "1000",
+                                    "count": "100"}
+
+
+def _match(*players):
+    return {"info": {"participants": [
+        {"championName": c, "teamPosition": pos, "puuid": f"p{i}"}
+        for i, (c, pos) in enumerate(players)]}}
+
+
+def test_elise_jungler_found():
+    m = _match(("Garen", "TOP"), ("Elise", "JUNGLE"))
+    assert elise_jungler(m)["puuid"] == "p1"
+
+
+def test_elise_not_jungle_is_ignored():
+    assert elise_jungler(_match(("Elise", "UTILITY"), ("LeeSin", "JUNGLE"))) is None
