@@ -38,7 +38,8 @@ def main() -> None:
         key = load_api_key(ROOT / ".env")
         dd = DataDragon(http, paths.cache_dir())
         elise = dd.champion_keys(dd.latest_version())["Elise"]
-        riot = RiotClient(http, key, paths.cache_dir(), RateLimiter(DEV_KEY_LIMITS), note=log)
+        riot = RiotClient(http, key, paths.cache_dir(), RateLimiter(DEV_KEY_LIMITS), note=log,
+                          reload_key=lambda: load_api_key(ROOT / ".env"))
 
         tiers = ["challenger", "grandmaster"] + (["master"] if args.master else [])
         puuids = [e["puuid"] for t in tiers for e in riot.ladder(t) if e.get("puuid")]

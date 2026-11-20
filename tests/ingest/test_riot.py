@@ -195,3 +195,24 @@ def test_match_list_refetched_after_a_day(tmp_path):
     clock.now += 86_401
     c.match_ids("p1", 0)
     assert len(calls) == 2
+
+
+def test_expired_key_waits_for_new_key(tmp_path):
+    keys = iter(["RGAPI-test-key", "RGAPI-test-key", "RGAPI-new"])
+    seen = []
+    notes: list[str] = []
+
+    def handler(req):
+        seen.append(req.headers["X-Riot-Token"])
+        if req.headers["X-Riot-Token"] != "RGAPI-new":
+            return httpx.Response(401)
+        return httpx.Response(200, json={"entries": [{"puuid": "p"}]})
+
+    clock = FakeClock()
+    limiter = RateLimiter([(20, 1)], clock.time, clock.sleep)
+    c = RiotClient(httpx.Client(transport=httpx.MockTransport(handler)), KEY, tmp_path, limiter,
+                   sleep=clock.sleep, note=notes.append, reload_key=lambda: next(keys))
+    assert c.ladder("challenger") == [{"puuid": "p"}]
+    assert seen == [KEY, "RGAPI-new"]
+    assert any(".env" in n for n in notes)
+    assert not any("RGAPI" in n for n in notes)

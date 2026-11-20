@@ -77,6 +77,7 @@ class RiotClient:
         sleep: Callable[[float], None] = time.sleep,
         now: Callable[[], float] = time.time,
         note: Callable[[str], None] = lambda s: None,
+        reload_key: Callable[[], str] | None = None,
     ):
         self.http = http
         self.key = api_key
@@ -85,6 +86,7 @@ class RiotClient:
         self.sleep = sleep
         self.now = now
         self.note = note  # reports waits and retries, so a long pause is never silent
+        self.reload_key = reload_key  # when set, an expired key waits for a new one in .env
 
     def _cached(self, path: Path, url: str, params: dict | None = None,
                 max_age: float | None = None) -> Any:
@@ -118,6 +120,9 @@ class RiotClient:
                 return r.json()
             if r.status_code == 404:
                 return None
+            if r.status_code in (401, 403) and self.reload_key:
+                self._wait_for_new_key(r.status_code)
+                return self._fetch(url, params)
             if r.status_code in (401, 403):
                 raise RiotError(f"{r.status_code} from Riot: the API key is missing, wrong or "
                                 "expired (dev keys last 24 hours). Update RIOT_API_KEY in .env.")
@@ -135,6 +140,21 @@ class RiotClient:
                 continue
             raise RiotError(f"{r.status_code} from {url}")
         raise RiotError(f"gave up on {url} ({last})")
+
+    def _wait_for_new_key(self, status: int) -> None:
+        self.note(f"{status} from Riot: the key has expired. Paste a new RIOT_API_KEY into .env "
+                  "and save; checking every 30s.")
+        old = self.key
+        while True:
+            try:
+                key = self.reload_key()
+            except RiotError:
+                key = old
+            if key != old:
+                self.key = key
+                self.note("New key found; carrying on.")
+                return
+            self.sleep(30)
 
     def ladder(self, tier: str) -> list[dict]:
         """tier: challenger | grandmaster | master. Entries carry puuid."""
