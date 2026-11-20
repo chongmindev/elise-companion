@@ -1,7 +1,8 @@
 """Riot API client for the Korean server: rate-limited, with an on-disk cache.
 
-Games and timelines never change, so they are cached forever. Ladders, mastery and match
-lists do change, so their cache entries are keyed by date and refreshed once a day.
+Games and timelines never change, so they are cached forever. Ladders and match lists are
+refetched after a day, mastery after a week (it moves slowly, and a long scan that spans
+several dev keys must not start over).
 The API key is only ever sent in the request header; it never reaches the cache or logs.
 """
 
@@ -11,7 +12,6 @@ import tempfile
 import time
 from collections import deque
 from collections.abc import Callable
-from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -22,6 +22,7 @@ REGION = "https://asia.api.riotgames.com"
 SOLO_QUEUE = 420
 DEV_KEY_LIMITS = [(20, 1.0), (100, 120.0)]  # (requests, seconds), from X-App-Rate-Limit
 _MISSING = {"__missing__": True}  # cached 404
+DAY = 86_400.0
 
 
 class RiotError(Exception):
@@ -74,7 +75,7 @@ class RiotClient:
         cache_dir: Path,
         limiter: RateLimiter,
         sleep: Callable[[float], None] = time.sleep,
-        today: Callable[[], str] = lambda: date.today().isoformat(),
+        now: Callable[[], float] = time.time,
         note: Callable[[str], None] = lambda s: None,
     ):
         self.http = http
@@ -82,13 +83,16 @@ class RiotClient:
         self.root = cache_dir / "riot"
         self.limiter = limiter
         self.sleep = sleep
-        self.today = today
+        self.now = now
         self.note = note  # reports waits and retries, so a long pause is never silent
 
-    def _cached(self, path: Path, url: str, params: dict | None = None) -> Any:
+    def _cached(self, path: Path, url: str, params: dict | None = None,
+                max_age: float | None = None) -> Any:
+        """Cached response if present and younger than `max_age` seconds (None: forever)."""
         try:
-            data = json.loads(path.read_text(encoding="utf-8"))
-            return None if data == _MISSING else data
+            if max_age is None or self.now() - path.stat().st_mtime < max_age:
+                data = json.loads(path.read_text(encoding="utf-8"))
+                return None if data == _MISSING else data
         except (OSError, ValueError):
             pass
         data = self._fetch(url, params)
@@ -135,20 +139,20 @@ class RiotClient:
     def ladder(self, tier: str) -> list[dict]:
         """tier: challenger | grandmaster | master. Entries carry puuid."""
         url = f"{PLATFORM}/lol/league/v4/{tier}leagues/by-queue/RANKED_SOLO_5x5"
-        data = self._cached(self.root / "ladder" / self.today() / f"{tier}.json", url)
+        data = self._cached(self.root / "ladder" / f"{tier}.json", url, max_age=DAY)
         return (data or {}).get("entries", [])
 
     def mastery(self, puuid: str, champion_key: int) -> dict | None:
         url = (f"{PLATFORM}/lol/champion-mastery/v4/champion-masteries/by-puuid/{puuid}"
                f"/by-champion/{champion_key}")
-        path = self.root / "mastery" / self.today() / f"{champion_key}" / f"{puuid}.json"
-        return self._cached(path, url)
+        path = self.root / "mastery" / f"{champion_key}" / f"{puuid}.json"
+        return self._cached(path, url, max_age=7 * DAY)
 
     def match_ids(self, puuid: str, start_time: int) -> list[str]:
         url = f"{REGION}/lol/match/v5/matches/by-puuid/{puuid}/ids"
         params = {"queue": SOLO_QUEUE, "type": "ranked", "startTime": start_time, "count": 100}
-        path = self.root / "match_ids" / self.today() / f"{puuid}.json"
-        return self._cached(path, url, params) or []
+        path = self.root / "match_ids" / f"{puuid}.json"
+        return self._cached(path, url, params, max_age=DAY) or []
 
     def match(self, match_id: str) -> dict | None:
         return self._cached(self.root / "matches" / f"{match_id}.json",

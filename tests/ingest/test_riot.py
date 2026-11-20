@@ -24,12 +24,16 @@ class FakeClock:
         self.slept.append(s)
         self.now += s
 
+    def wall(self):
+        import time
+        return time.time() + self.now
+
 
 def client(handler, tmp_path, clock=None):
     clock = clock or FakeClock()
     limiter = RateLimiter([(20, 1), (100, 120)], clock.time, clock.sleep)
     http = httpx.Client(transport=httpx.MockTransport(handler))
-    return RiotClient(http, KEY, tmp_path, limiter, sleep=clock.sleep, today=lambda: "2026-11-19")
+    return RiotClient(http, KEY, tmp_path, limiter, sleep=clock.sleep, now=clock.wall)
 
 
 def test_load_api_key(tmp_path):
@@ -153,7 +157,41 @@ def test_waits_and_retries_are_reported(tmp_path):
     clock = FakeClock()
     limiter = RateLimiter([(20, 1)], clock.time, clock.sleep)
     c = RiotClient(httpx.Client(transport=httpx.MockTransport(handler)), KEY, tmp_path, limiter,
-                   sleep=clock.sleep, today=lambda: "d", note=notes.append)
+                   sleep=clock.sleep, note=notes.append)
     c.ladder("challenger")
     assert any("429" in n and "30" in n for n in notes)
     assert KEY not in " ".join(notes)
+
+
+def test_mastery_reused_for_a_week_then_refetched(tmp_path):
+    calls = []
+
+    def handler(req):
+        calls.append(1)
+        return httpx.Response(200, json={"championPoints": 1})
+
+    clock = FakeClock()
+    c = client(handler, tmp_path, clock)
+    c.mastery("p1", 60)
+    clock.now += 6 * 86_400
+    c.mastery("p1", 60)
+    assert len(calls) == 1
+    clock.now += 2 * 86_400
+    c.mastery("p1", 60)
+    assert len(calls) == 2
+
+
+def test_match_list_refetched_after_a_day(tmp_path):
+    calls = []
+
+    def handler(req):
+        calls.append(1)
+        return httpx.Response(200, json=["KR_1"])
+
+    clock = FakeClock()
+    c = client(handler, tmp_path, clock)
+    c.match_ids("p1", 0)
+    c.match_ids("p1", 0)
+    clock.now += 86_401
+    c.match_ids("p1", 0)
+    assert len(calls) == 2
