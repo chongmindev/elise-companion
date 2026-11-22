@@ -58,3 +58,19 @@ def test_collect_dedupes_shared_games():
     f = Fake({"a": ["1"], "b": ["1"]}, elise_ids={"1"})
     assert len(collect(f, ["a", "b"], start_time=0)) == 1
     assert f.fetched == ["1"]
+
+
+def test_collect_stops_on_player_with_few_elise_games():
+    from elise.ingest.pull import RARE_CHECK
+    ids = [str(i) for i in range(100)]
+    f = Fake({"a": ids}, elise_ids={"3", "90"})
+    games = collect(f, ["a"], start_time=0)
+    assert [g["match_id"] for g in games] == ["3"]
+    assert len(f.fetched) == RARE_CHECK == 30
+
+
+def test_collect_keeps_going_for_real_mains():
+    ids = [str(i) for i in range(100)]
+    f = Fake({"a": ids}, elise_ids={str(i) for i in range(0, 100, 10)})
+    assert len(collect(f, ["a"], start_time=0)) == 10
+    assert len(f.fetched) == 100

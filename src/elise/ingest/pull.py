@@ -5,6 +5,7 @@ from collections.abc import Callable
 from elise.ingest.riot import elise_jungler
 
 EARLY_SKIP = 15  # stop on a player whose first 15 games have no Elise jungle game
+RARE_CHECK, RARE_MIN = 30, 3  # ...or fewer than 3 in their first 30: not worth 100 requests
 DAY_MS = 86_400_000
 
 
@@ -24,7 +25,7 @@ def collect(client, players: list[str], start_time: int,
     for n, puuid in enumerate(players, 1):
         found = 0
         for i, mid in enumerate(client.match_ids(puuid, start_time)):
-            if i >= EARLY_SKIP and found == 0:
+            if (i >= EARLY_SKIP and found == 0) or (i >= RARE_CHECK and found < RARE_MIN):
                 break
             if mid in seen:
                 found += 1
