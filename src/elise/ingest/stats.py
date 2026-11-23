@@ -1,0 +1,175 @@
+"""Turn downloaded Elise jungle games into a summary with no player details.
+
+Every list is sorted by games played, and each row carries `games` and `wins` so the
+reader can work out the win rate and judge the sample size.
+"""
+
+from collections import Counter
+from collections.abc import Iterable
+from typing import Any
+
+SKILLS = {1: "Q", 2: "W", 3: "E"}
+START_SECONDS = 60  # purchases before this count as the starting items
+CORE_SIZE = 3
+MAX_RANK = 5
+
+
+class ItemKinds:
+    """Classifies items using Data Dragon's item.json."""
+
+    def __init__(self, item_json: dict):
+        self.items = {int(k): v for k, v in item_json["data"].items()}
+
+    def name(self, item_id: int) -> str:
+        return self.items.get(item_id, {}).get("name", str(item_id))
+
+    def tags(self, item_id: int) -> set[str]:
+        return set(self.items.get(item_id, {}).get("tags", []))
+
+    def boots(self, item_id: int) -> bool:
+        """Tier-2 boots: the ones built straight from plain Boots (1001)."""
+        return "1001" in self.items.get(item_id, {}).get("from", [])
+
+    def completed(self, item_id: int) -> bool:
+        """A finished item: builds into nothing, isn't boots, a consumable or a trinket."""
+        item = self.items.get(item_id)
+        if not item or item.get("into"):
+            return False
+        if self.tags(item_id) & {"Boots", "Consumable", "Trinket", "Jungle"}:
+            return False
+        return item["gold"]["total"] >= 2000
+
+
+def _events(timeline: dict, pid: int) -> list[dict]:
+    return [e for f in timeline["info"]["frames"] for e in f["events"]
+            if e.get("participantId") == pid]
+
+
+def purchases(timeline: dict, pid: int) -> list[tuple[int, int]]:
+    """[(seconds, item id)] in order, with undone purchases removed."""
+    bought: list[tuple[int, int]] = []
+    for e in _events(timeline, pid):
+        if e["type"] == "ITEM_PURCHASED":
+            bought.append((e["timestamp"] // 1000, e["itemId"]))
+        elif e["type"] == "ITEM_UNDO" and e.get("beforeId"):
+            for i in range(len(bought) - 1, -1, -1):
+                if bought[i][1] == e["beforeId"]:
+                    del bought[i]
+                    break
+    return bought
+
+
+def skill_order(timeline: dict, pid: int) -> list[int]:
+    return [e["skillSlot"] for e in _events(timeline, pid) if e["type"] == "SKILL_LEVEL_UP"]
+
+
+def max_order(slots: list[int]) -> str:
+    """Order Q/W/E reach max rank; skills not maxed are ranked by points, then by first pick."""
+    points: Counter[int] = Counter()
+    maxed: list[int] = []
+    for s in slots:
+        if s in SKILLS:
+            points[s] += 1
+            if points[s] == MAX_RANK:
+                maxed.append(s)
+    first = {s: slots.index(s) if s in slots else len(slots) for s in SKILLS}
+    rest = sorted((s for s in SKILLS if s not in maxed), key=lambda s: (-points[s], first[s]))
+    return "".join(SKILLS[s] for s in maxed + rest)
+
+
+class _Tally:
+    def __init__(self) -> None:
+        self.games: Counter = Counter()
+        self.wins: Counter = Counter()
+
+    def add(self, key: Any, win: bool) -> None:
+        self.games[key] += 1
+        self.wins[key] += win
+
+    def rows(self, field: str, top: int | None, fmt=lambda k: k) -> list[dict]:
+        ranked = sorted(self.games, key=lambda k: (-self.games[k], str(k)))
+        return [{field: fmt(k), "games": self.games[k], "wins": self.wins[k]}
+                for k in ranked[:top]]
+
+
+def summarize(games: Iterable[dict], items: ItemKinds, runes: list[dict], spells: dict,
+              top: int = 10) -> dict:
+    """games: [{"patch", "match", "timeline"}] for Elise jungle games."""
+    rune_names = {r["id"]: r["name"] for style in runes for slot in style["slots"]
+                  for r in slot["runes"]}
+    style_names = {style["id"]: style["name"] for style in runes}
+    spell_names = {int(s["key"]): s["name"] for s in spells["data"].values()}
+    names = {k: _Tally() for k in ("patches", "keystones", "rune_pages", "summoner_spells",
+                                   "starting_items", "first_item", "core_items", "boots",
+                                   "skill_max", "first_three_skills", "vs_jungler")}
+    total = wins = 0
+    for g in games:
+        parts = g["match"]["info"]["participants"]
+        me = next(p for p in parts if p["championName"] == "Elise" and p["teamPosition"] == "JUNGLE")
+        win = bool(me["win"])
+        total += 1
+        wins += win
+        names["patches"].add(g["patch"], win)
+
+        primary, secondary = me["perks"]["styles"][0], me["perks"]["styles"][1]
+        picks = [s["perk"] for s in primary["selections"] + secondary["selections"]]
+        names["keystones"].add(picks[0], win)
+        names["rune_pages"].add((primary["style"], secondary["style"], tuple(picks)), win)
+        names["summoner_spells"].add(tuple(sorted((me["summoner1Id"], me["summoner2Id"]),
+                                                  key=lambda i: spell_names.get(i, str(i)))), win)
+
+        bought = purchases(g["timeline"], me["participantId"])
+        start = sorted(items.name(i) for t, i in bought
+                       if t < START_SECONDS and "Trinket" not in items.tags(i))
+        if start:
+            names["starting_items"].add(tuple(start), win)
+        core: list[int] = []
+        for _, i in bought:
+            if items.completed(i) and i not in core:
+                core.append(i)
+        if core:
+            names["first_item"].add(core[0], win)
+        if len(core) >= CORE_SIZE:
+            names["core_items"].add(tuple(core[:CORE_SIZE]), win)
+        boots = next((i for _, i in bought if items.boots(i)), None)
+        if boots:
+            names["boots"].add(boots, win)
+
+        slots = skill_order(g["timeline"], me["participantId"])
+        names["skill_max"].add(max_order(slots), win)
+        first3 = "".join(SKILLS.get(s, "R") for s in slots[:3])
+        if len(first3) == 3:
+            names["first_three_skills"].add(first3, win)
+
+        enemy = next((p for p in parts if p["teamId"] != me["teamId"]
+                      and p["teamPosition"] == "JUNGLE"), None)
+        if enemy:
+            names["vs_jungler"].add(enemy["championName"], win)
+
+    def page(key: tuple) -> dict:
+        p, s, picks = key
+        return {"primary": style_names.get(p, str(p)), "secondary": style_names.get(s, str(s)),
+                "runes": [rune_names.get(r, str(r)) for r in picks]}
+
+    def spell_list(key: tuple) -> list[str]:
+        return [spell_names.get(i, str(i)) for i in key]
+
+    rune_rows = []
+    for row in names["rune_pages"].rows("page", top):
+        rune_rows.append({**page(row.pop("page")), **row})
+    return {
+        "games": total,
+        "wins": wins,
+        "patches": sorted(names["patches"].rows("patch", None), key=lambda r: tuple(int(x) for x in r["patch"].split("."))),
+        "keystones": names["keystones"].rows("name", top, lambda r: rune_names.get(r, str(r))),
+        "rune_pages": rune_rows,
+        "summoner_spells": names["summoner_spells"].rows("spells", top, spell_list),
+        "starting_items": names["starting_items"].rows("items", top, list),
+        "first_item": names["first_item"].rows("name", top, items.name),
+        "core_items": names["core_items"].rows("items", top,
+                                               lambda k: [items.name(i) for i in k]),
+        "boots": names["boots"].rows("name", top, items.name),
+        "skill_max": names["skill_max"].rows("order", top),
+        "first_three_skills": names["first_three_skills"].rows("order", top),
+        "vs_jungler": names["vs_jungler"].rows("champion", None),
+    }

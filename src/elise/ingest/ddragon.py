@@ -98,3 +98,12 @@ class DataDragon:
             return {c["id"]: int(c["key"]) for c in data["data"].values()}
         except (KeyError, TypeError, ValueError) as e:
             raise IngestError(f"unexpected champion.json shape: {e!r}") from e
+
+    def data_file(self, version: str, name: str, locale: str = "en_US") -> Any:
+        """Any Data Dragon data file (item.json, runesReforged.json, summoner.json), cached."""
+        cached = self.root / version / locale / name
+        data = self._read(cached)
+        if data is None:
+            data = self._get_json(f"{BASE}/cdn/{version}/data/{locale}/{name}")
+            self._write(cached, data)
+        return data

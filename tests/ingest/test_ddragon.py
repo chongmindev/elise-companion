@@ -126,3 +126,16 @@ def test_champion_keys_from_same_cached_file(tmp_path):
 
     dd = DataDragon(httpx.Client(transport=httpx.MockTransport(handler)), tmp_path)
     assert dd.champion_keys("26.22.1") == {"Elise": 60}
+
+
+def test_data_file_fetched_once_and_cached(tmp_path):
+    reqs: list[str] = []
+
+    def handler(request):
+        reqs.append(str(request.url))
+        return httpx.Response(200, json={"data": {"1001": {"name": "Boots"}}})
+
+    dd = DataDragon(httpx.Client(transport=httpx.MockTransport(handler)), tmp_path)
+    assert dd.data_file("26.22.1", "item.json")["data"]["1001"]["name"] == "Boots"
+    assert dd.data_file("26.22.1", "item.json")["data"]["1001"]["name"] == "Boots"
+    assert reqs == ["https://ddragon.leagueoflegends.com/cdn/26.22.1/data/en_US/item.json"]

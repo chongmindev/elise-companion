@@ -25,7 +25,7 @@ app still works offline after the first run.
 | 2 | Enemy tips (watch out / go for) | ✅ Draft, position-aware, plus 1v1 ratings vs the enemy jungler at levels 1, 2, 3 and 6 (47 junglers) |
 | 3 | Build (items, runes) | ❌ Not started |
 | 4 | Playstyle | ❌ Not started |
-| 5 | High-elo stats from the Riot API | 🟡 Game download running; summary not built yet |
+| 5 | High-elo stats from the Riot API | 🟡 2,490 games downloaded; basic build summary in `data/stats/elise.json`, not shown in the app yet |
 | 6 | 잡기술 (tricks) page | 🟡 One trick written; no page yet |
 
 **All tips and ratings are drafts, marked unverified** until tested in game. They come
@@ -50,8 +50,8 @@ the jungle, with their timelines, from the Riot API.
 
 - **Who:** KR Challenger, Grandmaster and Master players with 50,000+ Elise mastery
   points who played her in the last 60 days. 671 of 11,000 players qualify.
-- **Progress:** the earlier Challenger/Grandmaster run found 174 games. The Master run is
-  in progress and found 301 games from the first 6 players.
+- **Downloaded:** 2,490 Elise jungle games (1,401 wins, 56%) from 352 Elise players,
+  patches 16.18 to 16.23.
 - **Limits:** a development key allows 100 requests every 2 minutes and expires every
   24 hours. The downloader waits for a new key in `.env` when one expires, and every
   response is cached, so it can be stopped and restarted without losing work.
@@ -59,16 +59,31 @@ the jungle, with their timelines, from the Riot API.
   are large and contain other players' account details. Only a summary with no player
   details will be committed, to `data/stats/`.
 
+Most common picks in those games (`scripts/build_stats.py` writes the full summary to
+`data/stats/elise.json`, with game and win counts for every row):
+
+| | Most common | Games | Win rate |
+|---|---|---|---|
+| Keystone | Dark Harvest (then Electrocute, 686) | 1,496 | 57% |
+| Spells | Flash + Smite | 2,481 | 56% |
+| Start | Scorchclaw Pup + Health Potion | 1,528 | 57% |
+| First item | Lich Bane (then Stormsurge, 492) | 1,841 | 57% |
+| First 3 items | Lich Bane → Shadowflame → Zhonya's Hourglass | 437 | 61% |
+| Boots | Sorcerer's Shoes | 2,249 | 57% |
+| Skill max | Q → W → E | 2,379 | 56% |
+| First 3 levels | W → Q → E | 2,064 | 56% |
+
 ```sh
 # Put your key in .env first: RIOT_API_KEY=RGAPI-...
 uv run python scripts/pull_elise_games.py            # Challenger + Grandmaster
 uv run python scripts/pull_elise_games.py --master   # also Master (much slower)
+uv run python scripts/build_stats.py                 # rebuild data/stats/elise.json
 ```
 
 ## Next up
 
-1. Turn the downloaded games into a summary: item order, runes, first clears, and early
-   fights against each jungler (to check the 1v1 ratings).
+1. Show the build summary in the app, and add first clears and early fights against each
+   jungler (to check the 1v1 ratings).
 2. Tricks page (feature 6).
 3. Build and playstyle (features 3 and 4).
 

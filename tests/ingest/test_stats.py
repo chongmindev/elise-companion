@@ -1,0 +1,117 @@
+from elise.ingest.stats import ItemKinds, max_order, purchases, skill_order, summarize
+
+ITEMS = {"data": {
+    "1101": {"name": "Gustwalker Hatchling", "gold": {"total": 450}, "tags": ["Jungle"]},
+    "2003": {"name": "Health Potion", "gold": {"total": 50}, "tags": ["Consumable"]},
+    "1001": {"name": "Boots", "gold": {"total": 300}, "into": ["3020"], "tags": ["Boots"]},
+    "3020": {"name": "Sorcerer's Shoes", "gold": {"total": 1100}, "from": ["1001"],
+             "into": ["3175"], "tags": ["Boots"]},
+    "3175": {"name": "Spellslinger's Shoes", "gold": {"total": 1100}, "from": ["3020"],
+             "tags": ["Boots"]},
+    "1026": {"name": "Blasting Wand", "gold": {"total": 850}, "into": ["3100"], "tags": []},
+    "3100": {"name": "Lich Bane", "gold": {"total": 2900}, "tags": []},
+    "4645": {"name": "Shadowflame", "gold": {"total": 3200}, "tags": []},
+    "3157": {"name": "Zhonya's Hourglass", "gold": {"total": 3250}, "tags": []},
+    "3364": {"name": "Oracle Lens", "gold": {"total": 0}, "tags": ["Trinket"]},
+}}
+RUNES = [{"id": 8100, "name": "Domination", "slots": [
+    {"runes": [{"id": 8112, "name": "Electrocute"}, {"id": 8128, "name": "Dark Harvest"}]},
+    {"runes": [{"id": 8143, "name": "Sudden Impact"}]}]},
+    {"id": 8000, "name": "Precision", "slots": [{"runes": [{"id": 9111, "name": "Triumph"}]}]}]
+SPELLS = {"data": {"SummonerFlash": {"key": "4", "name": "Flash"},
+                   "SummonerSmite": {"key": "11", "name": "Smite"}}}
+
+
+def ev(kind, sec, **kw):
+    return {"type": kind, "timestamp": sec * 1000, "participantId": 1, **kw}
+
+
+def timeline(events):
+    return {"info": {"frames": [{"events": events}]}}
+
+
+def buy(sec, item):
+    return ev("ITEM_PURCHASED", sec, itemId=item)
+
+
+def lvl(sec, slot):
+    return ev("SKILL_LEVEL_UP", sec, skillSlot=slot)
+
+
+def test_purchases_skip_undone_items_and_other_players():
+    t = timeline([buy(10, 1101), buy(11, 2003), ev("ITEM_UNDO", 12, beforeId=2003, afterId=0),
+                  {**buy(13, 3020), "participantId": 2}, buy(300, 1026)])
+    assert purchases(t, 1) == [(10, 1101), (300, 1026)]
+
+
+def test_skill_order_and_max_order():
+    slots = [2, 3, 1, 1, 1, 4, 1, 1, 2, 2, 4, 2, 2, 3, 3]
+    t = timeline([lvl(i * 60, s) for i, s in enumerate(slots)])
+    assert skill_order(t, 1) == slots
+    assert max_order(slots) == "QWE"
+
+
+def test_max_order_for_short_game_ranks_by_points():
+    assert max_order([1, 3, 2, 3, 3]) == "EQW"
+
+
+def test_item_kinds():
+    kinds = ItemKinds(ITEMS)
+    assert kinds.completed(3100) and not kinds.completed(1026) and not kinds.completed(3020)
+    assert not kinds.completed(3364) and not kinds.completed(2003)
+    assert kinds.boots(3020) and not kinds.boots(1001) and not kinds.boots(3175)
+    assert not kinds.completed(3175)
+    assert kinds.name(3157) == "Zhonya's Hourglass" and kinds.name(9999) == "9999"
+
+
+def participant(pid, champ, team, pos="JUNGLE", win=True):
+    return {"participantId": pid, "championName": champ, "teamId": team, "teamPosition": pos,
+            "win": win, "puuid": f"secret-{pid}", "riotIdGameName": f"name-{pid}",
+            "summoner1Id": 11, "summoner2Id": 4,
+            "perks": {"styles": [
+                {"style": 8100, "selections": [{"perk": 8112}, {"perk": 8143}]},
+                {"style": 8000, "selections": [{"perk": 9111}]}]}}
+
+
+def game(win, enemy="LeeSin", core=(1026, 3100, 3020, 4645, 3157)):
+    match = {"info": {"participants": [
+        participant(1, "Elise", 100, win=win), participant(2, enemy, 200, win=not win),
+        participant(3, "Ahri", 200, pos="MIDDLE", win=not win)]}}
+    events = [buy(15, 1101), buy(15, 2003), buy(16, 3364), lvl(40, 2), lvl(80, 3), lvl(140, 1)]
+    events += [buy(200 + i * 100, item) for i, item in enumerate(core)]
+    return {"patch": "16.23", "match": match, "timeline": timeline(events)}
+
+
+def summary(games):
+    return summarize(games, ItemKinds(ITEMS), RUNES, SPELLS)
+
+
+def test_summarize_counts_build_and_wins():
+    s = summary([game(True), game(True), game(False, enemy="Graves", core=(3157, 4645))])
+    assert (s["games"], s["wins"]) == (3, 2)
+    assert s["patches"] == [{"patch": "16.23", "games": 3, "wins": 2}]
+    assert s["keystones"][0] == {"name": "Electrocute", "games": 3, "wins": 2}
+    page = s["rune_pages"][0]
+    assert page["primary"] == "Domination" and page["secondary"] == "Precision"
+    assert page["runes"] == ["Electrocute", "Sudden Impact", "Triumph"]
+    assert s["summoner_spells"][0]["spells"] == ["Flash", "Smite"]
+    assert s["starting_items"][0]["items"] == ["Gustwalker Hatchling", "Health Potion"]
+    assert s["first_item"][0] == {"name": "Lich Bane", "games": 2, "wins": 2}
+    assert s["core_items"][0] == {"items": ["Lich Bane", "Shadowflame", "Zhonya's Hourglass"],
+                                  "games": 2, "wins": 2}
+    assert s["boots"][0] == {"name": "Sorcerer's Shoes", "games": 2, "wins": 2}
+    assert s["first_three_skills"][0]["order"] == "WEQ"
+    assert {r["champion"]: (r["games"], r["wins"]) for r in s["vs_jungler"]} == {
+        "LeeSin": (2, 2), "Graves": (1, 0)}
+
+
+def test_summary_has_no_player_details():
+    text = repr(summary([game(True)]))
+    assert "secret" not in text and "name-" not in text
+
+
+def test_lists_sorted_by_games_and_capped():
+    s = summarize([game(True, core=(i,)) for i in range(20)], ItemKinds(ITEMS), RUNES, SPELLS,
+                  top=5)
+    assert len(s["first_item"]) <= 5
+    assert all(a["games"] >= b["games"] for a, b in zip(s["vs_jungler"], s["vs_jungler"][1:]))
