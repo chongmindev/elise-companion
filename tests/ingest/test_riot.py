@@ -216,3 +216,21 @@ def test_expired_key_waits_for_new_key(tmp_path):
     assert seen == [KEY, "RGAPI-new"]
     assert any(".env" in n for n in notes)
     assert not any("RGAPI" in n for n in notes)
+
+
+def test_new_key_that_is_not_active_yet_is_retried(tmp_path):
+    """A fresh dev key can 401 for a short while; keep retrying it, not wait for another."""
+    attempts = []
+
+    def handler(req):
+        attempts.append(req.headers["X-Riot-Token"])
+        if len(attempts) < 3:
+            return httpx.Response(401)
+        return httpx.Response(200, json={"entries": [{"puuid": "p"}]})
+
+    clock = FakeClock()
+    limiter = RateLimiter([(20, 1)], clock.time, clock.sleep)
+    c = RiotClient(httpx.Client(transport=httpx.MockTransport(handler)), KEY, tmp_path, limiter,
+                   sleep=clock.sleep, note=lambda s: None, reload_key=lambda: KEY)
+    assert c.ladder("challenger") == [{"puuid": "p"}]
+    assert attempts == [KEY, KEY, KEY]

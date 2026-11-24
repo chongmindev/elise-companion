@@ -23,6 +23,8 @@ SOLO_QUEUE = 420
 DEV_KEY_LIMITS = [(20, 1.0), (100, 120.0)]  # (requests, seconds), from X-App-Rate-Limit
 _MISSING = {"__missing__": True}  # cached 404
 DAY = 86_400.0
+_KEY_WAITED = object()
+KEY_RETRY_POLLS = 4  # 4 x 30s: retry an unchanged key every 2 minutes
 
 
 class RiotError(Exception):
@@ -87,6 +89,7 @@ class RiotClient:
         self.now = now
         self.note = note  # reports waits and retries, so a long pause is never silent
         self.reload_key = reload_key  # when set, an expired key waits for a new one in .env
+        self._key_noted = False
 
     def _cached(self, path: Path, url: str, params: dict | None = None,
                 max_age: float | None = None) -> Any:
@@ -106,6 +109,12 @@ class RiotClient:
         return data
 
     def _fetch(self, url: str, params: dict | None) -> Any:
+        while True:  # a loop, not recursion: a dead key may be retried for hours
+            result = self._try_fetch(url, params)
+            if result is not _KEY_WAITED:
+                return result
+
+    def _try_fetch(self, url: str, params: dict | None) -> Any:
         for attempt in range(6):
             self.limiter.wait()
             try:
@@ -117,12 +126,13 @@ class RiotClient:
                 self.sleep(2 ** attempt)
                 continue
             if r.status_code == 200:
+                self._key_noted = False
                 return r.json()
             if r.status_code == 404:
                 return None
             if r.status_code in (401, 403) and self.reload_key:
                 self._wait_for_new_key(r.status_code)
-                return self._fetch(url, params)
+                return _KEY_WAITED
             if r.status_code in (401, 403):
                 raise RiotError(f"{r.status_code} from Riot: the API key is missing, wrong or "
                                 "expired (dev keys last 24 hours). Update RIOT_API_KEY in .env.")
@@ -142,10 +152,14 @@ class RiotClient:
         raise RiotError(f"gave up on {url} ({last})")
 
     def _wait_for_new_key(self, status: int) -> None:
-        self.note(f"{status} from Riot: the key has expired. Paste a new RIOT_API_KEY into .env "
-                  "and save; checking every 30s.")
+        """Wait for a different key in .env; also retry the same key every 2 minutes,
+        because a freshly made dev key can return 401 for a while before it works."""
+        if not self._key_noted:
+            self.note(f"{status} from Riot: the key has expired. Paste a new RIOT_API_KEY into "
+                      ".env and save; checking every 30s.")
+            self._key_noted = True
         old = self.key
-        while True:
+        for _ in range(KEY_RETRY_POLLS):
             try:
                 key = self.reload_key()
             except RiotError:
