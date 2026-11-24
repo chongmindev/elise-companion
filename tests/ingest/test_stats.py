@@ -115,3 +115,25 @@ def test_lists_sorted_by_games_and_capped():
                   top=5)
     assert len(s["first_item"]) <= 5
     assert all(a["games"] >= b["games"] for a, b in zip(s["vs_jungler"], s["vs_jungler"][1:]))
+
+
+def test_cached_games_keeps_recent_elise_jungle_games(tmp_path):
+    from elise.ingest.riot import _write_gz
+    from elise.ingest.stats import cached_games
+
+    day = 86_400_000
+    now = 100 * day
+
+    def save(mid, created, champ="Elise", pos="JUNGLE"):
+        info = {"gameCreation": created, "gameVersion": "16.23.512.1234",
+                "participants": [participant(1, champ, 100, pos)]}
+        _write_gz(tmp_path / "matches" / f"{mid}.json", {"info": info})
+        _write_gz(tmp_path / "timelines" / f"{mid}.json", timeline([]))
+
+    save("KR_1", now - 5 * day)
+    save("KR_2", now - 200 * day)                  # too old
+    save("KR_3", now - 5 * day, pos="MIDDLE")      # Elise, not jungle
+    _write_gz(tmp_path / "matches" / "KR_4.json", {"info": {}})  # no timeline: not Elise
+    games = list(cached_games(tmp_path, since_ms=now - 90 * day))
+    assert [g["patch"] for g in games] == ["16.23"]
+    assert games[0]["match"]["info"]["gameCreation"] == now - 5 * day

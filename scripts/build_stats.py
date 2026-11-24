@@ -2,47 +2,44 @@
 
 Usage: uv run python scripts/build_stats.py
 
-Reads .cache/riot/ (from pull_elise_games.py). The output has no player names, PUUIDs
+Reads every Elise jungle game saved in .cache/riot/ (from pull_elise_games.py), even
+while a pull is still running. The output has no player names, PUUIDs
 or match IDs, so it is safe to commit. Never hand-edit the output; re-run this instead.
 """
 
+import argparse
 import json
+import time
 from pathlib import Path
 
 import httpx
 
 from elise import paths
 from elise.ingest.ddragon import DataDragon
-from elise.ingest.riot import read_cached
-from elise.ingest.stats import ItemKinds, summarize
+from elise.ingest.stats import ItemKinds, cached_games, summarize
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--days", type=int, default=90, help="only games from the last N days")
+    args = ap.parse_args()
     riot = paths.cache_dir() / "riot"
-    index = json.loads((riot / "elise_games.json").read_text(encoding="utf-8"))
+    since = int(time.time() * 1000) - args.days * 86_400_000
     dd = DataDragon(httpx.Client(timeout=20), paths.cache_dir())
     version = dd.latest_version()
 
-    def games():
-        for g in index:
-            mid = g["match_id"]
-            match = read_cached(riot / "matches" / f"{mid}.json")
-            timeline = read_cached(riot / "timelines" / f"{mid}.json")
-            if not match or not timeline or "__missing__" in match or "__missing__" in timeline:
-                continue
-            yield {"patch": g["patch"], "match": match, "timeline": timeline}
-
     summary = summarize(
-        games(),
+        cached_games(riot, since),
         ItemKinds(dd.data_file(version, "item.json")),
         dd.data_file(version, "runesReforged.json"),
         dd.data_file(version, "summoner.json"),
     )
     out = {
         "source": "Riot API (Match-V5): KR solo queue, Challenger/Grandmaster/Master players "
-                  "with 50,000+ Elise mastery, Elise played in the jungle, last 60 days",
+                  "with 20,000+ Elise mastery, Elise played in the jungle, "
+                  f"last {args.days} days",
         "names_from_ddragon": version,
         **summary,
     }

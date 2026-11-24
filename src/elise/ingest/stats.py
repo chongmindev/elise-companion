@@ -5,8 +5,11 @@ reader can work out the win rate and judge the sample size.
 """
 
 from collections import Counter
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
+from pathlib import Path
 from typing import Any
+
+from elise.ingest.riot import elise_jungler, read_cached
 
 SKILLS = {1: "Q", 2: "W", 3: "E"}
 START_SECONDS = 60  # purchases before this count as the starting items
@@ -173,3 +176,22 @@ def summarize(games: Iterable[dict], items: ItemKinds, runes: list[dict], spells
         "first_three_skills": names["first_three_skills"].rows("order", top),
         "vs_jungler": names["vs_jungler"].rows("champion", None),
     }
+
+
+def cached_games(riot_dir: Path, since_ms: int) -> Iterator[dict]:
+    """Elise jungle games saved under riot_dir, played at or after `since_ms`.
+
+    A timeline is only downloaded for an Elise jungle game, so each one marks a game.
+    """
+    for tl_path in sorted((riot_dir / "timelines").glob("*.json*")):
+        mid = tl_path.name.split(".")[0]
+        match = read_cached(riot_dir / "matches" / f"{mid}.json")
+        if not match or "__missing__" in match or not elise_jungler(match):
+            continue
+        if match["info"].get("gameCreation", 0) < since_ms:
+            continue
+        timeline = read_cached(riot_dir / "timelines" / f"{mid}.json")
+        if not timeline or "__missing__" in timeline:
+            continue
+        patch = ".".join(match["info"]["gameVersion"].split(".")[:2])
+        yield {"patch": patch, "match": match, "timeline": timeline}
