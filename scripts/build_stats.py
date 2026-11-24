@@ -13,6 +13,7 @@ import httpx
 
 from elise import paths
 from elise.ingest.ddragon import DataDragon
+from elise.ingest.riot import read_cached
 from elise.ingest.stats import ItemKinds, summarize
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,12 +28,9 @@ def main() -> None:
     def games():
         for g in index:
             mid = g["match_id"]
-            try:
-                match = json.loads((riot / "matches" / f"{mid}.json").read_text("utf-8"))
-                timeline = json.loads((riot / "timelines" / f"{mid}.json").read_text("utf-8"))
-            except (OSError, ValueError):
-                continue
-            if "__missing__" in match or "__missing__" in timeline:
+            match = read_cached(riot / "matches" / f"{mid}.json")
+            timeline = read_cached(riot / "timelines" / f"{mid}.json")
+            if not match or not timeline or "__missing__" in match or "__missing__" in timeline:
                 continue
             yield {"patch": g["patch"], "match": match, "timeline": timeline}
 

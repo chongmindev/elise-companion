@@ -1,3 +1,6 @@
+import gzip
+import json
+
 import httpx
 import pytest
 
@@ -5,8 +8,10 @@ from elise.ingest.riot import (
     RateLimiter,
     RiotClient,
     RiotError,
+    compress_file,
     elise_jungler,
     load_api_key,
+    read_cached,
 )
 
 KEY = "RGAPI-test-key"
@@ -79,7 +84,8 @@ def test_sends_key_header_and_caches_matches(tmp_path):
     assert len(seen) == 1
     assert seen[0].headers["X-Riot-Token"] == KEY
     assert str(seen[0].url) == "https://asia.api.riotgames.com/lol/match/v5/matches/KR_1"
-    assert KEY not in "".join(p.read_text() for p in tmp_path.rglob("*.json"))
+    assert KEY not in "".join(gzip.decompress(p.read_bytes()).decode()
+                              for p in tmp_path.rglob("*.json.gz"))
 
 
 def test_retries_after_429(tmp_path):
@@ -234,3 +240,33 @@ def test_new_key_that_is_not_active_yet_is_retried(tmp_path):
                    sleep=clock.sleep, note=lambda s: None, reload_key=lambda: KEY)
     assert c.ladder("challenger") == [{"puuid": "p"}]
     assert attempts == [KEY, KEY, KEY]
+
+
+def test_cache_is_gzipped_and_readable(tmp_path):
+    c = client(lambda req: httpx.Response(200, json={"info": {"x": 1}}), tmp_path)
+    c.match("KR_1")
+    path = tmp_path / "riot" / "matches" / "KR_1.json"
+    assert not path.exists() and path.with_name("KR_1.json.gz").exists()
+    assert read_cached(path) == {"info": {"x": 1}}
+
+
+def test_old_plain_json_cache_still_used(tmp_path):
+    path = tmp_path / "riot" / "matches" / "KR_1.json"
+    path.parent.mkdir(parents=True)
+    path.write_text(json.dumps({"info": {"old": True}}))
+    calls = []
+    c = client(lambda req: calls.append(1) or httpx.Response(200, json={}), tmp_path)
+    assert c.match("KR_1") == {"info": {"old": True}}
+    assert calls == []
+    assert read_cached(path) == {"info": {"old": True}}
+
+
+def test_compress_file_replaces_plain_json(tmp_path):
+    path = tmp_path / "KR_1.json"
+    path.write_text(json.dumps({"a": 1}))
+    compress_file(path)
+    assert not path.exists() and read_cached(path) == {"a": 1}
+
+
+def test_read_cached_missing_is_none(tmp_path):
+    assert read_cached(tmp_path / "nope.json") is None

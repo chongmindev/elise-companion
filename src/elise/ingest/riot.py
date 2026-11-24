@@ -6,6 +6,7 @@ several dev keys must not start over).
 The API key is only ever sent in the request header; it never reaches the cache or logs.
 """
 
+import gzip
 import json
 import os
 import tempfile
@@ -25,6 +26,44 @@ _MISSING = {"__missing__": True}  # cached 404
 DAY = 86_400.0
 _KEY_WAITED = object()
 KEY_RETRY_POLLS = 4  # 4 x 30s: retry an unchanged key every 2 minutes
+
+
+def _gz(path: Path) -> Path:
+    return path.with_name(path.name + ".gz")
+
+
+def _stored(path: Path) -> Path | None:
+    """The file holding `path`'s cache: the gzipped one, or an older plain .json."""
+    for p in (_gz(path), path):
+        if p.exists():
+            return p
+    return None
+
+
+def read_cached(path: Path) -> Any | None:
+    """Cached JSON for `path` (stored gzipped as <path>.gz, or plain), or None."""
+    try:
+        if _gz(path).exists():
+            return json.loads(gzip.decompress(_gz(path).read_bytes()))
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, EOFError, gzip.BadGzipFile):
+        return None
+
+
+def _write_gz(path: Path, data: Any) -> None:
+    """Atomic gzipped write to <path>.gz; removes an older plain copy at `path`."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
+    with os.fdopen(fd, "wb") as f:
+        f.write(gzip.compress(json.dumps(data).encode("utf-8"), 6))
+    os.replace(tmp, _gz(path))
+    path.unlink(missing_ok=True)
+
+
+def compress_file(path: Path) -> None:
+    """Replace a plain .json cache file with its gzipped copy (no data is lost)."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    _write_gz(path, data)
 
 
 class RiotError(Exception):
@@ -94,18 +133,16 @@ class RiotClient:
     def _cached(self, path: Path, url: str, params: dict | None = None,
                 max_age: float | None = None) -> Any:
         """Cached response if present and younger than `max_age` seconds (None: forever)."""
+        stored = _stored(path)
         try:
-            if max_age is None or self.now() - path.stat().st_mtime < max_age:
-                data = json.loads(path.read_text(encoding="utf-8"))
-                return None if data == _MISSING else data
-        except (OSError, ValueError):
+            if stored and (max_age is None or self.now() - stored.stat().st_mtime < max_age):
+                data = read_cached(path)
+                if data is not None:
+                    return None if data == _MISSING else data
+        except OSError:
             pass
         data = self._fetch(url, params)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        fd, tmp = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(_MISSING if data is None else data, f)
-        os.replace(tmp, path)
+        _write_gz(path, _MISSING if data is None else data)
         return data
 
     def _fetch(self, url: str, params: dict | None) -> Any:
