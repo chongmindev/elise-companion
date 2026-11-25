@@ -18,6 +18,19 @@
   </table>
 </section>
 {%- endmacro %}
+{#- An icon with its name as alt text (screen readers, failed loads) and hover text. -#}
+{% macro ico(kind, key, name) -%}
+<img class="ico ico-{{ kind }}" src="/icons/{{ kind }}/{{ key }}.png" alt="{{ name }}" title="{{ name }}" loading="lazy" width="28" height="28">
+{%- endmacro %}
+{% macro icons(kind, keys, names, sep="") -%}
+<span class="icons">{% for k in keys %}{% if not loop.first and sep %}<span class="sep" aria-hidden="true">{{ sep }}</span>{% endif %}{{ ico(kind, k, names[loop.index0]) }}{% endfor %}</span>
+{%- endmacro %}
+{%- set SKILL = {"Q": ("elisehumanq", "Neurotoxin / Venomous Bite"),
+                 "W": ("elisehumanw", "Volatile Spiderling / Skittering Frenzy"),
+                 "E": ("elisehumane", "Cocoon / Rappel")} -%}
+{% macro skill_order(order) -%}
+<span class="icons">{% for key in order %}{% if not loop.first %}<span class="sep" aria-hidden="true">→</span>{% endif %}{% set icon, name = SKILL.get(key, ("eliser", key)) %}<span class="ab ab-human" role="img" aria-label="{{ key }}: {{ name }}" title="{{ key }}: {{ name }}" style="--icon:url(/icons/ability/{{ icon }}.png)"><b>{{ key }}</b></span>{% endfor %}</span>
+{%- endmacro %}
 {% block content %}
 <h1>High-elo Elise stats</h1>
 {% if not stats %}
@@ -26,34 +39,34 @@
 {% else %}
 <p class="stat-summary"><b>{{ "{:,}".format(stats.games) }} games</b> · Elise won {{ "{:,}".format(stats.wins) }} ({{ pct(stats.wins, stats.games) }}) ·
   patches {{ stats.patches[0].patch }}–{{ stats.patches[-1].patch }}</p>
-<p class="muted small">{{ stats.source }}. These show what top Elise players pick most, not which
+<p class="muted small">{{ stats.source }}. Hover an icon for its name. These show what top Elise players pick most, not which
   pick is best: a high win rate on a rare pick is often luck. Rows under {{ SMALL_SAMPLE }} games are greyed out.
   "Pick" is the share of all games.</p>
 
 <h2>Build</h2>
 <div class="stat-grid">
-  {% call(r) table("Starting items", stats.starting_items, "Items") %}{{ r["items"] | join(" + ") }}{% endcall %}
-  {% call(r) table("First item", stats.first_item, "Item") %}{{ r.name }}{% endcall %}
-  {% call(r) table("First 3 items", stats.core_items, "Order") %}{{ r["items"] | join(" → ") }}{% endcall %}
-  {% call(r) table("Boots", stats.boots, "Boots") %}{{ r.name }}{% endcall %}
+  {% call(r) table("Starting items", stats.starting_items, "Items") %}{{ icons("item", r.ids, r["items"]) }}{% endcall %}
+  {% call(r) table("First item", stats.first_item, "Item") %}{{ ico("item", r.id, r.name) }}{% endcall %}
+  {% call(r) table("First 3 items", stats.core_items, "Order") %}{{ icons("item", r.ids, r["items"], "→") }}{% endcall %}
+  {% call(r) table("Boots", stats.boots, "Boots") %}{{ ico("item", r.id, r.name) }}{% endcall %}
 </div>
 
 <h2>Runes and spells</h2>
 <div class="stat-grid">
-  {% call(r) table("Keystone", stats.keystones, "Keystone") %}{{ r.name }}{% endcall %}
-  {% call(r) table("Summoner spells", stats.summoner_spells, "Spells") %}{{ r.spells | join(" + ") }}{% endcall %}
+  {% call(r) table("Keystone", stats.keystones, "Keystone") %}{{ ico("rune", r.id, r.name) }}{% endcall %}
+  {% call(r) table("Summoner spells", stats.summoner_spells, "Spells") %}{{ icons("spell", r.ids, r.spells) }}{% endcall %}
 </div>
-{% call(r) table("Full rune pages", stats.rune_pages, "Page") %}<b>{{ r.primary }}</b> {{ r.runes[:4] | join(", ") }} · <b>{{ r.secondary }}</b> {{ r.runes[4:] | join(", ") }}{% endcall %}
+{% call(r) table("Full rune pages", stats.rune_pages, "Page") %}<span class="rune-page">{{ ico("rune", r.primary_id, r.primary) }}{{ icons("rune", r.rune_ids[:4], r.runes[:4]) }}<span class="gap" aria-hidden="true"></span>{{ ico("rune", r.secondary_id, r.secondary) }}{{ icons("rune", r.rune_ids[4:], r.runes[4:]) }}</span>{% endcall %}
 
 <h2>Skills</h2>
 <div class="stat-grid">
-  {% call(r) table("Skill max order", stats.skill_max, "Max") %}{{ r.order | list | join(" → ") }}{% endcall %}
-  {% call(r) table("First three levels", stats.first_three_skills, "Levels 1–3") %}{{ r.order | list | join(" → ") }}{% endcall %}
+  {% call(r) table("Skill max order", stats.skill_max, "Max") %}{{ skill_order(r.order) }}{% endcall %}
+  {% call(r) table("First three levels", stats.first_three_skills, "Levels 1–3") %}{{ skill_order(r.order) }}{% endcall %}
 </div>
 
 <h2>Against each enemy jungler</h2>
 <p class="muted small">Elise's results in these games by the enemy team's jungler. A whole-game result, not a 1v1.</p>
-{% call(r) table("Enemy jungler", stats.vs_jungler, "Jungler", id="vs-jungler") %}{{ names.get(r.champion, r.champion) }}{% endcall %}
+{% call(r) table("Enemy jungler", stats.vs_jungler, "Jungler", id="vs-jungler") %}{{ ico("champion", r.champion, names.get(r.champion, r.champion)) }}{% endcall %}
 
 <h2>By patch</h2>
 {% call(r) table("Patch", stats.patches, "Patch") %}{{ r.patch }}{% endcall %}

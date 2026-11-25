@@ -89,10 +89,10 @@ class _Tally:
         self.games[key] += 1
         self.wins[key] += win
 
-    def rows(self, field: str, top: int | None, fmt=lambda k: k) -> list[dict]:
+    def rows(self, top: int | None, fmt) -> list[dict]:
+        """fmt(key) -> the row's descriptive fields; games and wins are added."""
         ranked = sorted(self.games, key=lambda k: (-self.games[k], str(k)))
-        return [{field: fmt(k), "games": self.games[k], "wins": self.wins[k]}
-                for k in ranked[:top]]
+        return [{**fmt(k), "games": self.games[k], "wins": self.wins[k]} for k in ranked[:top]]
 
 
 def summarize(games: Iterable[dict], items: ItemKinds, runes: list[dict], spells: dict,
@@ -122,8 +122,9 @@ def summarize(games: Iterable[dict], items: ItemKinds, runes: list[dict], spells
                                                   key=lambda i: spell_names.get(i, str(i)))), win)
 
         bought = purchases(g["timeline"], me["participantId"])
-        start = sorted(items.name(i) for t, i in bought
-                       if t < START_SECONDS and "Trinket" not in items.tags(i))
+        start = sorted((i for t, i in bought
+                        if t < START_SECONDS and "Trinket" not in items.tags(i)),
+                       key=items.name)
         if start:
             names["starting_items"].add(tuple(start), win)
         core: list[int] = []
@@ -150,31 +151,38 @@ def summarize(games: Iterable[dict], items: ItemKinds, runes: list[dict], spells
             names["vs_jungler"].add(enemy["championName"], win)
 
     def page(key: tuple) -> dict:
-        p, s, picks = key
-        return {"primary": style_names.get(p, str(p)), "secondary": style_names.get(s, str(s)),
-                "runes": [rune_names.get(r, str(r)) for r in picks]}
+        p, sec, picks = key
+        return {"primary": style_names.get(p, str(p)), "primary_id": p,
+                "secondary": style_names.get(sec, str(sec)), "secondary_id": sec,
+                "runes": [rune_names.get(r, str(r)) for r in picks], "rune_ids": list(picks)}
 
-    def spell_list(key: tuple) -> list[str]:
-        return [spell_names.get(i, str(i)) for i in key]
+    def one(names_of):
+        return lambda k: {"id": k, "name": names_of(k)}
 
-    rune_rows = []
-    for row in names["rune_pages"].rows("page", top):
-        rune_rows.append({**page(row.pop("page")), **row})
+    def many(field, names_of):
+        return lambda k: {field: [names_of(i) for i in k], "ids": list(k)}
+
+    def rune_name(r: int) -> str:
+        return rune_names.get(r, str(r))
+
+    def spell_name(i: int) -> str:
+        return spell_names.get(i, str(i))
+
     return {
         "games": total,
         "wins": wins,
-        "patches": sorted(names["patches"].rows("patch", None), key=lambda r: tuple(int(x) for x in r["patch"].split("."))),
-        "keystones": names["keystones"].rows("name", top, lambda r: rune_names.get(r, str(r))),
-        "rune_pages": rune_rows,
-        "summoner_spells": names["summoner_spells"].rows("spells", top, spell_list),
-        "starting_items": names["starting_items"].rows("items", top, list),
-        "first_item": names["first_item"].rows("name", top, items.name),
-        "core_items": names["core_items"].rows("items", top,
-                                               lambda k: [items.name(i) for i in k]),
-        "boots": names["boots"].rows("name", top, items.name),
-        "skill_max": names["skill_max"].rows("order", top),
-        "first_three_skills": names["first_three_skills"].rows("order", top),
-        "vs_jungler": names["vs_jungler"].rows("champion", None),
+        "patches": sorted(names["patches"].rows(None, lambda k: {"patch": k}),
+                          key=lambda r: tuple(int(x) for x in r["patch"].split("."))),
+        "keystones": names["keystones"].rows(top, one(rune_name)),
+        "rune_pages": names["rune_pages"].rows(top, page),
+        "summoner_spells": names["summoner_spells"].rows(top, many("spells", spell_name)),
+        "starting_items": names["starting_items"].rows(top, many("items", items.name)),
+        "first_item": names["first_item"].rows(top, one(items.name)),
+        "core_items": names["core_items"].rows(top, many("items", items.name)),
+        "boots": names["boots"].rows(top, one(items.name)),
+        "skill_max": names["skill_max"].rows(top, lambda k: {"order": k}),
+        "first_three_skills": names["first_three_skills"].rows(top, lambda k: {"order": k}),
+        "vs_jungler": names["vs_jungler"].rows(None, lambda k: {"champion": k}),
     }
 
 
@@ -195,3 +203,9 @@ def cached_games(riot_dir: Path, since_ms: int) -> Iterator[dict]:
             continue
         patch = ".".join(match["info"]["gameVersion"].split(".")[:2])
         yield {"patch": patch, "match": match, "timeline": timeline}
+
+
+def ddragon_champion_ids(rows: list[dict], ids: Iterable[str]) -> list[dict]:
+    """Match-V5 champion names can differ from Data Dragon IDs in case ("FiddleSticks")."""
+    by_lower = {i.lower(): i for i in ids}
+    return [{**r, "champion": by_lower.get(r["champion"].lower(), r["champion"])} for r in rows]

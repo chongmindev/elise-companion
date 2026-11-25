@@ -90,16 +90,20 @@ def test_summarize_counts_build_and_wins():
     s = summary([game(True), game(True), game(False, enemy="Graves", core=(3157, 4645))])
     assert (s["games"], s["wins"]) == (3, 2)
     assert s["patches"] == [{"patch": "16.23", "games": 3, "wins": 2}]
-    assert s["keystones"][0] == {"name": "Electrocute", "games": 3, "wins": 2}
+    assert s["keystones"][0] == {"id": 8112, "name": "Electrocute", "games": 3, "wins": 2}
     page = s["rune_pages"][0]
     assert page["primary"] == "Domination" and page["secondary"] == "Precision"
     assert page["runes"] == ["Electrocute", "Sudden Impact", "Triumph"]
+    assert page["rune_ids"] == [8112, 8143, 9111]
+    assert (page["primary_id"], page["secondary_id"]) == (8100, 8000)
     assert s["summoner_spells"][0]["spells"] == ["Flash", "Smite"]
+    assert s["summoner_spells"][0]["ids"] == [4, 11]
     assert s["starting_items"][0]["items"] == ["Gustwalker Hatchling", "Health Potion"]
-    assert s["first_item"][0] == {"name": "Lich Bane", "games": 2, "wins": 2}
+    assert s["starting_items"][0]["ids"] == [1101, 2003]
+    assert s["first_item"][0] == {"id": 3100, "name": "Lich Bane", "games": 2, "wins": 2}
     assert s["core_items"][0] == {"items": ["Lich Bane", "Shadowflame", "Zhonya's Hourglass"],
-                                  "games": 2, "wins": 2}
-    assert s["boots"][0] == {"name": "Sorcerer's Shoes", "games": 2, "wins": 2}
+                                  "ids": [3100, 4645, 3157], "games": 2, "wins": 2}
+    assert s["boots"][0] == {"id": 3020, "name": "Sorcerer's Shoes", "games": 2, "wins": 2}
     assert s["first_three_skills"][0]["order"] == "WEQ"
     assert {r["champion"]: (r["games"], r["wins"]) for r in s["vs_jungler"]} == {
         "LeeSin": (2, 2), "Graves": (1, 0)}
@@ -137,3 +141,11 @@ def test_cached_games_keeps_recent_elise_jungle_games(tmp_path):
     games = list(cached_games(tmp_path, since_ms=now - 90 * day))
     assert [g["patch"] for g in games] == ["16.23"]
     assert games[0]["match"]["info"]["gameCreation"] == now - 5 * day
+
+
+def test_champion_ids_match_data_dragon_case():
+    from elise.ingest.stats import ddragon_champion_ids
+    rows = [{"champion": "FiddleSticks", "games": 3, "wins": 1},
+            {"champion": "LeeSin", "games": 2, "wins": 1}]
+    assert [r["champion"] for r in ddragon_champion_ids(rows, ["Fiddlesticks", "LeeSin"])] == [
+        "Fiddlesticks", "LeeSin"]

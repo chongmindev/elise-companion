@@ -42,41 +42,49 @@
   ],
   "keystones": [
     {
+      "id": 8128,
       "name": "Dark Harvest",
       "games": 2313,
       "wins": 1292
     },
     {
+      "id": 8112,
       "name": "Electrocute",
       "games": 865,
       "wins": 481
     },
     {
+      "id": 8005,
       "name": "Press the Attack",
       "games": 233,
       "wins": 119
     },
     {
+      "id": 8230,
       "name": "Stormraider's Surge",
       "games": 131,
       "wins": 73
     },
     {
+      "id": 8369,
       "name": "First Strike",
       "games": 24,
       "wins": 11
     },
     {
+      "id": 8010,
       "name": "Conqueror",
       "games": 16,
       "wins": 8
     },
     {
+      "id": 8229,
       "name": "Arcane Comet",
       "games": 5,
       "wins": 2
     },
     {
+      "id": 9923,
       "name": "Hail of Blades",
       "games": 1,
       "wins": 1
@@ -85,7 +93,9 @@
   "rune_pages": [
     {
       "primary": "Domination",
+      "primary_id": 8100,
       "secondary": "Precision",
+      "secondary_id": 8000,
       "runes": [
         "Dark Harvest",
         "Sudden Impact",
@@ -93,13 +103,23 @@
         "Treasure Hunter",
         "Triumph",
         "Coup de Grace"
+      ],
+      "rune_ids": [
+        8128,
+        8143,
+        8137,
+        8135,
+        9111,
+        8014
       ],
       "games": 906,
       "wins": 528
     },
     {
       "primary": "Domination",
+      "primary_id": 8100,
       "secondary": "Precision",
+      "secondary_id": 8000,
       "runes": [
         "Electrocute",
         "Sudden Impact",
@@ -107,13 +127,23 @@
         "Treasure Hunter",
         "Triumph",
         "Coup de Grace"
+      ],
+      "rune_ids": [
+        8112,
+        8143,
+        8137,
+        8135,
+        9111,
+        8014
       ],
       "games": 526,
       "wins": 296
     },
     {
       "primary": "Domination",
+      "primary_id": 8100,
       "secondary": "Precision",
+      "secondary_id": 8000,
       "runes": [
         "Dark Harvest",
         "Cheap Shot",
@@ -122,12 +152,22 @@
         "Coup de Grace",
         "Triumph"
       ],
+      "rune_ids": [
+        8128,
+        8126,
+        8140,
+        8105,
+        8014,
+        9111
+      ],
       "games": 340,
       "wins": 193
     },
     {
       "primary": "Domination",
+      "primary_id": 8100,
       "secondary": "Precision",
+      "secondary_id": 8000,
       "runes": [
         "Dark Harvest",
         "Sudden Impact",
@@ -136,12 +176,22 @@
         "Coup de Grace",
         "Triumph"
       ],
+      "rune_ids": [
+        8128,
+        8143,
+        8137,
+        8135,
+        8014,
+        9111
+      ],
       "games": 198,
       "wins": 114
     },
     {
       "primary": "Domination",
+      "primary_id": 8100,
       "secondary": "Precision",
+      "secondary_id": 8000,
       "runes": [
         "Dark Harvest",
         "Sudden Impact",
@@ -150,12 +200,22 @@
         "Coup de Grace",
         "Triumph"
       ],
+      "rune_ids": [
+        8128,
+        8143,
+        8140,
+        8105,
+        8014,
+        9111
+      ],
       "games": 149,
       "wins": 82
     },
     {
       "primary": "Domination",
+      "primary_id": 8100,
       "secondary": "Precision",
+      "secondary_id": 8000,
       "runes": [
         "Dark Harvest",
         "Sudden Impact",
@@ -164,12 +224,22 @@
         "Triumph",
         "Coup de Grace"
       ],
+      "rune_ids": [
+        8128,
+        8143,
+        8137,
+        8105,
+        9111,
+        8014
+      ],
       "games": 132,
       "wins": 70
     },
     {
       "primary": "Domination",
+      "primary_id": 8100,
       "secondary": "Precision",
+      "secondary_id": 8000,
       "runes": [
         "Electrocute",
         "Cheap Shot",
@@ -178,12 +248,22 @@
         "Triumph",
         "Coup de Grace"
       ],
+      "rune_ids": [
+        8112,
+        8126,
+        8137,
+        8135,
+        9111,
+        8014
+      ],
       "games": 105,
       "wins": 62
     },
     {
       "primary": "Sorcery",
+      "primary_id": 8200,
       "secondary": "Precision",
+      "secondary_id": 8000,
       "runes": [
         "Stormraider's Surge",
         "Nimbus Cloak",
@@ -192,12 +272,22 @@
         "Legend: Alacrity",
         "Cut Down"
       ],
+      "rune_ids": [
+        8230,
+        8275,
+        8210,
+        8232,
+        9104,
+        8017
+      ],
       "games": 94,
       "wins": 48
     },
     {
       "primary": "Precision",
+      "primary_id": 8000,
       "secondary": "Inspiration",
+      "secondary_id": 8300,
       "runes": [
         "Press the Attack",
         "Triumph",
@@ -206,12 +296,22 @@
         "Magical Footwear",
         "Triple Tonic"
       ],
+      "rune_ids": [
+        8005,
+        9111,
+        9104,
+        8014,
+        8304,
+        8313
+      ],
       "games": 72,
       "wins": 34
     },
     {
       "primary": "Domination",
+      "primary_id": 8100,
       "secondary": "Precision",
+      "secondary_id": 8000,
       "runes": [
         "Dark Harvest",
         "Sudden Impact",
@@ -219,6 +319,14 @@
         "Relentless Hunter",
         "Coup de Grace",
         "Triumph"
+      ],
+      "rune_ids": [
+        8128,
+        8143,
+        8137,
+        8105,
+        8014,
+        9111
       ],
       "games": 71,
       "wins": 40
@@ -230,6 +338,10 @@
         "Flash",
         "Smite"
       ],
+      "ids": [
+        4,
+        11
+      ],
       "games": 3578,
       "wins": 1985
     },
@@ -238,6 +350,10 @@
         "Ignite",
         "Smite"
       ],
+      "ids": [
+        14,
+        11
+      ],
       "games": 6,
       "wins": 1
     },
@@ -245,6 +361,10 @@
       "spells": [
         "Exhaust",
         "Smite"
+      ],
+      "ids": [
+        3,
+        11
       ],
       "games": 4,
       "wins": 1
@@ -256,6 +376,10 @@
         "Health Potion",
         "Scorchclaw Pup"
       ],
+      "ids": [
+        2003,
+        1101
+      ],
       "games": 2055,
       "wins": 1126
     },
@@ -264,6 +388,10 @@
         "Gustwalker Hatchling",
         "Health Potion"
       ],
+      "ids": [
+        1102,
+        2003
+      ],
       "games": 817,
       "wins": 461
     },
@@ -271,12 +399,18 @@
       "items": [
         "Scorchclaw Pup"
       ],
+      "ids": [
+        1101
+      ],
       "games": 589,
       "wins": 332
     },
     {
       "items": [
         "Gustwalker Hatchling"
+      ],
+      "ids": [
+        1102
       ],
       "games": 105,
       "wins": 56
@@ -286,6 +420,10 @@
         "Health Potion",
         "Mosstomper Seedling"
       ],
+      "ids": [
+        2003,
+        1103
+      ],
       "games": 9,
       "wins": 6
     },
@@ -293,7 +431,48 @@
       "items": [
         "Mosstomper Seedling"
       ],
+      "ids": [
+        1103
+      ],
       "games": 2,
+      "wins": 1
+    },
+    {
+      "items": [
+        "Dark Seal",
+        "Scorchclaw Pup"
+      ],
+      "ids": [
+        1082,
+        1101
+      ],
+      "games": 1,
+      "wins": 1
+    },
+    {
+      "items": [
+        "Dark Seal",
+        "Gustwalker Hatchling",
+        "Health Potion"
+      ],
+      "ids": [
+        1082,
+        1102,
+        2003
+      ],
+      "games": 1,
+      "wins": 1
+    },
+    {
+      "items": [
+        "Health Potion",
+        "Health Potion"
+      ],
+      "ids": [
+        2003,
+        2003
+      ],
+      "games": 1,
       "wins": 1
     },
     {
@@ -302,82 +481,72 @@
         "Health Potion",
         "Scorchclaw Pup"
       ],
+      "ids": [
+        2055,
+        2003,
+        1101
+      ],
       "games": 1,
       "wins": 0
-    },
-    {
-      "items": [
-        "Dark Seal",
-        "Gustwalker Hatchling",
-        "Health Potion"
-      ],
-      "games": 1,
-      "wins": 1
-    },
-    {
-      "items": [
-        "Dark Seal",
-        "Scorchclaw Pup"
-      ],
-      "games": 1,
-      "wins": 1
-    },
-    {
-      "items": [
-        "Health Potion",
-        "Health Potion"
-      ],
-      "games": 1,
-      "wins": 1
     }
   ],
   "first_item": [
     {
+      "id": 3100,
       "name": "Lich Bane",
       "games": 2658,
       "wins": 1497
     },
     {
+      "id": 4646,
       "name": "Stormsurge",
       "games": 711,
       "wins": 389
     },
     {
+      "id": 3152,
       "name": "Hextech Rocketbelt",
       "games": 57,
       "wins": 28
     },
     {
+      "id": 2510,
       "name": "Dusk and Dawn",
       "games": 26,
       "wins": 12
     },
     {
+      "id": 6653,
       "name": "Liandry's Torment",
       "games": 20,
       "wins": 9
     },
     {
+      "id": 4645,
       "name": "Shadowflame",
       "games": 18,
       "wins": 13
     },
     {
+      "id": 3115,
       "name": "Nashor's Tooth",
       "games": 4,
       "wins": 1
     },
     {
+      "id": 3089,
       "name": "Rabadon's Deathcap",
       "games": 1,
       "wins": 1
     },
     {
+      "id": 3116,
       "name": "Rylai's Crystal Scepter",
       "games": 1,
       "wins": 1
     },
     {
+      "id": 3137,
       "name": "Cryptbloom",
       "games": 1,
       "wins": 0
@@ -390,6 +559,11 @@
         "Shadowflame",
         "Zhonya's Hourglass"
       ],
+      "ids": [
+        3100,
+        4645,
+        3157
+      ],
       "games": 577,
       "wins": 338
     },
@@ -398,6 +572,11 @@
         "Lich Bane",
         "Shadowflame",
         "Void Staff"
+      ],
+      "ids": [
+        3100,
+        4645,
+        3135
       ],
       "games": 345,
       "wins": 221
@@ -408,6 +587,11 @@
         "Shadowflame",
         "Rabadon's Deathcap"
       ],
+      "ids": [
+        3100,
+        4645,
+        3089
+      ],
       "games": 138,
       "wins": 90
     },
@@ -416,6 +600,11 @@
         "Stormsurge",
         "Shadowflame",
         "Zhonya's Hourglass"
+      ],
+      "ids": [
+        4646,
+        4645,
+        3157
       ],
       "games": 136,
       "wins": 73
@@ -426,6 +615,11 @@
         "Shadowflame",
         "Void Staff"
       ],
+      "ids": [
+        4646,
+        4645,
+        3135
+      ],
       "games": 55,
       "wins": 33
     },
@@ -434,6 +628,11 @@
         "Lich Bane",
         "Shadowflame",
         "Banshee's Veil"
+      ],
+      "ids": [
+        3100,
+        4645,
+        3102
       ],
       "games": 43,
       "wins": 25
@@ -444,6 +643,11 @@
         "Zhonya's Hourglass",
         "Shadowflame"
       ],
+      "ids": [
+        3100,
+        3157,
+        4645
+      ],
       "games": 41,
       "wins": 28
     },
@@ -452,6 +656,11 @@
         "Lich Bane",
         "Stormsurge",
         "Zhonya's Hourglass"
+      ],
+      "ids": [
+        3100,
+        4646,
+        3157
       ],
       "games": 31,
       "wins": 21
@@ -462,6 +671,11 @@
         "Zhonya's Hourglass",
         "Shadowflame"
       ],
+      "ids": [
+        4646,
+        3157,
+        4645
+      ],
       "games": 24,
       "wins": 17
     },
@@ -471,37 +685,48 @@
         "Shadowflame",
         "Cryptbloom"
       ],
+      "ids": [
+        3100,
+        4645,
+        3137
+      ],
       "games": 23,
       "wins": 15
     }
   ],
   "boots": [
     {
+      "id": 3020,
       "name": "Sorcerer's Shoes",
       "games": 3262,
       "wins": 1833
     },
     {
+      "id": 3111,
       "name": "Mercury's Treads",
       "games": 23,
       "wins": 16
     },
     {
+      "id": 3158,
       "name": "Ionian Boots of Lucidity",
       "games": 13,
       "wins": 3
     },
     {
+      "id": 3009,
       "name": "Boots of Swiftness",
       "games": 12,
       "wins": 9
     },
     {
+      "id": 3047,
       "name": "Plated Steelcaps",
       "games": 12,
       "wins": 9
     },
     {
+      "id": 3008,
       "name": "Gluttonous Greaves",
       "games": 6,
       "wins": 5
@@ -753,7 +978,7 @@
       "wins": 13
     },
     {
-      "champion": "FiddleSticks",
+      "champion": "Fiddlesticks",
       "games": 25,
       "wins": 15
     },

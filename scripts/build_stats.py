@@ -16,7 +16,7 @@ import httpx
 
 from elise import paths
 from elise.ingest.ddragon import DataDragon
-from elise.ingest.stats import ItemKinds, cached_games, summarize
+from elise.ingest.stats import ItemKinds, cached_games, ddragon_champion_ids, summarize
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -36,6 +36,8 @@ def main() -> None:
         dd.data_file(version, "runesReforged.json"),
         dd.data_file(version, "summoner.json"),
     )
+    summary["vs_jungler"] = ddragon_champion_ids(summary["vs_jungler"],
+                                                 dd.champion_names(version))
     out = {
         "source": "Riot API (Match-V5): KR solo queue, Challenger/Grandmaster/Master players "
                   "with 20,000+ Elise mastery, Elise played in the jungle, "

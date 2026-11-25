@@ -61,3 +61,51 @@ def test_offline_without_cache_raises(tmp_path):
 def test_champion_icon_needs_version(tmp_path):
     with pytest.raises(IngestError):
         IconCache(fake([]), tmp_path, version=None).champion("MasterYi")
+
+
+def test_item_icon_url_and_cache(tmp_path):
+    reqs: list[str] = []
+    icons = IconCache(fake(reqs), tmp_path, version="16.23.1")
+    icons.item(3100)
+    icons.item(3100)
+    assert reqs == ["https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3100.png"]
+
+
+def test_spell_and_rune_icons_use_lookups(tmp_path):
+    reqs: list[str] = []
+    icons = IconCache(fake(reqs), tmp_path, version="16.23.1",
+                      spells={4: "SummonerFlash"},
+                      runes={8128: "perk-images/Styles/Domination/DarkHarvest/DarkHarvest.png"})
+    icons.spell(4)
+    icons.rune(8128)
+    assert reqs == [
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/spell/SummonerFlash.png",
+        ("https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Domination/DarkHarvest/"
+         "DarkHarvest.png"),
+    ]
+
+
+def test_unknown_spell_or_rune_is_key_error_without_fetch(tmp_path):
+    reqs: list[str] = []
+    icons = IconCache(fake(reqs), tmp_path, version="16.23.1")
+    with pytest.raises(KeyError):
+        icons.spell(4)
+    with pytest.raises(KeyError):
+        icons.rune(8128)
+    assert reqs == []
+
+
+def test_item_icon_needs_version(tmp_path):
+    with pytest.raises(IngestError):
+        IconCache(fake([]), tmp_path, version=None).item(3100)
+
+
+def test_lookups_from_ddragon_files():
+    from elise.ingest.icons import rune_icon_paths, spell_image_names
+    summ = {"data": {"SummonerFlash": {"key": "4", "image": {"full": "SummonerFlash.png"}}}}
+    assert spell_image_names(summ) == {4: "SummonerFlash"}
+    runes = [{"id": 8100, "icon": "perk-images/Styles/7200_Domination.png", "slots": [
+        {"runes": [{"id": 8112, "icon": "perk-images/Styles/Domination/Electrocute/Electrocute.png"}]}]}]
+    assert rune_icon_paths(runes) == {
+        8100: "perk-images/Styles/7200_Domination.png",
+        8112: "perk-images/Styles/Domination/Electrocute/Electrocute.png"}

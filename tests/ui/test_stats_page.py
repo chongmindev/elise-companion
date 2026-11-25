@@ -13,14 +13,17 @@ STATS = {
     "source": "Riot API (Match-V5): KR solo queue", "names_from_ddragon": "16.23.1",
     "games": 100, "wins": 56,
     "patches": [{"patch": "16.22", **ROW}, {"patch": "16.23", "games": 20, "wins": 6}],
-    "keystones": [{"name": "Dark Harvest", **ROW}],
-    "rune_pages": [{"primary": "Domination", "secondary": "Precision",
-                    "runes": ["Dark Harvest", "Sudden Impact"], **ROW}],
-    "summoner_spells": [{"spells": ["Flash", "Smite"], **ROW}],
-    "starting_items": [{"items": ["Health Potion", "Scorchclaw Pup"], **ROW}],
-    "first_item": [{"name": "Lich Bane", **ROW}],
-    "core_items": [{"items": ["Lich Bane", "Shadowflame", "Zhonya's Hourglass"], **ROW}],
-    "boots": [{"name": "Sorcerer's Shoes", **ROW}],
+    "keystones": [{"id": 8128, "name": "Dark Harvest", **ROW}],
+    "rune_pages": [{"primary": "Domination", "primary_id": 8100, "secondary": "Precision",
+                    "secondary_id": 8000, "runes": ["Dark Harvest", "Sudden Impact"],
+                    "rune_ids": [8128, 8143], **ROW}],
+    "summoner_spells": [{"spells": ["Flash", "Smite"], "ids": [4, 11], **ROW}],
+    "starting_items": [{"items": ["Health Potion", "Scorchclaw Pup"], "ids": [2003, 1102],
+                        **ROW}],
+    "first_item": [{"id": 3100, "name": "Lich Bane", **ROW}],
+    "core_items": [{"items": ["Lich Bane", "Shadowflame", "Zhonya's Hourglass"],
+                    "ids": [3100, 4645, 3157], **ROW}],
+    "boots": [{"id": 3020, "name": "Sorcerer's Shoes", **ROW}],
     "skill_max": [{"order": "QWE", **ROW}],
     "first_three_skills": [{"order": "WQE", **ROW}],
     "vs_jungler": [{"champion": "MasterYi", "games": 40, "wins": 30},
@@ -51,16 +54,14 @@ def test_repo_stats_file_loads():
 def test_stats_page_shows_build_with_rates():
     body = app().get("/stats").text
     assert "100 games" in body and "56%" in body
-    for text in ("Dark Harvest", "Flash", "Scorchclaw Pup", "Lich Bane",
-                 "Zhonya&#39;s Hourglass", "Sorcerer&#39;s Shoes", "Q → W → E", "W → Q → E",
-                 "Domination", "16.22"):
-        assert text in body, text
+    assert "16.22" in body
     assert "63%" in body  # 50 of 80
 
 
 def test_stats_page_uses_display_names_and_flags_small_samples():
     body = app().get("/stats").text
-    assert "Master Yi" in body and "Wukong" in body and "MonkeyKing" not in body
+    assert 'alt="Master Yi"' in body and 'title="Wukong"' in body
+    assert 'alt="MonkeyKing"' not in body and ">MonkeyKing<" not in body
     at = body.index("Wukong")
     assert "small-sample" in body[body.rindex("<tr", 0, at):at]
     at = body.index("Master Yi")
@@ -89,3 +90,57 @@ def test_plan_without_record_says_so():
     stats = {**STATS, "vs_jungler": []}
     assert "No high-elo games vs" in app(stats).post("/plan", data=LINEUP).text
     assert 'class="hi-elo"' not in app(stats=None).post("/plan", data=LINEUP).text
+
+
+def icon(body, kind, key, name):
+    """The <img> for an icon, which must carry its name as alt and hover text."""
+    at = body.index(f'src="/icons/{kind}/{key}.png"')
+    tag = body[body.rindex("<img", 0, at):body.index(">", at)]
+    assert f'alt="{name}"' in tag and f'title="{name}"' in tag, tag
+    return tag
+
+
+def test_stats_page_shows_icons_with_names_on_hover():
+    body = app().get("/stats").text
+    icon(body, "item", 3100, "Lich Bane")
+    icon(body, "item", 3157, "Zhonya&#39;s Hourglass")
+    icon(body, "item", 1102, "Scorchclaw Pup")
+    icon(body, "item", 3020, "Sorcerer&#39;s Shoes")
+    icon(body, "rune", 8128, "Dark Harvest")
+    icon(body, "rune", 8100, "Domination")
+    icon(body, "spell", 4, "Flash")
+    icon(body, "champion", "MasterYi", "Master Yi")
+    for name in ("Lich Bane", "Dark Harvest", "Flash", "Master Yi"):
+        assert f">{name}<" not in body  # shown as an icon, not as text
+
+
+def test_stats_page_skills_are_ability_icons():
+    body = app().get("/stats").text
+    at = body.index("Skill max order")
+    row = body[at:body.index("</table>", at)]
+    assert row.count('class="ab ab-human"') == 3
+    assert 'title="Q: Neurotoxin / Venomous Bite"' in row
+
+
+def test_stat_icon_routes(tmp_path):
+    import httpx
+
+    from elise.ingest.icons import IconCache
+
+    reqs = []
+
+    def handler(request):
+        reqs.append(str(request.url))
+        return httpx.Response(200, content=b"png")
+
+    icons = IconCache(httpx.Client(transport=httpx.MockTransport(handler)), tmp_path,
+                      version="16.23.1", spells={4: "SummonerFlash"},
+                      runes={8128: "perk-images/x.png"})
+    c = TestClient(create_app(load_content(paths.data_dir()), NAMES, icons=icons))
+    for url in ("/icons/item/3100.png", "/icons/spell/4.png", "/icons/rune/8128.png"):
+        r = c.get(url)
+        assert r.status_code == 200 and r.content == b"png", url
+    assert c.get("/icons/spell/99.png").status_code == 404
+    assert c.get("/icons/rune/1.png").status_code == 404
+    assert c.get("/icons/item/abc.png").status_code in (404, 422)
+    assert len(reqs) == 3

@@ -95,3 +95,11 @@ button { justify-self: start; padding: 8px 16px; border: 0; border-radius: 6px; 
 .hi-elo { margin: 4px 0; font-size: .9rem; }
 .hi-elo.small-sample b { color: var(--muted); }
 .hi-elo a { color: var(--accent); }
+.icons, .rune-page { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.ico { width: 28px; height: 28px; border-radius: 5px; border: 1px solid var(--line); background: var(--line); vertical-align: middle; }
+.ico-rune { border-radius: 50%; background: #1c1917; }
+.ico-champion { width: 30px; height: 30px; }
+.icons .sep { color: var(--muted); font-size: .8rem; }
+.rune-page .gap { width: 10px; }
+.stat-card .ab { font-size: 1rem; }
+.stat-card tr.small-sample .ico, .stat-card tr.small-sample .ab { opacity: .55; }

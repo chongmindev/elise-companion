@@ -62,7 +62,7 @@ def create_app(
         key=lambda c: c["en"],
     ))
 
-    def _icon(fetch, key: str) -> FileResponse:
+    def _icon(fetch, key) -> FileResponse:
         if icons is None:
             raise HTTPException(404)
         try:
@@ -80,6 +80,18 @@ def create_app(
         if champion_id not in names:
             raise HTTPException(404)
         return _icon(lambda c: icons.champion(c), champion_id)
+
+    @app.get("/icons/item/{item_id}.png")
+    def item_icon(item_id: int):
+        return _icon(lambda i: icons.item(i), item_id)
+
+    @app.get("/icons/spell/{key}.png")
+    def spell_icon(key: int):
+        return _icon(lambda k: icons.spell(k), key)
+
+    @app.get("/icons/rune/{rune_id}.png")
+    def rune_icon(rune_id: int):
+        return _icon(lambda r: icons.rune(r), rune_id)
 
     @app.get("/", response_class=HTMLResponse)
     def index(request: Request):

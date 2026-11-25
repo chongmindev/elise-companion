@@ -19,11 +19,37 @@ ABILITY_ICONS = frozenset({
 })
 
 
+def spell_image_names(summoner_json: dict) -> dict[int, str]:
+    """{summoner spell key (the number the Riot API uses): image name, e.g. "SummonerFlash"}."""
+    return {int(s["key"]): s["image"]["full"].removesuffix(".png")
+            for s in summoner_json["data"].values()}
+
+
+def rune_icon_paths(runes_json: list) -> dict[int, str]:
+    """{rune or rune-tree id: icon path under {BASE}/cdn/img/} from runesReforged.json."""
+    paths = {style["id"]: style["icon"] for style in runes_json}
+    for style in runes_json:
+        for slot in style["slots"]:
+            paths |= {r["id"]: r["icon"] for r in slot["runes"]}
+    return paths
+
+
 class IconCache:
-    def __init__(self, client: httpx.Client, cache_dir: Path, version: str | None):
+    def __init__(self, client: httpx.Client, cache_dir: Path, version: str | None,
+                 spells: dict[int, str] | None = None, runes: dict[int, str] | None = None):
         self.client = client
         self.cache_dir = cache_dir
         self.version = version
+        self.spells = spells or {}  # from spell_image_names()
+        self.runes = runes or {}  # from rune_icon_paths()
+
+    def _versioned(self, kind: str, name: str) -> Path:
+        if self.version is None:
+            raise IngestError(f"no Data Dragon version (offline), so no {kind} icons")
+        return self._get(
+            f"{BASE}/cdn/{self.version}/img/{kind}/{name}.png",
+            self.cache_dir / "ddragon" / self.version / "img" / kind / f"{name}.png",
+        )
 
     def _get(self, url: str, path: Path) -> Path:
         if path.is_file() and path.stat().st_size > 0:
@@ -48,9 +74,17 @@ class IconCache:
 
     def champion(self, champion_id: str) -> Path:
         """Square icon for a Data Dragon champion ID (the caller checks the ID is real)."""
-        if self.version is None:
-            raise IngestError("no Data Dragon version (offline), so no champion icons")
-        return self._get(
-            f"{BASE}/cdn/{self.version}/img/champion/{champion_id}.png",
-            self.cache_dir / "ddragon" / self.version / "img" / "champion" / f"{champion_id}.png",
-        )
+        return self._versioned("champion", champion_id)
+
+    def item(self, item_id: int) -> Path:
+        return self._versioned("item", str(int(item_id)))
+
+    def spell(self, key: int) -> Path:
+        """Summoner spell by its numeric key; unknown keys raise KeyError before any fetch."""
+        return self._versioned("spell", self.spells[key])
+
+    def rune(self, rune_id: int) -> Path:
+        """Rune or rune tree by id; unknown ids raise KeyError before any fetch."""
+        icon = self.runes[rune_id]
+        return self._get(f"{BASE}/cdn/img/{icon}",
+                         self.cache_dir / "ddragon" / "img" / "perk" / f"{int(rune_id)}.png")

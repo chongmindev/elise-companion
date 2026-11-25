@@ -11,7 +11,7 @@ from elise.content.models import Content, ContentError
 from elise.content.stats import load_stats
 from elise.engine.resolve import UnknownChampion, resolve_champion
 from elise.ingest.ddragon import DataDragon, IngestError
-from elise.ingest.icons import IconCache
+from elise.ingest.icons import IconCache, rune_icon_paths, spell_image_names
 from elise.ui.app import create_app
 
 
@@ -61,8 +61,16 @@ def main() -> None:
             print(f"Warning: Korean champion names unavailable ({e}). "
                   "English names still work.", file=sys.stderr)
 
-    # Offline, ability icons still work from the cache; champion icons need a version.
-    icons = IconCache(client, paths.cache_dir(), version)
+    # Offline, ability icons still work from the cache; the rest need a version.
+    spells: dict[int, str] = {}
+    runes: dict[int, str] = {}
+    if version is not None:
+        try:
+            spells = spell_image_names(dd.data_file(version, "summoner.json"))
+            runes = rune_icon_paths(dd.data_file(version, "runesReforged.json"))
+        except (IngestError, KeyError, TypeError, ValueError) as e:
+            print(f"Warning: rune and spell icons unavailable ({e}).", file=sys.stderr)
+    icons = IconCache(client, paths.cache_dir(), version, spells=spells, runes=runes)
     stats = load_stats(paths.data_dir() / "stats" / "elise.json")
     app = create_app(content, names, korean_names, icons=icons, stats=stats)
     uvicorn.run(app, host="127.0.0.1", port=8000)
