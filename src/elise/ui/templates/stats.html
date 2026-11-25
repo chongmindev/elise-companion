@@ -68,6 +68,12 @@
 <p class="muted small">Elise's results in these games by the enemy team's jungler. A whole-game result, not a 1v1.</p>
 {% call(r) table("Enemy jungler", stats.vs_jungler, "Jungler", id="vs-jungler") %}{{ ico("champion", r.champion, names.get(r.champion, r.champion)) }}{% endcall %}
 
+{% if stats.tiers %}
+<h2>By tier</h2>
+<p class="muted small">The player's rank when their games were downloaded.</p>
+{% call(r) table("Tier", stats.tiers, "Tier", id="by-tier") %}{{ r.tier }}{% endcall %}
+{% endif %}
+
 <h2>By patch</h2>
 {% call(r) table("Patch", stats.patches, "Patch") %}{{ r.patch }}{% endcall %}
 {% endif %}

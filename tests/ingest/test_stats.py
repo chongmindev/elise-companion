@@ -149,3 +149,35 @@ def test_champion_ids_match_data_dragon_case():
             {"champion": "LeeSin", "games": 2, "wins": 1}]
     assert [r["champion"] for r in ddragon_champion_ids(rows, ["Fiddlesticks", "LeeSin"])] == [
         "Fiddlesticks", "LeeSin"]
+
+
+def test_cached_games_label_tiers_and_skip_games_not_yet_indexed(tmp_path):
+    import os
+
+    from elise.ingest.riot import _write_gz
+    from elise.ingest.stats import cached_games
+
+    def save(mid, mtime):
+        info = {"gameCreation": 1, "gameVersion": "16.23.1",
+                "participants": [participant(1, "Elise", 100, "JUNGLE")]}
+        _write_gz(tmp_path / "matches" / f"{mid}.json", {"info": info})
+        _write_gz(tmp_path / "timelines" / f"{mid}.json", timeline([]))
+        os.utime(tmp_path / "timelines" / f"{mid}.json.gz", (mtime, mtime))
+
+    save("KR_1", 2_000)   # in the index
+    save("KR_2", 500)     # older than the index, not in it: an earlier Master+ pull
+    save("KR_3", 2_000)   # newer and not in it: a division still downloading
+    games = cached_games(tmp_path, 0, tiers={"KR_1": "diamond I"}, indexed_at=1_000)
+    assert sorted((g["match"]["info"]["gameCreation"], g["tier"]) for g in games) == [
+        (1, "Diamond I"), (1, "Master+")]
+
+
+def test_summarize_counts_tiers_best_first():
+    games = [{**game(True), "tier": "Diamond I"}, {**game(False), "tier": "Master+"},
+             {**game(True), "tier": "Diamond II"}]
+    assert [(r["tier"], r["games"], r["wins"]) for r in summary(games)["tiers"]] == [
+        ("Master+", 1, 0), ("Diamond I", 1, 1), ("Diamond II", 1, 1)]
+
+
+def test_summarize_without_tiers_has_empty_tier_list():
+    assert summary([game(True)])["tiers"] == []

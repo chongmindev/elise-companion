@@ -2,8 +2,9 @@
 
 Usage: uv run python scripts/build_stats.py
 
-Reads every Elise jungle game saved in .cache/riot/ (from pull_elise_games.py), even
-while a pull is still running. The output has no player names, PUUIDs
+Reads every Elise jungle game saved in .cache/riot/ (from pull_elise_games.py), labelled
+with its tier from the index. Games of a tier still being pulled (not yet in the index)
+are left out until that tier finishes. The output has no player names, PUUIDs
 or match IDs, so it is safe to commit. Never hand-edit the output; re-run this instead.
 """
 
@@ -30,8 +31,13 @@ def main() -> None:
     dd = DataDragon(httpx.Client(timeout=20), paths.cache_dir())
     version = dd.latest_version()
 
+    index_path = riot / "elise_games.json"
+    index = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else []
+    tiers = {g["match_id"]: g.get("tier") for g in index}
+    indexed_at = index_path.stat().st_mtime if index_path.exists() else None
+
     summary = summarize(
-        cached_games(riot, since),
+        cached_games(riot, since, tiers=tiers, indexed_at=indexed_at),
         ItemKinds(dd.data_file(version, "item.json")),
         dd.data_file(version, "runesReforged.json"),
         dd.data_file(version, "summoner.json"),
@@ -39,7 +45,8 @@ def main() -> None:
     summary["vs_jungler"] = ddragon_champion_ids(summary["vs_jungler"],
                                                  dd.champion_names(version))
     out = {
-        "source": "Riot API (Match-V5): KR solo queue, Challenger/Grandmaster/Master players "
+        "source": "Riot API (Match-V5): KR solo queue, "
+                  f"{' and '.join(r['tier'] for r in summary['tiers'])} players "
                   "with 20,000+ Elise mastery, Elise played in the jungle, "
                   f"last {args.days} days",
         "names_from_ddragon": version,

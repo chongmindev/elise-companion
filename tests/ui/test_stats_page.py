@@ -151,3 +151,14 @@ def test_tagline_on_every_page():
     c = app()
     for url in ("/", "/stats"):
         assert "the #1 Tool for Elise OTPs" in c.get(url).text
+
+
+def test_stats_page_shows_tiers_when_present():
+    stats = {**STATS, "tiers": [{"tier": "Master+", "games": 30, "wins": 18},
+                                {"tier": "Diamond I", "games": 40, "wins": 21}]}
+    text = app(stats).get("/stats").text
+    assert "By tier" in text and "Diamond I" in text and "60%" in text
+
+
+def test_stats_page_without_tiers_has_no_tier_table():
+    assert "By tier" not in app({**STATS, "tiers": []}).get("/stats").text

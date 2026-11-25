@@ -104,7 +104,7 @@ def summarize(games: Iterable[dict], items: ItemKinds, runes: list[dict], spells
     spell_names = {int(s["key"]): s["name"] for s in spells["data"].values()}
     names = {k: _Tally() for k in ("patches", "keystones", "rune_pages", "summoner_spells",
                                    "starting_items", "first_item", "core_items", "boots",
-                                   "skill_max", "first_three_skills", "vs_jungler")}
+                                   "skill_max", "first_three_skills", "vs_jungler", "tiers")}
     total = wins = 0
     for g in games:
         parts = g["match"]["info"]["participants"]
@@ -113,6 +113,8 @@ def summarize(games: Iterable[dict], items: ItemKinds, runes: list[dict], spells
         total += 1
         wins += win
         names["patches"].add(g["patch"], win)
+        if "tier" in g:
+            names["tiers"].add(g["tier"], win)
 
         primary, secondary = me["perks"]["styles"][0], me["perks"]["styles"][1]
         picks = [s["perk"] for s in primary["selections"] + secondary["selections"]]
@@ -173,6 +175,9 @@ def summarize(games: Iterable[dict], items: ItemKinds, runes: list[dict], spells
         "wins": wins,
         "patches": sorted(names["patches"].rows(None, lambda k: {"patch": k}),
                           key=lambda r: tuple(int(x) for x in r["patch"].split("."))),
+        "tiers": sorted(names["tiers"].rows(None, lambda k: {"tier": k}),
+                        key=lambda r: (TIER_ORDER.index(r["tier"]) if r["tier"] in TIER_ORDER
+                                       else len(TIER_ORDER), r["tier"])),
         "keystones": names["keystones"].rows(top, one(rune_name)),
         "rune_pages": names["rune_pages"].rows(top, page),
         "summoner_spells": names["summoner_spells"].rows(top, many("spells", spell_name)),
@@ -186,13 +191,33 @@ def summarize(games: Iterable[dict], items: ItemKinds, runes: list[dict], spells
     }
 
 
-def cached_games(riot_dir: Path, since_ms: int) -> Iterator[dict]:
+APEX_LABEL = "Master+"  # games from the Challenger/Grandmaster/Master pulls, before tiers were saved
+TIER_ORDER = [APEX_LABEL] + [f"{t} {d}" for t in ("Diamond", "Emerald", "Platinum")
+                             for d in ("I", "II", "III", "IV")]
+
+
+def tier_label(tier: str | None) -> str:
+    """Index tier ("diamond I", "master", or None for old games) as shown on the page."""
+    if tier is None or tier in ("challenger", "grandmaster", "master"):
+        return APEX_LABEL
+    name, _, division = tier.partition(" ")
+    return f"{name.title()} {division}".strip()
+
+
+def cached_games(riot_dir: Path, since_ms: int, tiers: dict[str, str] | None = None,
+                 indexed_at: float | None = None) -> Iterator[dict]:
     """Elise jungle games saved under riot_dir, played at or after `since_ms`.
 
     A timeline is only downloaded for an Elise jungle game, so each one marks a game.
+    With `tiers` (match ID -> index tier), each game gets a "tier" label, and a game not in
+    the index whose timeline was saved after `indexed_at` is skipped: its tier's pull is
+    still running.
     """
     for tl_path in sorted((riot_dir / "timelines").glob("*.json*")):
         mid = tl_path.name.split(".")[0]
+        if (tiers is not None and mid not in tiers and indexed_at is not None
+                and tl_path.stat().st_mtime > indexed_at):
+            continue
         match = read_cached(riot_dir / "matches" / f"{mid}.json")
         if not match or "__missing__" in match or not elise_jungler(match):
             continue
@@ -202,7 +227,10 @@ def cached_games(riot_dir: Path, since_ms: int) -> Iterator[dict]:
         if not timeline or "__missing__" in timeline:
             continue
         patch = ".".join(match["info"]["gameVersion"].split(".")[:2])
-        yield {"patch": patch, "match": match, "timeline": timeline}
+        game = {"patch": patch, "match": match, "timeline": timeline}
+        if tiers is not None:
+            game["tier"] = tier_label(tiers.get(mid))
+        yield game
 
 
 def ddragon_champion_ids(rows: list[dict], ids: Iterable[str]) -> list[dict]:
