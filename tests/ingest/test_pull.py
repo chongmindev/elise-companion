@@ -74,3 +74,10 @@ def test_collect_keeps_going_for_real_mains():
     f = Fake({"a": ids}, elise_ids={str(i) for i in range(0, 100, 10)})
     assert len(collect(f, ["a"], start_time=0)) == 10
     assert len(f.fetched) == 100
+
+
+def test_merge_index_keeps_old_games_and_adds_new():
+    from elise.ingest.pull import merge_index
+    old = [{"match_id": "KR_1", "win": True}, {"match_id": "KR_2", "win": False}]
+    new = [{"match_id": "KR_2", "win": False, "tier": "diamond"}, {"match_id": "KR_3", "win": True}]
+    assert merge_index(old, new) == [old[0], new[0], new[1]]

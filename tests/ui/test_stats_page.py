@@ -144,3 +144,10 @@ def test_stat_icon_routes(tmp_path):
     assert c.get("/icons/rune/1.png").status_code == 404
     assert c.get("/icons/item/abc.png").status_code in (404, 422)
     assert len(reqs) == 3
+
+
+
+def test_tagline_on_every_page():
+    c = app()
+    for url in ("/", "/stats"):
+        assert "the #1 Tool for Elise OTPs" in c.get(url).text

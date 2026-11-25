@@ -1,5 +1,7 @@
 # Elise Jungle Companion
 
+**The #1 Tool for Elise OTPs.**
+
 A personal, local game-prep tool for **Elise jungle** in League of Legends. Enter the
 other 9 champions from champion select (Elise is always your jungler) and get a game plan
 for that matchup. Runs only on your own PC at http://127.0.0.1:8000.
@@ -79,8 +81,9 @@ Most common picks in those games (`scripts/build_stats.py` writes the full summa
 
 ```sh
 # Put your key in .env first: RIOT_API_KEY=RGAPI-...
-uv run python scripts/pull_elise_games.py            # Challenger + Grandmaster
-uv run python scripts/pull_elise_games.py --master   # also Master (much slower)
+uv run python scripts/pull_elise_games.py                          # Challenger + Grandmaster
+uv run python scripts/pull_elise_games.py --tiers master           # one tier (Master is slow)
+uv run python scripts/pull_elise_games.py --tiers diamond --min-points 20000 --days 90
 uv run python scripts/build_stats.py                 # rebuild data/stats/elise.json (works mid-pull)
 ```
 

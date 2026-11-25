@@ -47,3 +47,10 @@ def collect(client, players: list[str], start_time: int,
             })
         progress(f"player {n}/{len(players)}: {found} Elise jungle games (total {len(games)})")
     return games
+
+
+def merge_index(old: list[dict], new: list[dict]) -> list[dict]:
+    """Old index plus new games; a game in both takes the new entry, in its old place."""
+    fresh = {g["match_id"]: g for g in new}
+    merged = [fresh.pop(g["match_id"], g) for g in old]
+    return merged + [g for g in new if g["match_id"] in fresh]

@@ -103,3 +103,7 @@ button { justify-self: start; padding: 8px 16px; border: 0; border-radius: 6px; 
 .rune-page .gap { width: 10px; }
 .stat-card .ab { font-size: 1rem; }
 .stat-card tr.small-sample .ico, .stat-card tr.small-sample .ab { opacity: .55; }
+
+.brand { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; margin: 0 0 .4rem; }
+.brand b { font-size: 1.15rem; }
+.brand .tagline { color: #a06cd5; font-size: .9rem; font-style: italic; }

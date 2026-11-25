@@ -213,6 +213,20 @@ class RiotClient:
         data = self._cached(self.root / "ladder" / f"{tier}.json", url, max_age=DAY)
         return (data or {}).get("entries", [])
 
+    def division_entries(self, tier: str, division: str) -> list[dict]:
+        """All players in one division below Master (e.g. diamond, I), page by page."""
+        entries: list[dict] = []
+        page = 1
+        while True:
+            url = (f"{PLATFORM}/lol/league/v4/entries/RANKED_SOLO_5x5/{tier.upper()}/"
+                   f"{division}")
+            path = self.root / "ladder" / f"{tier}_{division}_p{page}.json"
+            data = self._cached(path, url, {"page": page}, max_age=DAY)
+            if not data:
+                return entries
+            entries.extend(data)
+            page += 1
+
     def mastery(self, puuid: str, champion_key: int) -> dict | None:
         url = (f"{PLATFORM}/lol/champion-mastery/v4/champion-masteries/by-puuid/{puuid}"
                f"/by-champion/{champion_key}")

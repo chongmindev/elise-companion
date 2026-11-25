@@ -270,3 +270,19 @@ def test_compress_file_replaces_plain_json(tmp_path):
 
 def test_read_cached_missing_is_none(tmp_path):
     assert read_cached(tmp_path / "nope.json") is None
+
+
+def test_division_entries_reads_every_page(tmp_path):
+    seen = []
+
+    def handler(req):
+        seen.append(req.url)
+        page = int(req.url.params["page"])
+        return httpx.Response(200, json=[{"puuid": f"p{page}"}] if page <= 2 else [])
+
+    c = client(handler, tmp_path)
+    assert c.division_entries("diamond", "I") == [{"puuid": "p1"}, {"puuid": "p2"}]
+    assert seen[0].path == "/lol/league/v4/entries/RANKED_SOLO_5x5/DIAMOND/I"
+    assert [u.params["page"] for u in seen] == ["1", "2", "3"]
+    c.division_entries("diamond", "I")
+    assert len(seen) == 3  # cached
