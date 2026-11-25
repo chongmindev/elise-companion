@@ -24,12 +24,23 @@
 <p class="muted duel-none">No 1v1 rating yet</p>
 {%- endif %}
 {%- endmacro %}
+{% macro hi_elo_row(cid) -%}
+{%- if has_stats -%}
+{%- set r = jungler_record.get(cid) -%}
+{%- if r -%}
+<p class="hi-elo{% if r.games < SMALL_SAMPLE %} small-sample{% endif %}">High-elo Elise vs {{ names.get(cid, cid) }}: won {{ r.wins }} of {{ r.games }} games (<b>{{ pct(r.wins, r.games) }}</b>)
+  {%- if r.games < SMALL_SAMPLE %} · small sample{% endif %} · <a href="/stats#vs-jungler">all junglers</a></p>
+{%- else -%}
+<p class="muted">No high-elo games vs {{ names.get(cid, cid) }} yet</p>
+{%- endif -%}
+{%- endif -%}
+{%- endmacro %}
 <p class="ab-legend"><span class="ab ab-human" aria-hidden="true" style="--icon:url(/icons/ability/elisehumanq.png)"><b>Q</b></span> human form <span class="ab ab-spider" aria-hidden="true" style="--icon:url(/icons/ability/elisespiderq.png)"><b>Q</b></span> spider form <span class="muted">· hover an icon for its name</span></p>
 <h2>Enemies</h2>
 {% for e in plan.enemies %}
 <article class="champ">
   <h3><span class="pos">{{ roles[e.role] }}</span> {{ names.get(e.champion, e.champion) }}</h3>
-  {% if e.role == "jungle" %}{{ duel_row(e.duel) }}{% endif %}
+  {% if e.role == "jungle" %}{{ duel_row(e.duel) }}{{ hi_elo_row(e.champion) }}{% endif %}
   {% if not e.watch_out and not e.go_for %}<p class="muted">No tips yet</p>{% else %}
   {% if e.watch_out %}<h4>Watch out</h4><ul>{% for t in e.watch_out %}{{ tip_item(t) }}{% endfor %}</ul>{% endif %}
   {% if e.go_for %}<h4>Go for</h4><ul>{% for t in e.go_for %}{{ tip_item(t) }}{% endfor %}</ul>{% endif %}

@@ -25,7 +25,7 @@ app still works offline after the first run.
 | 2 | Enemy tips (watch out / go for) | ✅ Draft, position-aware, plus 1v1 ratings vs the enemy jungler at levels 1, 2, 3 and 6 (47 junglers) |
 | 3 | Build (items, runes) | ❌ Not started |
 | 4 | Playstyle | ❌ Not started |
-| 5 | High-elo stats from the Riot API | 🟡 3,588 games downloaded; basic build summary in `data/stats/elise.json`, not shown in the app yet |
+| 5 | High-elo stats from the Riot API | ✅ 3,588 games downloaded; build summary on the **High-elo stats** page (`/stats`) |
 | 6 | 잡기술 (tricks) page | 🟡 One trick written; no page yet |
 
 **All tips and ratings are drafts, marked unverified** until tested in game. They come
@@ -41,7 +41,10 @@ from guides, the official wiki and general LoL knowledge (see
   ("via 확정 CC"), with caveat notes.
 - Elise's ability names in tips are shown as icons with the key letter, ringed purple
   for human form and red for spider form.
-- 1v1 row for the enemy jungler: you win / even / they win at levels 1, 2, 3 and 6.
+- 1v1 row for the enemy jungler: you win / even / they win at levels 1, 2, 3 and 6, plus
+  high-elo Elise's record against that jungler.
+- **High-elo stats** page (http://127.0.0.1:8000/stats): items, runes, spells, skill order,
+  and results against each enemy jungler, with game counts and win rates.
 
 ### High-elo data (feature 5)
 
@@ -83,7 +86,7 @@ uv run python scripts/build_stats.py                 # rebuild data/stats/elise.
 
 ## Next up
 
-1. Show the build summary in the app, and add first clears and early fights against each
+1. Add first clears and early fights against each
    jungler (to check the 1v1 ratings).
 2. Tricks page (feature 6).
 3. Build and playstyle (features 3 and 4).

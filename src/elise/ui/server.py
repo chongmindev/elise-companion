@@ -8,6 +8,7 @@ import uvicorn
 from elise import paths
 from elise.content.loader import load_content
 from elise.content.models import Content, ContentError
+from elise.content.stats import load_stats
 from elise.engine.resolve import UnknownChampion, resolve_champion
 from elise.ingest.ddragon import DataDragon, IngestError
 from elise.ingest.icons import IconCache
@@ -62,5 +63,6 @@ def main() -> None:
 
     # Offline, ability icons still work from the cache; champion icons need a version.
     icons = IconCache(client, paths.cache_dir(), version)
-    app = create_app(content, names, korean_names, icons=icons)
+    stats = load_stats(paths.data_dir() / "stats" / "elise.json")
+    app = create_app(content, names, korean_names, icons=icons, stats=stats)
     uvicorn.run(app, host="127.0.0.1", port=8000)

@@ -21,6 +21,11 @@ ROLES = {"top": "Top", "jungle": "Jungle", "mid": "Mid", "bot": "Bot", "support"
 ALLY_FIELDS = [f"ally_{r}" for r in ALLY_ROLES]
 ENEMY_FIELDS = [f"enemy_{r}" for r in ENEMY_ROLES]
 ICON_CACHE_HEADERS = {"Cache-Control": "public, max-age=604800"}
+SMALL_SAMPLE = 20  # fewer games than this: the win rate is shown greyed out
+
+
+def _pct(wins: int, games: int) -> str:
+    return f"{int(100 * wins / games + 0.5)}%" if games else "–"  # halves round up
 
 
 def _script_json(data) -> str:
@@ -33,9 +38,11 @@ def create_app(
     names: dict[str, str],
     korean_names: dict[str, str] | None = None,
     icons: IconCache | None = None,
+    stats: dict | None = None,
 ) -> FastAPI:
     """`names` are English display names (shown in the page); `korean_names` are also
-    accepted as input. Without `icons`, icon URLs 404 and the page shows plain letters."""
+    accepted as input. Without `icons`, icon URLs 404 and the page shows plain letters.
+    `stats` is the high-elo summary from data/stats/elise.json (None: not built yet)."""
     korean_names = korean_names or {}
     app = FastAPI(title="Elise Companion")
     app.state.content = content
@@ -45,6 +52,9 @@ def create_app(
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
     templates = Jinja2Templates(directory=HERE / "templates")
     templates.env.filters["ability_icons"] = ability_icons
+    templates.env.globals["pct"] = _pct
+    templates.env.globals["SMALL_SAMPLE"] = SMALL_SAMPLE
+    jungler_record = {r["champion"]: r for r in (stats or {}).get("vs_jungler", [])}
     # Dropdown entries, sorted by English name. Elise is you, so she's left out.
     champion_data = _script_json(sorted(
         ({"id": cid, "en": en, "ko": korean_names.get(cid, "")}
@@ -79,6 +89,12 @@ def create_app(
             {"roles": ROLES, "champion_data": champion_data},
         )
 
+    @app.get("/stats", response_class=HTMLResponse)
+    def stats_page(request: Request):
+        return templates.TemplateResponse(
+            request, "stats.html", {"stats": stats, "names": names}
+        )
+
     @app.post("/plan", response_class=HTMLResponse)
     async def plan(request: Request):
         form = await request.form()
@@ -109,7 +125,8 @@ def create_app(
         return templates.TemplateResponse(
             request,
             "plan.html",
-            {"plan": game_plan, "names": names, "roles": ROLES},
+            {"plan": game_plan, "names": names, "roles": ROLES, "has_stats": stats is not None,
+             "jungler_record": jungler_record},
         )
 
     return app
