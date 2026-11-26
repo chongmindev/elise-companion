@@ -9,8 +9,10 @@
   <script src="/static/htmx.min.js"></script>
 </head>
 <body>
-  <header class="brand"><b>Elise Companion</b> <span class="tagline">the #1 Tool for Elise OTPs</span></header>
-  <nav class="nav"><a href="/">Game plan</a> <a href="/stats">High-elo stats</a></nav>
+  <header class="topbar"><div class="topbar-in">
+    <span class="brand"><b>Elise Companion</b> <span class="tagline">the #1 Tool for Elise OTPs</span></span>
+    <nav class="nav"><a href="/">Game plan</a> <a href="/stats">High-elo stats</a></nav>
+  </div></header>
   <main>{% block content %}{% endblock %}</main>
 </body>
 </html>

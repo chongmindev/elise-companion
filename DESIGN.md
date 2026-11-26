@@ -12,14 +12,27 @@ Elise-related UI uses two main colors:
 | Deep crimson | `#650621` |
 | Near-black violet | `#16121E` |
 
-Suggested use (not decided): `#16121E` for dark backgrounds and large surfaces,
-`#650621` as the accent for highlights, borders and Elise-specific elements.
+How the site uses them (dark only, no light mode):
 
-Other colors (text, links, the win/even/lose ratings, the purple and red rings on
-human and spider ability icons) are not decided yet; keep them readable against
-`#16121E`.
+- **`#16121E`**: page background.
+- **`#650621`**: fills with light text on top: the top bar, buttons, the highlighted row in
+  the champion picker.
+- **`#E8718E`** (the crimson lightened): links and accent text. `#650621` itself is too dark
+  to read as text on `#16121E` (contrast 1.4:1); this tint is 6.3:1.
+
+Supporting colors, picked to read on `#16121E`. They're in `src/elise/ui/static/style.css`
+and open to change:
+
+| Use | Hex |
+|---|---|
+| Text / muted text | `#EDE8F2` / `#A69CB3` |
+| Cards / lines | `#201A2B` / `#362C44` |
+| Your team / enemy team | `#60A5FA` / `#F87171` |
+| Human / spider form rings | `#A78BFA` / `#FB7185` |
+| 1v1 "you win" | `#4ADE80` |
+| Unverified badge | `#FCD34D` on `#3D2A08` |
 
 ## Not decided yet
 
-- Full palette, type, spacing and layout.
+- Type, spacing and layout.
 - Light mode, if any.
