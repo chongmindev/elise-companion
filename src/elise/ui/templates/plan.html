@@ -2,7 +2,7 @@
 {%- set tip = pt.tip -%}
 <li>{{ tip.text | ability_icons }}
   {%- if pt.via_label %} <span class="via">via {{ pt.via_label }}</span>{% endif %}
-  {%- if not tip.verified %} <span class="badge-unverified">unverified · patch {{ tip.patch }}</span>{% endif %}
+  {%- if not tip.verified %} <span class="badge-unverified">unverified, patch {{ tip.patch }}</span>{% endif %}
   {%- if tip.note %}<small class="note">{{ tip.note | ability_icons }}</small>{% endif %}
 </li>
 {%- endmacro %}
@@ -18,7 +18,7 @@
     {%- endfor %}
   </ol>
   {%- if duel.note %}<small class="note">{{ duel.note | ability_icons }}</small>{% endif %}
-  {%- if not duel.verified %}<span class="badge-unverified">unverified · patch {{ duel.patch }}</span>{% endif %}
+  {%- if not duel.verified %}<span class="badge-unverified">unverified, patch {{ duel.patch }}</span>{% endif %}
 </div>
 {%- else -%}
 <p class="muted duel-none">No 1v1 rating yet</p>
@@ -29,13 +29,13 @@
 {%- set r = jungler_record.get(cid) -%}
 {%- if r -%}
 <p class="hi-elo{% if r.games < SMALL_SAMPLE %} small-sample{% endif %}">High-elo Elise vs {{ names.get(cid, cid) }}: won {{ r.wins }} of {{ r.games }} games (<b>{{ pct(r.wins, r.games) }}</b>)
-  {%- if r.games < SMALL_SAMPLE %} · small sample{% endif %} · <a href="/stats#vs-jungler">all junglers</a></p>
+  {%- if r.games < SMALL_SAMPLE %}, small sample{% endif %}. <a href="/stats#vs-jungler">All junglers</a></p>
 {%- else -%}
 <p class="muted">No high-elo games vs {{ names.get(cid, cid) }} yet</p>
 {%- endif -%}
 {%- endif -%}
 {%- endmacro %}
-<p class="ab-legend"><span class="ab ab-human" aria-hidden="true" style="--icon:url(/icons/ability/elisehumanq.png)"><b>Q</b></span> human form <span class="ab ab-spider" aria-hidden="true" style="--icon:url(/icons/ability/elisespiderq.png)"><b>Q</b></span> spider form <span class="muted">· hover an icon for its name</span></p>
+<p class="ab-legend"><span class="ab ab-human" aria-hidden="true" style="--icon:url(/icons/ability/elisehumanq.png)"><b>Q</b></span> human form <span class="ab ab-spider" aria-hidden="true" style="--icon:url(/icons/ability/elisespiderq.png)"><b>Q</b></span> spider form <span class="muted">(hover an icon for its name)</span></p>
 <h2>Enemies</h2>
 {% for e in plan.enemies %}
 <article class="champ">

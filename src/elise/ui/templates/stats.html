@@ -37,8 +37,8 @@
 <p class="muted">No stats yet. Download games with <code>scripts/pull_elise_games.py</code>, then run
 <code>uv run python scripts/build_stats.py</code> and restart the app.</p>
 {% else %}
-<p class="stat-summary"><b>{{ "{:,}".format(stats.games) }} games</b> · Elise won {{ "{:,}".format(stats.wins) }} ({{ pct(stats.wins, stats.games) }}) ·
-  patches {{ stats.patches[0].patch }}–{{ stats.patches[-1].patch }}</p>
+<p class="stat-summary"><b>{{ "{:,}".format(stats.games) }} games</b>. Elise won {{ "{:,}".format(stats.wins) }} ({{ pct(stats.wins, stats.games) }}).
+  Patches {{ stats.patches[0].patch }}–{{ stats.patches[-1].patch }}.</p>
 <p class="muted small">{{ stats.source }}. Hover an icon for its name. These show what top Elise players pick most, not which
   pick is best: a high win rate on a rare pick is often luck. Rows under {{ SMALL_SAMPLE }} games are greyed out.
   "Pick" is the share of all games.</p>

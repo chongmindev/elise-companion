@@ -162,3 +162,10 @@ def test_stats_page_shows_tiers_when_present():
 
 def test_stats_page_without_tiers_has_no_tier_table():
     assert "By tier" not in app({**STATS, "tiers": []}).get("/stats").text
+
+
+def test_no_center_dots_anywhere():
+    c = app()
+    plan = c.post("/plan", data=LINEUP)
+    assert plan.status_code == 200 and "High-elo Elise vs" in plan.text
+    assert not any("·" in t for t in (c.get("/").text, c.get("/stats").text, plan.text))
