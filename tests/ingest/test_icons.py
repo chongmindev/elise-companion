@@ -109,3 +109,18 @@ def test_lookups_from_ddragon_files():
     assert rune_icon_paths(runes) == {
         8100: "perk-images/Styles/7200_Domination.png",
         8112: "perk-images/Styles/Domination/Electrocute/Electrocute.png"}
+
+
+def test_champion_ability_icon_from_data_dragon(tmp_path):
+    reqs: list[str] = []
+    icons = IconCache(fake(reqs), tmp_path, version="16.23.1")
+    icons.champion_ability("spell", "LeeSinQOne")
+    icons.champion_ability("passive", "LeeSinPassive")
+    assert reqs == ["https://ddragon.leagueoflegends.com/cdn/16.23.1/img/spell/LeeSinQOne.png",
+                    "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/passive/LeeSinPassive.png"]
+
+
+def test_champion_ability_icon_bad_kind_is_keyerror(tmp_path):
+    import pytest
+    with pytest.raises(KeyError):
+        IconCache(fake([]), tmp_path, version="16.23.1").champion_ability("item", "x")

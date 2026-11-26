@@ -76,6 +76,13 @@ class IconCache:
         """Square icon for a Data Dragon champion ID (the caller checks the ID is real)."""
         return self._versioned("champion", champion_id)
 
+    def champion_ability(self, kind: str, image: str) -> Path:
+        """Another champion's spell or passive icon from Data Dragon (the caller checks
+        `image` against championFull.json)."""
+        if kind not in ("spell", "passive"):
+            raise KeyError(kind)
+        return self._versioned(kind, image)
+
     def item(self, item_id: int) -> Path:
         return self._versioned("item", str(int(item_id)))
 

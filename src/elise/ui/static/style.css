@@ -44,6 +44,10 @@ button { justify-self: start; padding: 8px 16px; border: 1px solid var(--elise-t
 .ab b { position: absolute; right: -4px; bottom: -5px; min-width: 1.05em; padding: 0 2px; border-radius: 3px;
   font-size: .7em; font-weight: 800; line-height: 1.25; text-align: center; color: #fff; background: var(--human); }
 .ab-spider b { background: var(--spider); }
+/* Other champions' abilities: neutral ring, so they never read as Elise's forms */
+:root { --champ-ring: #8b8299; }
+.ab-champ { border-color: var(--champ-ring); background-color: var(--champ-ring); }
+.ab-champ b { background: #4a4257; }
 .ab-legend { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: .85rem; margin: 16px 0 0; }
 .ab-legend .ab { margin-left: 8px; }
 .ab-legend .ab:first-child { margin-left: 0; }

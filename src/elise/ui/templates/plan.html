@@ -4,7 +4,7 @@
 {% for e in plan.enemies %}
 <article class="champ">
   <h3><span class="pos">{{ roles[e.role] }}</span> {{ names.get(e.champion, e.champion) }}</h3>
-  {% if e.role == "jungle" %}{{ duel_row(e.duel) }}{{ hi_elo_row(e.champion) }}{% endif %}
+  {% if e.role == "jungle" %}{{ duel_row(e.duel, e.champion) }}{{ hi_elo_row(e.champion) }}{% endif %}
   {{ enemy_tips(e) }}
 </article>
 {% endfor %}
@@ -13,7 +13,7 @@
 <article class="champ">
   <h3><span class="pos">{{ roles[a.role] }}</span> {{ names.get(a.champion, a.champion) }}</h3>
   {% if not a.tips %}<p class="muted">No tips yet</p>{% else %}
-  <ul>{% for t in a.tips %}{{ tip_item(t) }}{% endfor %}</ul>
+  <ul>{% for t in a.tips %}{{ tip_item(t, a.champion) }}{% endfor %}</ul>
   {% endif %}
 </article>
 {% endfor %}

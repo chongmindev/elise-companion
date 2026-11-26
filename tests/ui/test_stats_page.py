@@ -186,3 +186,24 @@ def test_jungler_matchup_page_unknown_or_elise_is_404():
 def test_stats_junglers_link_to_their_matchup_page():
     text = app().get("/stats").text
     assert 'href="/vs/MasterYi"' in text and 'href="/vs/MonkeyKing"' in text
+
+
+YI = {"MasterYi": [{"name": "Alpha Strike", "key": "Q", "kind": "spell", "image": "AlphaStrike"}]}
+
+
+def yi_app():
+    return TestClient(create_app(load_content(paths.data_dir()), NAMES, stats=STATS,
+                                 abilities=YI))
+
+
+def test_enemy_ability_names_are_icons_on_matchup_page_and_game_plan():
+    c = yi_app()
+    chip = 'title="Alpha Strike (Master Yi Q)"'
+    assert chip in c.get("/vs/MasterYi").text
+    assert chip in c.post("/plan", data=LINEUP).text
+
+
+def test_champion_ability_icon_route_only_serves_known_icons():
+    c = yi_app()
+    assert c.get("/icons/champ-ability/spell/Nope.png").status_code == 404
+    assert c.get("/icons/champ-ability/item/AlphaStrike.png").status_code == 404

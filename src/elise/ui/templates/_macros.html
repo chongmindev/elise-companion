@@ -1,12 +1,12 @@
-{% macro tip_item(pt) -%}
+{% macro tip_item(pt, cid=None) -%}
 {%- set tip = pt.tip -%}
-<li>{{ tip.text | ability_icons }}
+<li>{{ tip.text | ability_icons(cid) }}
   {%- if pt.via_label %} <span class="via">via {{ pt.via_label }}</span>{% endif %}
   {%- if not tip.verified %} <span class="badge-unverified">unverified, patch {{ tip.patch }}</span>{% endif %}
-  {%- if tip.note %}<small class="note">{{ tip.note | ability_icons }}</small>{% endif %}
+  {%- if tip.note %}<small class="note">{{ tip.note | ability_icons(cid) }}</small>{% endif %}
 </li>
 {%- endmacro %}
-{% macro duel_row(duel) -%}
+{% macro duel_row(duel, cid=None) -%}
 {%- set words = {"favored": "▲ you win", "even": "● even", "unfavored": "▼ they win"} -%}
 {%- if duel -%}
 <div class="duel">
@@ -14,10 +14,10 @@
   <ol class="duel-levels">
     {%- for level, d in duel.levels.items() %}
     <li class="duel-{{ d.rating }}"><span class="lv">Lv {{ level }}</span> {{ words[d.rating] }}
-      {%- if d.why %}<small>{{ d.why | ability_icons }}</small>{% endif %}</li>
+      {%- if d.why %}<small>{{ d.why | ability_icons(cid) }}</small>{% endif %}</li>
     {%- endfor %}
   </ol>
-  {%- if duel.note %}<small class="note">{{ duel.note | ability_icons }}</small>{% endif %}
+  {%- if duel.note %}<small class="note">{{ duel.note | ability_icons(cid) }}</small>{% endif %}
   {%- if not duel.verified %}<span class="badge-unverified">unverified, patch {{ duel.patch }}</span>{% endif %}
 </div>
 {%- else -%}
@@ -40,7 +40,7 @@
 {%- endmacro %}
 {% macro enemy_tips(e) -%}
 {% if not e.watch_out and not e.go_for %}<p class="muted">No tips yet</p>{% else %}
-{% if e.watch_out %}<h4>Watch out</h4><ul>{% for t in e.watch_out %}{{ tip_item(t) }}{% endfor %}</ul>{% endif %}
-{% if e.go_for %}<h4>Go for</h4><ul>{% for t in e.go_for %}{{ tip_item(t) }}{% endfor %}</ul>{% endif %}
+{% if e.watch_out %}<h4>Watch out</h4><ul>{% for t in e.watch_out %}{{ tip_item(t, e.champion) }}{% endfor %}</ul>{% endif %}
+{% if e.go_for %}<h4>Go for</h4><ul>{% for t in e.go_for %}{{ tip_item(t, e.champion) }}{% endfor %}</ul>{% endif %}
 {% endif %}
 {%- endmacro %}

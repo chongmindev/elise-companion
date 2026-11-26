@@ -41,3 +41,45 @@ def test_surrounding_text_is_escaped():
 
 def test_plain_text_untouched():
     assert ability_icons("Spiderlings tank tower shots.") == "Spiderlings tank tower shots."
+
+
+FULL = {"data": {"LeeSin": {
+    "spells": [{"name": "Sonic Wave / Resonating Strike", "image": {"full": "LeeSinQOne.png"}},
+               {"name": "Safeguard / Iron Will", "image": {"full": "LeeSinWOne.png"}},
+               {"name": "Tempest / Cripple", "image": {"full": "LeeSinEOne.png"}},
+               {"name": "Dragon's Rage", "image": {"full": "LeeSinR.png"}}],
+    "passive": {"name": "Flurry", "image": {"full": "LeeSinPassive.png"}}}}}
+
+
+def lee_filter():
+    from elise.ui.abilities import champion_abilities, make_ability_filter
+    return make_ability_filter(champion_abilities(FULL), {"LeeSin": "Lee Sin"})
+
+
+def test_champion_abilities_split_two_part_names_and_include_passive():
+    from elise.ui.abilities import champion_abilities
+    lee = {a["name"]: a for a in champion_abilities(FULL)["LeeSin"]}
+    assert lee["Resonating Strike"] == {"name": "Resonating Strike", "key": "Q", "kind": "spell",
+                                        "image": "LeeSinQOne"}
+    assert lee["Flurry"]["key"] == "P" and lee["Flurry"]["kind"] == "passive"
+    assert lee["Dragon's Rage"]["key"] == "R"
+
+
+def test_champion_ability_names_become_icons_with_hover_text():
+    out = lee_filter()("When Sonic Wave lands, Cocoon him.", "LeeSin")
+    assert 'title="Sonic Wave (Lee Sin Q)"' in out and "<b>Q</b>" in out
+    assert "/icons/champ-ability/spell/LeeSinQOne.png" in out
+    assert "elisehumane.png" in out  # Elise's own abilities still work
+    assert ">Sonic Wave<" not in out
+
+
+def test_apostrophe_and_exact_case_only():
+    f = lee_filter()
+    assert 'title="Dragon&#39;s Rage (Lee Sin R)"' in f("Dodge Dragon's Rage.", "LeeSin")
+    assert "<span" not in f("a sonic wave of tempest-like flurry", "LeeSin")
+
+
+def test_other_champions_abilities_only_in_their_own_tips():
+    f = lee_filter()
+    assert "<span" not in f("Sonic Wave", None) and "<span" not in f("Sonic Wave", "Ahri")
+    assert "<b>E</b>" in f("Cocoon", None)

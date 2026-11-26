@@ -13,7 +13,7 @@ from elise.engine.plan import ALLY_ROLES, ENEMY_ROLES, InvalidLineup, build_plan
 from elise.engine.resolve import UnknownChampion, resolve_champion
 from elise.ingest.ddragon import IngestError
 from elise.ingest.icons import IconCache
-from elise.ui.abilities import ability_icons
+from elise.ui.abilities import make_ability_filter
 
 HERE = Path(__file__).parent
 # Display labels in scoreboard order. Elise is always your jungler, so allies have no jungle box.
@@ -39,10 +39,12 @@ def create_app(
     korean_names: dict[str, str] | None = None,
     icons: IconCache | None = None,
     stats: dict | None = None,
+    abilities: dict[str, list[dict]] | None = None,
 ) -> FastAPI:
     """`names` are English display names (shown in the page); `korean_names` are also
     accepted as input. Without `icons`, icon URLs 404 and the page shows plain letters.
-    `stats` is the high-elo summary from data/stats/elise.json (None: not built yet)."""
+    `stats` is the high-elo summary from data/stats/elise.json (None: not built yet).
+    `abilities` (from champion_abilities) turns other champions' ability names into icons."""
     korean_names = korean_names or {}
     app = FastAPI(title="Elise Companion")
     app.state.content = content
@@ -51,7 +53,9 @@ def create_app(
     app.state.icons = icons
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
     templates = Jinja2Templates(directory=HERE / "templates")
-    templates.env.filters["ability_icons"] = ability_icons
+    abilities = abilities or {}
+    templates.env.filters["ability_icons"] = make_ability_filter(abilities, names)
+    ability_images = {(a["kind"], a["image"]) for rows in abilities.values() for a in rows}
     templates.env.globals["pct"] = _pct
     templates.env.globals["SMALL_SAMPLE"] = SMALL_SAMPLE
     jungler_record = {r["champion"]: r for r in (stats or {}).get("vs_jungler", [])}
@@ -80,6 +84,12 @@ def create_app(
         if champion_id not in names:
             raise HTTPException(404)
         return _icon(lambda c: icons.champion(c), champion_id)
+
+    @app.get("/icons/champ-ability/{kind}/{image}.png")
+    def champion_ability_icon(kind: str, image: str):
+        if (kind, image) not in ability_images:
+            raise HTTPException(404)
+        return _icon(lambda k: icons.champion_ability(*k), (kind, image))
 
     @app.get("/icons/item/{item_id}.png")
     def item_icon(item_id: int):
