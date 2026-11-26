@@ -205,19 +205,22 @@ def tier_label(tier: str | None) -> str:
 
 
 def cached_games(riot_dir: Path, since_ms: int, tiers: dict[str, str] | None = None,
-                 indexed_at: float | None = None) -> Iterator[dict]:
+                 indexed_at: float | None = None, pending: str | None = None) -> Iterator[dict]:
     """Elise jungle games saved under riot_dir, played at or after `since_ms`.
 
     A timeline is only downloaded for an Elise jungle game, so each one marks a game.
     With `tiers` (match ID -> index tier), each game gets a "tier" label, and a game not in
     the index whose timeline was saved after `indexed_at` is skipped: its tier's pull is
-    still running.
+    still running, unless `pending` names that tier: then it is counted under it.
     """
     for tl_path in sorted((riot_dir / "timelines").glob("*.json*")):
         mid = tl_path.name.split(".")[0]
+        tier = tiers.get(mid) if tiers is not None else None
         if (tiers is not None and mid not in tiers and indexed_at is not None
                 and tl_path.stat().st_mtime > indexed_at):
-            continue
+            if pending is None:
+                continue
+            tier = pending
         match = read_cached(riot_dir / "matches" / f"{mid}.json")
         if not match or "__missing__" in match or not elise_jungler(match):
             continue
@@ -229,7 +232,7 @@ def cached_games(riot_dir: Path, since_ms: int, tiers: dict[str, str] | None = N
         patch = ".".join(match["info"]["gameVersion"].split(".")[:2])
         game = {"patch": patch, "match": match, "timeline": timeline}
         if tiers is not None:
-            game["tier"] = tier_label(tiers.get(mid))
+            game["tier"] = tier_label(tier)
         yield game
 
 

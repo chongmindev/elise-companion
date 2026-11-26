@@ -17,7 +17,13 @@ import httpx
 
 from elise import paths
 from elise.ingest.ddragon import DataDragon
-from elise.ingest.stats import ItemKinds, cached_games, ddragon_champion_ids, summarize
+from elise.ingest.stats import (
+    ItemKinds,
+    cached_games,
+    ddragon_champion_ids,
+    summarize,
+    tier_label,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -25,6 +31,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=90, help="only games from the last N days")
+    ap.add_argument("--pending", metavar="TIER",
+                    help='count games of a division still being pulled, e.g. "diamond I"')
     args = ap.parse_args()
     riot = paths.cache_dir() / "riot"
     since = int(time.time() * 1000) - args.days * 86_400_000
@@ -37,7 +45,8 @@ def main() -> None:
     indexed_at = index_path.stat().st_mtime if index_path.exists() else None
 
     summary = summarize(
-        cached_games(riot, since, tiers=tiers, indexed_at=indexed_at),
+        cached_games(riot, since, tiers=tiers, indexed_at=indexed_at,
+                      pending=args.pending),
         ItemKinds(dd.data_file(version, "item.json")),
         dd.data_file(version, "runesReforged.json"),
         dd.data_file(version, "summoner.json"),
@@ -48,7 +57,8 @@ def main() -> None:
         "source": "Riot API (Match-V5): KR solo queue, "
                   f"{' and '.join(r['tier'] for r in summary['tiers'])} players "
                   "with 20,000+ Elise mastery, Elise played in the jungle, "
-                  f"last {args.days} days",
+                  f"last {args.days} days"
+                  + (f" ({tier_label(args.pending)} still downloading)" if args.pending else ""),
         "names_from_ddragon": version,
         **summary,
     }

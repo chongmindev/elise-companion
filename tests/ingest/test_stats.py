@@ -181,3 +181,18 @@ def test_summarize_counts_tiers_best_first():
 
 def test_summarize_without_tiers_has_empty_tier_list():
     assert summary([game(True)])["tiers"] == []
+
+
+def test_cached_games_can_count_a_division_still_downloading(tmp_path):
+    import os
+
+    from elise.ingest.riot import _write_gz
+    from elise.ingest.stats import cached_games
+
+    info = {"gameCreation": 1, "gameVersion": "16.23.1",
+            "participants": [participant(1, "Elise", 100, "JUNGLE")]}
+    _write_gz(tmp_path / "matches" / "KR_3.json", {"info": info})
+    _write_gz(tmp_path / "timelines" / "KR_3.json", timeline([]))
+    os.utime(tmp_path / "timelines" / "KR_3.json.gz", (2_000, 2_000))
+    games = cached_games(tmp_path, 0, tiers={}, indexed_at=1_000, pending="diamond I")
+    assert [g["tier"] for g in games] == ["Diamond I"]
