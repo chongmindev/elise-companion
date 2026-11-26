@@ -28,7 +28,7 @@ app still works offline after the first run.
 | 2 | Enemy tips (watch out / go for) | ✅ Draft, position-aware, plus 1v1 ratings vs the enemy jungler at levels 1, 2, 3 and 6 (47 junglers) |
 | 3 | Build (items, runes) | ❌ Not started |
 | 4 | Playstyle | ❌ Not started |
-| 5 | High-elo stats from the Riot API | ✅ 7,055 games (Master+ and Diamond I); build summary on the **High-elo stats** page (`/stats`) |
+| 5 | High-elo stats from the Riot API | ✅ 8,223 games (Master+ and Diamond I); build summary on the **High-elo stats** page (`/stats`) |
 | 6 | 잡기술 (tricks) page | 🟡 One trick written; no page yet |
 
 **All tips and ratings are drafts, marked unverified** until tested in game. They come
@@ -56,10 +56,10 @@ the jungle, with their timelines, from the Riot API.
 
 - **Who:** KR players with 20,000+ Elise mastery points who played her in the last 90
   days. Master+ (Challenger, Grandmaster, Master): 1,304 of 11,000 players qualify.
-  Diamond I: 1,777 of 21,769. Diamond II–IV are next.
-- **Downloaded:** 7,055 Elise jungle games from the last 90 days (3,917 wins, 56%),
-  patches 16.17 to 16.23: 3,588 Master+ (finished 2026-11-25) and 3,467 Diamond I
-  (pull still running on 2026-11-26). The stats page splits them **by tier**.
+  Diamond I: 1,774 of 21,938. Diamond II–IV are downloading now.
+- **Downloaded:** 8,223 Elise jungle games from the last 90 days (4,513 wins, 55%),
+  patches 16.17 to 16.23: 3,755 Master+ (finished 2026-11-25) and 4,468 Diamond I
+  (finished 2026-11-26). The stats page splits them **by tier**.
 - **Disk:** downloads are stored gzipped (about 10x smaller).
 - **Limits:** a development key allows 100 requests every 2 minutes and expires every
   24 hours. The downloader waits for a new key in `.env` when one expires, and every
@@ -73,14 +73,14 @@ Most common picks in those games (`scripts/build_stats.py` writes the full summa
 
 | | Most common | Games | Win rate |
 |---|---|---|---|
-| Keystone | Dark Harvest (then Electrocute, 1,479) | 4,808 | 56% |
-| Spells | Flash + Smite | 7,044 | 56% |
-| Start | Health Potion + Scorchclaw Pup | 3,779 | 56% |
-| First item | Lich Bane (then Stormsurge, 1,888) | 4,710 | 56% |
-| First 3 items | Lich Bane → Shadowflame → Zhonya's Hourglass | 1,023 | 58% |
-| Boots | Sorcerer's Shoes | 6,386 | 56% |
-| Skill max | Q → W → E | 6,818 | 55% |
-| First 3 levels | W → Q → E | 5,730 | 56% |
+| Keystone | Dark Harvest (then Electrocute, 1,741) | 5,525 | 55% |
+| Spells | Flash + Smite | 8,211 | 55% |
+| Start | Health Potion + Scorchclaw Pup | 4,504 | 55% |
+| First item | Lich Bane (then Stormsurge, 2,251) | 5,342 | 55% |
+| First 3 items | Lich Bane → Shadowflame → Zhonya's Hourglass | 1,180 | 58% |
+| Boots | Sorcerer's Shoes | 7,448 | 56% |
+| Skill max | Q → W → E | 7,945 | 55% |
+| First 3 levels | W → Q → E | 6,642 | 55% |
 
 ```sh
 # Put your key in .env first: RIOT_API_KEY=RGAPI-...
