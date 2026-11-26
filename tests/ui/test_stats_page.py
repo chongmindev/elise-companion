@@ -169,3 +169,20 @@ def test_no_center_dots_anywhere():
     plan = c.post("/plan", data=LINEUP)
     assert plan.status_code == 200 and "High-elo Elise vs" in plan.text
     assert not any("·" in t for t in (c.get("/").text, c.get("/stats").text, plan.text))
+
+
+def test_jungler_matchup_page():
+    text = app().get("/vs/MasterYi").text
+    assert "Master Yi" in text and "1v1 vs you" in text and "Watch out" in text
+    assert "won 30 of 40 games" in text
+
+
+def test_jungler_matchup_page_unknown_or_elise_is_404():
+    c = app()
+    assert c.get("/vs/Nobody").status_code == 404
+    assert c.get("/vs/Elise").status_code == 404
+
+
+def test_stats_junglers_link_to_their_matchup_page():
+    text = app().get("/stats").text
+    assert 'href="/vs/MasterYi"' in text and 'href="/vs/MonkeyKing"' in text

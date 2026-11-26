@@ -189,3 +189,13 @@ def test_duel_shown_only_for_enemy_jungler():
 def test_jungler_without_duel_is_none():
     plan = build_plan(ALLIES, ENEMIES, content([ChampionFile(champion="MasterYi", tags=[])]))
     assert plan.enemies[1].duel is None
+
+
+def test_enemy_section_matches_the_jungler_in_a_game_plan(repo):
+    from elise.engine.plan import enemy_section
+    plan = build_plan(
+        {"top": "Garen", "mid": "Ahri", "bot": "Jinx", "support": "Thresh"},
+        {"top": "Darius", "jungle": "MasterYi", "mid": "Zed", "bot": "Caitlyn", "support": "Lux"},
+        repo)
+    assert enemy_section("MasterYi", "jungle", repo) == plan.enemies[1]
+    assert enemy_section("MasterYi", "jungle", repo).duel is not None

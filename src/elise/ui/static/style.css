@@ -109,3 +109,12 @@ button { justify-self: start; padding: 8px 16px; border: 1px solid var(--elise-t
 .stat-card .ab { font-size: 1rem; }
 .stat-card tr.small-sample .ico, .stat-card tr.small-sample .ab { opacity: .55; }
 
+
+/* Matchup page for one enemy jungler */
+.back { color: var(--accent); text-decoration: none; }
+.back:hover { text-decoration: underline; }
+.vs-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.vs-title .ico { width: 40px; height: 40px; }
+.vs-title .muted { font-size: 1rem; font-weight: 400; }
+.vs-link { display: inline-block; border-radius: 6px; }
+.vs-link:hover .ico, .vs-link:focus-visible .ico { outline: 2px solid var(--accent); outline-offset: 1px; }

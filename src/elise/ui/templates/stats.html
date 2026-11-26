@@ -65,8 +65,9 @@
 </div>
 
 <h2>Against each enemy jungler</h2>
-<p class="muted small">Elise's results in these games by the enemy team's jungler. A whole-game result, not a 1v1.</p>
-{% call(r) table("Enemy jungler", stats.vs_jungler, "Jungler", id="vs-jungler") %}{{ ico("champion", r.champion, names.get(r.champion, r.champion)) }}{% endcall %}
+<p class="muted small">Elise's results in these games by the enemy team's jungler. A whole-game result, not a 1v1.
+  Click a jungler for how to play against them.</p>
+{% call(r) table("Enemy jungler", stats.vs_jungler, "Jungler", id="vs-jungler") %}<a class="vs-link" href="/vs/{{ r.champion }}" title="How to play vs {{ names.get(r.champion, r.champion) }}">{{ ico("champion", r.champion, names.get(r.champion, r.champion)) }}</a>{% endcall %}
 
 {% if stats.tiers %}
 <h2>By tier</h2>

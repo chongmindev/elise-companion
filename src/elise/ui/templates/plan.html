@@ -1,50 +1,11 @@
-{% macro tip_item(pt) -%}
-{%- set tip = pt.tip -%}
-<li>{{ tip.text | ability_icons }}
-  {%- if pt.via_label %} <span class="via">via {{ pt.via_label }}</span>{% endif %}
-  {%- if not tip.verified %} <span class="badge-unverified">unverified, patch {{ tip.patch }}</span>{% endif %}
-  {%- if tip.note %}<small class="note">{{ tip.note | ability_icons }}</small>{% endif %}
-</li>
-{%- endmacro %}
-{% macro duel_row(duel) -%}
-{%- set words = {"favored": "▲ you win", "even": "● even", "unfavored": "▼ they win"} -%}
-{%- if duel -%}
-<div class="duel">
-  <h4>1v1 vs you</h4>
-  <ol class="duel-levels">
-    {%- for level, d in duel.levels.items() %}
-    <li class="duel-{{ d.rating }}"><span class="lv">Lv {{ level }}</span> {{ words[d.rating] }}
-      {%- if d.why %}<small>{{ d.why | ability_icons }}</small>{% endif %}</li>
-    {%- endfor %}
-  </ol>
-  {%- if duel.note %}<small class="note">{{ duel.note | ability_icons }}</small>{% endif %}
-  {%- if not duel.verified %}<span class="badge-unverified">unverified, patch {{ duel.patch }}</span>{% endif %}
-</div>
-{%- else -%}
-<p class="muted duel-none">No 1v1 rating yet</p>
-{%- endif %}
-{%- endmacro %}
-{% macro hi_elo_row(cid) -%}
-{%- if has_stats -%}
-{%- set r = jungler_record.get(cid) -%}
-{%- if r -%}
-<p class="hi-elo{% if r.games < SMALL_SAMPLE %} small-sample{% endif %}">High-elo Elise vs {{ names.get(cid, cid) }}: won {{ r.wins }} of {{ r.games }} games (<b>{{ pct(r.wins, r.games) }}</b>)
-  {%- if r.games < SMALL_SAMPLE %}, small sample{% endif %}. <a href="/stats#vs-jungler">All junglers</a></p>
-{%- else -%}
-<p class="muted">No high-elo games vs {{ names.get(cid, cid) }} yet</p>
-{%- endif -%}
-{%- endif -%}
-{%- endmacro %}
-<p class="ab-legend"><span class="ab ab-human" aria-hidden="true" style="--icon:url(/icons/ability/elisehumanq.png)"><b>Q</b></span> human form <span class="ab ab-spider" aria-hidden="true" style="--icon:url(/icons/ability/elisespiderq.png)"><b>Q</b></span> spider form <span class="muted">(hover an icon for its name)</span></p>
+{% from "_macros.html" import tip_item, duel_row, hi_elo_row, ability_legend, enemy_tips with context %}
+{{ ability_legend() }}
 <h2>Enemies</h2>
 {% for e in plan.enemies %}
 <article class="champ">
   <h3><span class="pos">{{ roles[e.role] }}</span> {{ names.get(e.champion, e.champion) }}</h3>
   {% if e.role == "jungle" %}{{ duel_row(e.duel) }}{{ hi_elo_row(e.champion) }}{% endif %}
-  {% if not e.watch_out and not e.go_for %}<p class="muted">No tips yet</p>{% else %}
-  {% if e.watch_out %}<h4>Watch out</h4><ul>{% for t in e.watch_out %}{{ tip_item(t) }}{% endfor %}</ul>{% endif %}
-  {% if e.go_for %}<h4>Go for</h4><ul>{% for t in e.go_for %}{{ tip_item(t) }}{% endfor %}</ul>{% endif %}
-  {% endif %}
+  {{ enemy_tips(e) }}
 </article>
 {% endfor %}
 <h2>Allies</h2>

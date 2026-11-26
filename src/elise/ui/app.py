@@ -9,7 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from elise.content.models import Content
-from elise.engine.plan import ALLY_ROLES, ENEMY_ROLES, InvalidLineup, build_plan
+from elise.engine.plan import ALLY_ROLES, ENEMY_ROLES, InvalidLineup, build_plan, enemy_section
 from elise.engine.resolve import UnknownChampion, resolve_champion
 from elise.ingest.ddragon import IngestError
 from elise.ingest.icons import IconCache
@@ -105,6 +105,18 @@ def create_app(
     def stats_page(request: Request):
         return templates.TemplateResponse(
             request, "stats.html", {"stats": stats, "names": names}
+        )
+
+    @app.get("/vs/{champion_id}", response_class=HTMLResponse)
+    def vs_jungler(request: Request, champion_id: str):
+        """How to play against one enemy jungler: the same section as in a game plan."""
+        if champion_id not in names or champion_id == "Elise":
+            raise HTTPException(404)
+        return templates.TemplateResponse(
+            request,
+            "vs.html",
+            {"e": enemy_section(champion_id, "jungle", content), "names": names,
+             "has_stats": stats is not None, "jungler_record": jungler_record},
         )
 
     @app.post("/plan", response_class=HTMLResponse)

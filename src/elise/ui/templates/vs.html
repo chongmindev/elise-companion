@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "_macros.html" import duel_row, hi_elo_row, ability_legend, enemy_tips with context %}
+{% block content %}
+<p class="small"><a class="back" href="/stats#vs-jungler">← High-elo stats</a></p>
+<h1 class="vs-title"><img class="ico ico-champion" src="/icons/champion/{{ e.champion }}.png" alt="" width="40" height="40">
+  Elise vs {{ names.get(e.champion, e.champion) }} <span class="muted">(jungle)</span></h1>
+{{ ability_legend() }}
+<article class="champ">
+  {{ duel_row(e.duel) }}{{ hi_elo_row(e.champion) }}
+  {{ enemy_tips(e) }}
+</article>
+{% endblock %}

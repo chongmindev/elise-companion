@@ -106,16 +106,18 @@ def build_plan(allies: dict[Role, str], enemies: dict[Role, str], content: Conte
             for role in ALLY_ROLES
             for cid in [allies[role]]
         ],
-        enemies=[
-            EnemySection(
-                role=role,
-                champion=cid,
-                watch_out=_tips_for(champs.get(cid), role, "enemy", "watch_out", content),
-                go_for=_tips_for(champs.get(cid), role, "enemy", "go_for", content),
-                has_data=cid in champs,
-                duel=champs[cid].duel if role == "jungle" and cid in champs else None,
-            )
-            for role in ENEMY_ROLES
-            for cid in [enemies[role]]
-        ],
+        enemies=[enemy_section(enemies[role], role, content) for role in ENEMY_ROLES],
+    )
+
+
+def enemy_section(cid: str, role: Role, content: Content) -> EnemySection:
+    """Tips against one enemy in one position, plus the 1v1 rating if they're the jungler."""
+    champs = content.champions
+    return EnemySection(
+        role=role,
+        champion=cid,
+        watch_out=_tips_for(champs.get(cid), role, "enemy", "watch_out", content),
+        go_for=_tips_for(champs.get(cid), role, "enemy", "go_for", content),
+        has_data=cid in champs,
+        duel=champs[cid].duel if role == "jungle" and cid in champs else None,
     )
