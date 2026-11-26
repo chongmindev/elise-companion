@@ -6,7 +6,8 @@ A personal, local game-prep tool for **Elise jungle** in League of Legends. Ente
 other 9 champions from champion select (Elise is always your jungler) and get a game plan
 for that matchup. Runs only on your own PC at http://127.0.0.1:8000.
 
-The full spec is in [`CLAUDE.md`](CLAUDE.md).
+The full spec is in [`CLAUDE.md`](CLAUDE.md). Colors and other design notes are in
+[`DESIGN.md`](DESIGN.md).
 
 ## Running it
 
