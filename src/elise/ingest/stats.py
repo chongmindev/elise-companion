@@ -5,7 +5,7 @@ reader can work out the win rate and judge the sample size.
 """
 
 from collections import Counter
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from pathlib import Path
 from typing import Any
 
@@ -96,8 +96,14 @@ class _Tally:
 
 
 def summarize(games: Iterable[dict], items: ItemKinds, runes: list[dict], spells: dict,
-              top: int = 10) -> dict:
-    """games: [{"patch", "match", "timeline"}] for Elise jungle games."""
+              top: int = 10, mastery: Callable[[str], int | None] | None = None,
+              top_players: int = 10, min_player_games: int = 20) -> dict:
+    """games: [{"patch", "match", "timeline"}] for Elise jungle games.
+
+    With `mastery` (PUUID -> Elise mastery points), "top_players" lists the `top_players`
+    highest-mastery players with `min_player_games`+ games, each with their usual build.
+    Rank is among every player in the games; rows carry no PUUID.
+    """
     rune_names = {r["id"]: r["name"] for style in runes for slot in style["slots"]
                   for r in slot["runes"]}
     style_names = {style["id"]: style["name"] for style in runes}
@@ -105,6 +111,7 @@ def summarize(games: Iterable[dict], items: ItemKinds, runes: list[dict], spells
     names = {k: _Tally() for k in ("patches", "keystones", "rune_pages", "summoner_spells",
                                    "starting_items", "first_item", "core_items", "boots",
                                    "skill_max", "first_three_skills", "vs_jungler", "tiers")}
+    by_player: dict[str, list[dict]] = {}
     total = wins = 0
     for g in games:
         parts = g["match"]["info"]["participants"]
@@ -140,6 +147,11 @@ def summarize(games: Iterable[dict], items: ItemKinds, runes: list[dict], spells
         boots = next((i for _, i in bought if items.boots(i)), None)
         if boots:
             names["boots"].add(boots, win)
+        if mastery and me.get("puuid"):
+            by_player.setdefault(me["puuid"], []).append(
+                {"win": win, "keystone": picks[0], "first": core[0] if core else None,
+                 "core": tuple(core[:CORE_SIZE]) if len(core) >= CORE_SIZE else None,
+                 "tier": g.get("tier")})
 
         slots = skill_order(g["timeline"], me["participantId"])
         names["skill_max"].add(max_order(slots), win)
@@ -188,7 +200,44 @@ def summarize(games: Iterable[dict], items: ItemKinds, runes: list[dict], spells
         "skill_max": names["skill_max"].rows(top, lambda k: {"order": k}),
         "first_three_skills": names["first_three_skills"].rows(top, lambda k: {"order": k}),
         "vs_jungler": names["vs_jungler"].rows(None, lambda k: {"champion": k}),
+        "top_players": _top_players(by_player, mastery, items, rune_name, top_players,
+                                    min_player_games) if mastery else [],
     }
+
+
+def _usual(values: Iterable) -> tuple[Any, int] | None:
+    """The most common non-empty value and how many times it appears."""
+    counts = Counter(v for v in values if v is not None)
+    return counts.most_common(1)[0] if counts else None
+
+
+def _top_players(by_player: dict[str, list[dict]], mastery: Callable[[str], int | None],
+                 items: ItemKinds, rune_name: Callable[[int], str], count: int,
+                 min_games: int) -> list[dict]:
+    points = {p: mastery(p) or 0 for p in by_player}
+    ranked = sorted(by_player, key=lambda p: -points[p])
+    out = []
+    for rank, p in enumerate(ranked, 1):
+        games = by_player[p]
+        if len(games) < min_games:
+            continue
+        keystone = _usual(g["keystone"] for g in games)
+        first = _usual(g["first"] for g in games)
+        core = _usual(g["core"] for g in games)
+        tier = _usual(g["tier"] for g in games)
+        out.append({
+            "rank": rank, "mastery": round(points[p] / 1_000_000, 1),
+            "tier": tier[0] if tier else None,
+            "games": len(games), "wins": sum(g["win"] for g in games),
+            "keystone": {"id": keystone[0], "name": rune_name(keystone[0]), "games": keystone[1]},
+            "first_item": first and {"id": first[0], "name": items.name(first[0]),
+                                     "games": first[1]},
+            "core": core and {"ids": list(core[0]), "items": [items.name(i) for i in core[0]],
+                              "games": core[1]},
+        })
+        if len(out) == count:
+            break
+    return out
 
 
 APEX_LABEL = "Master+"  # games from the Challenger/Grandmaster/Master pulls, before tiers were saved
@@ -240,3 +289,11 @@ def ddragon_champion_ids(rows: list[dict], ids: Iterable[str]) -> list[dict]:
     """Match-V5 champion names can differ from Data Dragon IDs in case ("FiddleSticks")."""
     by_lower = {i.lower(): i for i in ids}
     return [{**r, "champion": by_lower.get(r["champion"].lower(), r["champion"])} for r in rows]
+
+
+def cached_mastery(riot_dir: Path, champion_key: int) -> Callable[[str], int | None]:
+    """PUUID -> mastery points on that champion, from the mastery checks the pull saved."""
+    def points(puuid: str) -> int | None:
+        data = read_cached(riot_dir / "mastery" / str(champion_key) / f"{puuid}.json")
+        return data.get("championPoints") if isinstance(data, dict) else None
+    return points

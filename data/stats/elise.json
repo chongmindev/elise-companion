@@ -1,13 +1,13 @@
 {
   "source": "Riot API (Match-V5): KR solo queue, Master+ and Diamond I players with 20,000+ Elise mastery, Elise played in the jungle, last 90 days",
   "names_from_ddragon": "16.23.1",
-  "games": 8223,
-  "wins": 4513,
+  "games": 8201,
+  "wins": 4502,
   "patches": [
     {
       "patch": "16.17",
-      "games": 226,
-      "wins": 119
+      "games": 204,
+      "wins": 108
     },
     {
       "patch": "16.18",
@@ -43,33 +43,33 @@
   "tiers": [
     {
       "tier": "Master+",
-      "games": 3755,
-      "wins": 2074
+      "games": 3750,
+      "wins": 2071
     },
     {
       "tier": "Diamond I",
-      "games": 4468,
-      "wins": 2439
+      "games": 4451,
+      "wins": 2431
     }
   ],
   "keystones": [
     {
       "id": 8128,
       "name": "Dark Harvest",
-      "games": 5525,
-      "wins": 3061
+      "games": 5510,
+      "wins": 3053
     },
     {
       "id": 8112,
       "name": "Electrocute",
-      "games": 1741,
-      "wins": 945
+      "games": 1738,
+      "wins": 944
     },
     {
       "id": 8005,
       "name": "Press the Attack",
-      "games": 555,
-      "wins": 292
+      "games": 553,
+      "wins": 291
     },
     {
       "id": 8230,
@@ -80,13 +80,13 @@
     {
       "id": 8010,
       "name": "Conqueror",
-      "games": 75,
-      "wins": 43
+      "games": 74,
+      "wins": 42
     },
     {
       "id": 8369,
       "name": "First Strike",
-      "games": 31,
+      "games": 30,
       "wins": 14
     },
     {
@@ -136,8 +136,8 @@
         8014,
         9111
       ],
-      "games": 1385,
-      "wins": 767
+      "games": 1373,
+      "wins": 760
     },
     {
       "primary": "Domination",
@@ -184,8 +184,8 @@
         9111,
         8014
       ],
-      "games": 814,
-      "wins": 451
+      "games": 812,
+      "wins": 450
     },
     {
       "primary": "Domination",
@@ -232,7 +232,7 @@
         9111,
         8014
       ],
-      "games": 350,
+      "games": 349,
       "wins": 196
     },
     {
@@ -366,8 +366,8 @@
         4,
         11
       ],
-      "games": 8211,
-      "wins": 4510
+      "games": 8189,
+      "wins": 4499
     },
     {
       "spells": [
@@ -416,8 +416,8 @@
         2003,
         1101
       ],
-      "games": 4504,
-      "wins": 2494
+      "games": 4492,
+      "wins": 2490
     },
     {
       "items": [
@@ -426,8 +426,8 @@
       "ids": [
         1101
       ],
-      "games": 1782,
-      "wins": 985
+      "games": 1781,
+      "wins": 984
     },
     {
       "items": [
@@ -438,8 +438,8 @@
         1102,
         2003
       ],
-      "games": 1586,
-      "wins": 851
+      "games": 1577,
+      "wins": 845
     },
     {
       "items": [
@@ -530,14 +530,14 @@
     {
       "id": 3100,
       "name": "Lich Bane",
-      "games": 5342,
-      "wins": 2945
+      "games": 5335,
+      "wins": 2942
     },
     {
       "id": 4646,
       "name": "Stormsurge",
-      "games": 2251,
-      "wins": 1264
+      "games": 2237,
+      "wins": 1256
     },
     {
       "id": 6653,
@@ -600,8 +600,8 @@
         4645,
         3157
       ],
-      "games": 1180,
-      "wins": 685
+      "games": 1178,
+      "wins": 684
     },
     {
       "items": [
@@ -684,7 +684,7 @@
         4646,
         3157
       ],
-      "games": 101,
+      "games": 100,
       "wins": 60
     },
     {
@@ -698,7 +698,7 @@
         3157,
         4645
       ],
-      "games": 98,
+      "games": 95,
       "wins": 63
     },
     {
@@ -734,8 +734,8 @@
     {
       "id": 3020,
       "name": "Sorcerer's Shoes",
-      "games": 7448,
-      "wins": 4134
+      "games": 7426,
+      "wins": 4123
     },
     {
       "id": 3111,
@@ -777,8 +777,8 @@
   "skill_max": [
     {
       "order": "QWE",
-      "games": 7945,
-      "wins": 4355
+      "games": 7923,
+      "wins": 4344
     },
     {
       "order": "QEW",
@@ -804,17 +804,17 @@
   "first_three_skills": [
     {
       "order": "WQE",
-      "games": 6642,
-      "wins": 3658
+      "games": 6623,
+      "wins": 3648
     },
     {
       "order": "QWE",
-      "games": 989,
-      "wins": 543
+      "games": 988,
+      "wins": 542
     },
     {
       "order": "WQQ",
-      "games": 198,
+      "games": 196,
       "wins": 106
     },
     {
@@ -856,8 +856,8 @@
   "vs_jungler": [
     {
       "champion": "LeeSin",
-      "games": 1255,
-      "wins": 720
+      "games": 1249,
+      "wins": 717
     },
     {
       "champion": "Qiyana",
@@ -876,13 +876,13 @@
     },
     {
       "champion": "Talon",
-      "games": 277,
+      "games": 276,
       "wins": 151
     },
     {
       "champion": "Graves",
-      "games": 275,
-      "wins": 158
+      "games": 273,
+      "wins": 157
     },
     {
       "champion": "Hecarim",
@@ -891,18 +891,18 @@
     },
     {
       "champion": "Sylas",
-      "games": 262,
-      "wins": 143
+      "games": 261,
+      "wins": 142
     },
     {
       "champion": "Naafiri",
-      "games": 241,
-      "wins": 137
+      "games": 240,
+      "wins": 136
     },
     {
       "champion": "Khazix",
-      "games": 212,
-      "wins": 117
+      "games": 211,
+      "wins": 116
     },
     {
       "champion": "Viego",
@@ -911,12 +911,12 @@
     },
     {
       "champion": "Jayce",
-      "games": 204,
+      "games": 203,
       "wins": 122
     },
     {
       "champion": "MasterYi",
-      "games": 198,
+      "games": 197,
       "wins": 114
     },
     {
@@ -941,8 +941,8 @@
     },
     {
       "champion": "Lillia",
-      "games": 159,
-      "wins": 93
+      "games": 158,
+      "wins": 92
     },
     {
       "champion": "Ekko",
@@ -981,8 +981,8 @@
     },
     {
       "champion": "Evelynn",
-      "games": 111,
-      "wins": 61
+      "games": 110,
+      "wins": 60
     },
     {
       "champion": "Shaco",
@@ -996,12 +996,12 @@
     },
     {
       "champion": "Nocturne",
-      "games": 99,
+      "games": 98,
       "wins": 64
     },
     {
       "champion": "Belveth",
-      "games": 94,
+      "games": 93,
       "wins": 50
     },
     {
@@ -1021,18 +1021,18 @@
     },
     {
       "champion": "Briar",
-      "games": 70,
-      "wins": 41
-    },
-    {
-      "champion": "Pantheon",
-      "games": 67,
-      "wins": 32
+      "games": 69,
+      "wins": 40
     },
     {
       "champion": "Diana",
       "games": 66,
       "wins": 33
+    },
+    {
+      "champion": "Pantheon",
+      "games": 66,
+      "wins": 31
     },
     {
       "champion": "Fiddlesticks",
@@ -1041,7 +1041,7 @@
     },
     {
       "champion": "Locke",
-      "games": 56,
+      "games": 55,
       "wins": 33
     },
     {
@@ -1051,7 +1051,7 @@
     },
     {
       "champion": "Warwick",
-      "games": 51,
+      "games": 50,
       "wins": 26
     },
     {
@@ -1248,6 +1248,308 @@
       "champion": "TwistedFate",
       "games": 1,
       "wins": 0
+    }
+  ],
+  "top_players": [
+    {
+      "rank": 4,
+      "mastery": 3.1,
+      "tier": "Master+",
+      "games": 95,
+      "wins": 55,
+      "keystone": {
+        "id": 8128,
+        "name": "Dark Harvest",
+        "games": 95
+      },
+      "first_item": {
+        "id": 3100,
+        "name": "Lich Bane",
+        "games": 54
+      },
+      "core": {
+        "ids": [
+          3100,
+          4645,
+          3137
+        ],
+        "items": [
+          "Lich Bane",
+          "Shadowflame",
+          "Cryptbloom"
+        ],
+        "games": 13
+      }
+    },
+    {
+      "rank": 6,
+      "mastery": 2.3,
+      "tier": "Diamond I",
+      "games": 88,
+      "wins": 50,
+      "keystone": {
+        "id": 8128,
+        "name": "Dark Harvest",
+        "games": 84
+      },
+      "first_item": {
+        "id": 4646,
+        "name": "Stormsurge",
+        "games": 64
+      },
+      "core": {
+        "ids": [
+          4646,
+          4645,
+          3157
+        ],
+        "items": [
+          "Stormsurge",
+          "Shadowflame",
+          "Zhonya's Hourglass"
+        ],
+        "games": 37
+      }
+    },
+    {
+      "rank": 7,
+      "mastery": 2.2,
+      "tier": "Diamond I",
+      "games": 88,
+      "wins": 46,
+      "keystone": {
+        "id": 8128,
+        "name": "Dark Harvest",
+        "games": 88
+      },
+      "first_item": {
+        "id": 3100,
+        "name": "Lich Bane",
+        "games": 86
+      },
+      "core": {
+        "ids": [
+          3100,
+          4645,
+          3089
+        ],
+        "items": [
+          "Lich Bane",
+          "Shadowflame",
+          "Rabadon's Deathcap"
+        ],
+        "games": 30
+      }
+    },
+    {
+      "rank": 9,
+      "mastery": 2.0,
+      "tier": "Master+",
+      "games": 102,
+      "wins": 58,
+      "keystone": {
+        "id": 8112,
+        "name": "Electrocute",
+        "games": 76
+      },
+      "first_item": {
+        "id": 3100,
+        "name": "Lich Bane",
+        "games": 97
+      },
+      "core": {
+        "ids": [
+          3100,
+          4645,
+          3157
+        ],
+        "items": [
+          "Lich Bane",
+          "Shadowflame",
+          "Zhonya's Hourglass"
+        ],
+        "games": 44
+      }
+    },
+    {
+      "rank": 10,
+      "mastery": 1.9,
+      "tier": "Master+",
+      "games": 26,
+      "wins": 11,
+      "keystone": {
+        "id": 8128,
+        "name": "Dark Harvest",
+        "games": 26
+      },
+      "first_item": {
+        "id": 3100,
+        "name": "Lich Bane",
+        "games": 24
+      },
+      "core": {
+        "ids": [
+          3100,
+          4645,
+          3135
+        ],
+        "items": [
+          "Lich Bane",
+          "Shadowflame",
+          "Void Staff"
+        ],
+        "games": 8
+      }
+    },
+    {
+      "rank": 11,
+      "mastery": 1.9,
+      "tier": "Diamond I",
+      "games": 90,
+      "wins": 54,
+      "keystone": {
+        "id": 8005,
+        "name": "Press the Attack",
+        "games": 88
+      },
+      "first_item": {
+        "id": 6653,
+        "name": "Liandry's Torment",
+        "games": 84
+      },
+      "core": {
+        "ids": [
+          6653,
+          4646,
+          4645
+        ],
+        "items": [
+          "Liandry's Torment",
+          "Stormsurge",
+          "Shadowflame"
+        ],
+        "games": 29
+      }
+    },
+    {
+      "rank": 12,
+      "mastery": 1.8,
+      "tier": "Master+",
+      "games": 75,
+      "wins": 38,
+      "keystone": {
+        "id": 8128,
+        "name": "Dark Harvest",
+        "games": 74
+      },
+      "first_item": {
+        "id": 4646,
+        "name": "Stormsurge",
+        "games": 72
+      },
+      "core": {
+        "ids": [
+          4646,
+          4645,
+          3157
+        ],
+        "items": [
+          "Stormsurge",
+          "Shadowflame",
+          "Zhonya's Hourglass"
+        ],
+        "games": 20
+      }
+    },
+    {
+      "rank": 13,
+      "mastery": 1.8,
+      "tier": "Master+",
+      "games": 70,
+      "wins": 33,
+      "keystone": {
+        "id": 8005,
+        "name": "Press the Attack",
+        "games": 70
+      },
+      "first_item": {
+        "id": 4646,
+        "name": "Stormsurge",
+        "games": 64
+      },
+      "core": {
+        "ids": [
+          4646,
+          4645,
+          3157
+        ],
+        "items": [
+          "Stormsurge",
+          "Shadowflame",
+          "Zhonya's Hourglass"
+        ],
+        "games": 17
+      }
+    },
+    {
+      "rank": 14,
+      "mastery": 1.5,
+      "tier": "Diamond I",
+      "games": 32,
+      "wins": 17,
+      "keystone": {
+        "id": 8112,
+        "name": "Electrocute",
+        "games": 29
+      },
+      "first_item": {
+        "id": 3100,
+        "name": "Lich Bane",
+        "games": 22
+      },
+      "core": {
+        "ids": [
+          3100,
+          4645,
+          3157
+        ],
+        "items": [
+          "Lich Bane",
+          "Shadowflame",
+          "Zhonya's Hourglass"
+        ],
+        "games": 6
+      }
+    },
+    {
+      "rank": 16,
+      "mastery": 1.5,
+      "tier": "Master+",
+      "games": 70,
+      "wins": 33,
+      "keystone": {
+        "id": 8112,
+        "name": "Electrocute",
+        "games": 69
+      },
+      "first_item": {
+        "id": 3100,
+        "name": "Lich Bane",
+        "games": 67
+      },
+      "core": {
+        "ids": [
+          3100,
+          4645,
+          3157
+        ],
+        "items": [
+          "Lich Bane",
+          "Shadowflame",
+          "Zhonya's Hourglass"
+        ],
+        "games": 39
+      }
     }
   ]
 }

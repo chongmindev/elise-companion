@@ -46,6 +46,9 @@ from guides, the official wiki and general LoL knowledge (see
   high-elo Elise's record against that jungler.
 - **High-elo stats** page (http://127.0.0.1:8000/stats): items, runes, spells, skill order,
   and results against each enemy jungler, with game counts and win rates.
+- **How top Elise players build** (on the stats page): the 10 highest-mastery players with
+  20+ games, each with their usual keystone and first 3 items. Shown by mastery rank only,
+  never by name.
 
 ### High-elo data (feature 5)
 

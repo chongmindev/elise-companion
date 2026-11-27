@@ -1,4 +1,13 @@
-from elise.ingest.stats import ItemKinds, max_order, purchases, skill_order, summarize
+import json
+
+from elise.ingest.stats import (
+    ItemKinds,
+    cached_mastery,
+    max_order,
+    purchases,
+    skill_order,
+    summarize,
+)
 
 ITEMS = {"data": {
     "1101": {"name": "Gustwalker Hatchling", "gold": {"total": 450}, "tags": ["Jungle"]},
@@ -196,3 +205,57 @@ def test_cached_games_can_count_a_division_still_downloading(tmp_path):
     os.utime(tmp_path / "timelines" / "KR_3.json.gz", (2_000, 2_000))
     games = cached_games(tmp_path, 0, tiers={}, indexed_at=1_000, pending="diamond I")
     assert [g["tier"] for g in games] == ["Diamond I"]
+
+
+def player_game(puuid, win=True, core=(3100, 4645, 3157), keystone=8112, tier=None):
+    g = game(win, core=core)
+    me = g["match"]["info"]["participants"][0]
+    me["puuid"] = puuid
+    me["perks"]["styles"][0]["selections"][0]["perk"] = keystone
+    if tier:
+        g["tier"] = tier
+    return g
+
+
+MASTERY = {"secret-a": 2_340_000, "secret-b": 900_000, "secret-c": 5_000_000}
+
+
+def test_top_players_ranked_by_mastery_with_their_usual_build():
+    games = ([player_game("secret-a", tier="Diamond I") for _ in range(3)]
+             + [player_game("secret-a", win=False, keystone=8128, core=(4645, 3100))]
+             + [player_game("secret-b", keystone=8128, core=(3157, 4645, 3100))
+                for _ in range(2)])
+    s = summarize(games, ItemKinds(ITEMS), RUNES, SPELLS, mastery=MASTERY.get,
+                  top_players=10, min_player_games=2)
+    a, b = s["top_players"]
+    assert (a["rank"], a["mastery"], a["tier"], a["games"], a["wins"]) == (1, 2.3, "Diamond I", 4, 3)
+    assert a["keystone"] == {"id": 8112, "name": "Electrocute", "games": 3}
+    assert a["first_item"] == {"id": 3100, "name": "Lich Bane", "games": 3}
+    assert a["core"] == {"ids": [3100, 4645, 3157],
+                         "items": ["Lich Bane", "Shadowflame", "Zhonya's Hourglass"], "games": 3}
+    assert (b["rank"], b["mastery"], b["tier"]) == (2, 0.9, None)
+    assert b["keystone"]["name"] == "Dark Harvest" and b["core"]["ids"] == [3157, 4645, 3100]
+    assert "secret" not in repr(s["top_players"])
+
+
+def test_top_players_skips_players_with_few_games_but_keeps_their_rank():
+    games = [player_game("secret-c")] + [player_game("secret-a") for _ in range(2)]
+    s = summarize(games, ItemKinds(ITEMS), RUNES, SPELLS, mastery=MASTERY.get,
+                  top_players=10, min_player_games=2)
+    assert [p["rank"] for p in s["top_players"]] == [2]
+
+
+def test_top_players_capped_and_empty_without_mastery():
+    games = [player_game(p) for p in ("secret-a", "secret-b", "secret-c")]
+    s = summarize(games, ItemKinds(ITEMS), RUNES, SPELLS, mastery=MASTERY.get,
+                  top_players=2, min_player_games=1)
+    assert [p["rank"] for p in s["top_players"]] == [1, 2]
+    assert summary(games)["top_players"] == []
+
+
+def test_cached_mastery_reads_saved_points(tmp_path):
+    (tmp_path / "mastery" / "60").mkdir(parents=True)
+    (tmp_path / "mastery" / "60" / "secret-a.json").write_text(
+        json.dumps({"championPoints": 1234}))
+    points = cached_mastery(tmp_path, 60)
+    assert points("secret-a") == 1234 and points("secret-x") is None

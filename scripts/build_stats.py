@@ -5,7 +5,7 @@ Usage: uv run python scripts/build_stats.py
 Reads every Elise jungle game saved in .cache/riot/ (from pull_elise_games.py), labelled
 with its tier from the index. Games of a tier still being pulled (not yet in the index)
 are left out until that tier finishes. The output has no player names, PUUIDs
-or match IDs, so it is safe to commit. Never hand-edit the output; re-run this instead.
+or match IDs (top players appear only by mastery rank), so it is safe to commit. Never hand-edit the output; re-run this instead.
 """
 
 import argparse
@@ -20,6 +20,7 @@ from elise.ingest.ddragon import DataDragon
 from elise.ingest.stats import (
     ItemKinds,
     cached_games,
+    cached_mastery,
     ddragon_champion_ids,
     summarize,
     tier_label,
@@ -50,6 +51,7 @@ def main() -> None:
         ItemKinds(dd.data_file(version, "item.json")),
         dd.data_file(version, "runesReforged.json"),
         dd.data_file(version, "summoner.json"),
+        mastery=cached_mastery(riot, dd.champion_keys(version)["Elise"]),
     )
     summary["vs_jungler"] = ddragon_champion_ids(summary["vs_jungler"],
                                                  dd.champion_names(version))

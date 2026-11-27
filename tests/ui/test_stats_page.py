@@ -207,3 +207,28 @@ def test_champion_ability_icon_route_only_serves_known_icons():
     c = yi_app()
     assert c.get("/icons/champ-ability/spell/Nope.png").status_code == 404
     assert c.get("/icons/champ-ability/item/AlphaStrike.png").status_code == 404
+
+
+TOP = [{"rank": 3, "mastery": 2.3, "tier": "Diamond I", "games": 40, "wins": 24,
+        "keystone": {"id": 8128, "name": "Dark Harvest", "games": 38},
+        "first_item": {"id": 3100, "name": "Lich Bane", "games": 30},
+        "core": {"ids": [3100, 4645, 3157],
+                 "items": ["Lich Bane", "Shadowflame", "Zhonya's Hourglass"], "games": 12}},
+       {"rank": 5, "mastery": 1.1, "tier": None, "games": 22, "wins": 10,
+        "keystone": {"id": 8010, "name": "Conqueror", "games": 22},
+        "first_item": None, "core": None}]
+
+
+def test_stats_page_shows_top_players_builds():
+    text = app({**STATS, "top_players": TOP}).get("/stats").text
+    section = text[text.index('id="top-players"'):]
+    assert "How top Elise players build" in text
+    assert "#3" in section and "2.3M" in section and "Diamond I" in section
+    assert "60%" in section and "38/40" in section and "12/40" in section
+    assert 'src="/icons/rune/8128.png"' in section and 'src="/icons/item/4645.png"' in section
+    assert "#5" in section and "Master+" not in section.split("#5")[1].split("</tr>")[0]
+
+
+def test_stats_page_without_top_players_has_no_section():
+    assert 'id="top-players"' not in app({**STATS, "top_players": []}).get("/stats").text
+    assert 'id="top-players"' not in app(STATS).get("/stats").text
