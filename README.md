@@ -1,7 +1,5 @@
 # Elise Jungle Companion
 
-**The #1 Tool for Elise OTPs.**
-
 A personal, local game-prep tool for **Elise jungle** in League of Legends. Enter the
 other 9 champions from champion select (Elise is always your jungler) and get a game plan
 for that matchup. Runs only on your own PC at http://127.0.0.1:8000.

@@ -147,10 +147,10 @@ def test_stat_icon_routes(tmp_path):
 
 
 
-def test_tagline_on_every_page():
+def test_no_tagline():
     c = app()
     for url in ("/", "/stats"):
-        assert "the #1 Tool for Elise OTPs" in c.get(url).text
+        assert "#1 Tool" not in c.get(url).text
 
 
 def test_stats_page_shows_tiers_when_present():

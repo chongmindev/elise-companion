@@ -78,13 +78,12 @@ button { justify-self: start; padding: 8px 16px; border: 1px solid var(--elise-t
 .duel-unfavored { color: var(--enemy); background: color-mix(in srgb, var(--enemy) 12%, transparent); }
 @media (max-width: 560px) { .duel-levels { grid-template-columns: repeat(2, 1fr); } }
 
-/* Top bar: the Elise crimson band with the name, tagline and navigation */
+/* Top bar: the Elise crimson band with the name and navigation */
 .topbar { background: var(--elise); border-bottom: 1px solid color-mix(in srgb, var(--elise) 60%, #000); }
 .topbar-in { max-width: 820px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: baseline;
   justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; }
 .brand { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; color: #fff; }
 .brand b { font-size: 1.15rem; }
-.brand .tagline { color: #f3c4d0; font-size: .9rem; font-style: italic; }
 .nav { display: flex; gap: 16px; font-weight: 600; }
 .nav a { color: #fff; text-decoration: none; opacity: .85; }
 .nav a:hover { opacity: 1; text-decoration: underline; }
