@@ -36,6 +36,11 @@ from elise.ingest.stats import (
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def _and(names: list[str]) -> str:
+    """["a", "b", "c"] -> "a, b and c"."""
+    return ", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else "".join(names)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=90, help="only games from the last N days")
@@ -73,7 +78,7 @@ def main() -> None:
                           for mix in tier_subsets([r["tier"] for r in summary["tiers"]])}
     out = {
         "source": "Riot API (Match-V5): KR solo queue, "
-                  f"{' and '.join(r['tier'] for r in summary['tiers'])} players "
+                  f"{_and([r['tier'] for r in summary['tiers']])} players "
                   "with 20,000+ Elise mastery, Elise played in the jungle, "
                   f"last {args.days} days"
                   + (f" ({tier_label(args.pending)} still downloading)" if args.pending else ""),

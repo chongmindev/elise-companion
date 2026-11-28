@@ -26,7 +26,7 @@ app still works offline after the first run.
 | 2 | Enemy tips (watch out / go for) | ✅ Draft, position-aware, plus 1v1 ratings vs the enemy jungler at levels 1, 2, 3 and 6 (47 junglers) |
 | 3 | Build (items, runes) | ❌ Not started |
 | 4 | Playstyle | ❌ Not started |
-| 5 | High-elo stats from the Riot API | ✅ 8,332 games (Master+ and Diamond I); build summary on the **High-elo stats** page (`/stats`), filterable by tier |
+| 5 | High-elo stats from the Riot API | ✅ 10,468 games (Master+, Diamond I and part of Diamond II); build summary on the **High-elo stats** page (`/stats`), filterable by any mix of tiers |
 | 6 | 잡기술 (tricks) page | 🟡 One trick written; no page yet |
 
 **All tips and ratings are drafts, marked unverified** until tested in game. They come
@@ -57,11 +57,14 @@ the jungle, with their timelines, from the Riot API.
 
 - **Who:** KR players with 20,000+ Elise mastery points who played her in the last 90
   days. Master+ (Challenger, Grandmaster, Master): 1,304 of 11,000 players qualify.
-  Diamond I: 1,774 of 21,938. Diamond II–IV are downloading now.
-- **Downloaded:** 8,332 Elise jungle games from the last 90 days (4,572 wins, 55%),
-  patches 16.17 to 16.23: 3,748 Master+ (finished 2026-11-25) and 4,584 Diamond I
-  (first pass finished 2026-11-26; re-checked for new games on 2026-11-28). The stats
-  page splits them **by tier** and can be filtered to one tier.
+  Diamond I: 1,774 of 21,938. Diamond II: 2,466 of 48,892 (downloading now). Diamond
+  III and IV are on hold.
+- **Downloaded:** 10,468 Elise jungle games from the last 90 days (5,782 wins, 55%),
+  patches 16.17 to 16.23: 3,625 Master+ (finished 2026-11-25), 5,311 Diamond I
+  (finished 2026-11-26; re-checked for new games on 2026-11-28) and 1,532 Diamond II so
+  far (counted 2026-11-28 while still downloading). Master+ is lower than before because
+  its oldest games have aged out of the 90 days. The stats page splits them **by tier**
+  and can be filtered to any mix of tiers.
 - **Disk:** downloads are stored gzipped (about 10x smaller).
 - **Limits:** a development key allows 100 requests every 2 minutes and expires every
   24 hours. The downloader waits for a new key in `.env` when one expires, and every
@@ -75,14 +78,14 @@ Most common picks in those games (`scripts/build_stats.py` writes the full summa
 
 | | Most common | Games | Win rate |
 |---|---|---|---|
-| Keystone | Dark Harvest (then Electrocute, 1,756) | 5,623 | 55% |
-| Spells | Flash + Smite | 8,319 | 55% |
-| Start | Health Potion + Scorchclaw Pup | 4,528 | 55% |
-| First item | Lich Bane (then Stormsurge, 2,322) | 5,375 | 55% |
-| First 3 items | Lich Bane → Shadowflame → Zhonya's Hourglass | 1,184 | 58% |
-| Boots | Sorcerer's Shoes | 7,553 | 55% |
-| Skill max | Q → W → E | 8,053 | 55% |
-| First 3 levels | W → Q → E | 6,728 | 55% |
+| Keystone | Dark Harvest (then Electrocute, 2,167) | 7,106 | 56% |
+| Spells | Flash + Smite | 10,455 | 55% |
+| Start | Health Potion + Scorchclaw Pup | 5,688 | 56% |
+| First item | Lich Bane (then Stormsurge, 3,293) | 6,381 | 55% |
+| First 3 items | Lich Bane → Shadowflame → Zhonya's Hourglass | 1,471 | 59% |
+| Boots | Sorcerer's Shoes | 9,543 | 56% |
+| Skill max | Q → W → E | 10,156 | 55% |
+| First 3 levels | W → Q → E | 8,551 | 56% |
 
 ```sh
 # Put your key in .env first: RIOT_API_KEY=RGAPI-...
