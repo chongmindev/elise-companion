@@ -124,3 +124,16 @@ def test_champion_ability_icon_bad_kind_is_keyerror(tmp_path):
     import pytest
     with pytest.raises(KeyError):
         IconCache(fake([]), tmp_path, version="16.23.1").champion_ability("item", "x")
+
+
+def test_stat_shard_icons_come_from_communitydragon(tmp_path):
+    reqs = []
+
+    def handler(request):
+        reqs.append(str(request.url))
+        return httpx.Response(200, content=b"png")
+
+    icons = IconCache(httpx.Client(transport=httpx.MockTransport(handler)), tmp_path, "16.23.1",
+                      shards={5008: "https://cd.example/statmods/adaptive.png"})
+    assert icons.rune(5008).read_bytes() == b"png"
+    assert reqs == ["https://cd.example/statmods/adaptive.png"]

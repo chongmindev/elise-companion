@@ -10,6 +10,7 @@ from elise.content.loader import load_content
 from elise.content.models import Content, ContentError
 from elise.content.stats import load_stats
 from elise.engine.resolve import UnknownChampion, resolve_champion
+from elise.ingest.cdragon import perks, stat_shards
 from elise.ingest.ddragon import DataDragon, IngestError
 from elise.ingest.descriptions import item_descriptions, rune_descriptions
 from elise.ingest.icons import IconCache, rune_icon_paths, spell_image_names
@@ -86,7 +87,14 @@ def main() -> None:
                 "rune": rune_descriptions(dd.data_file(version, "runesReforged.json"))}
         except (IngestError, KeyError, TypeError, ValueError) as e:
             print(f"Warning: item and rune descriptions unavailable ({e}).", file=sys.stderr)
-    icons = IconCache(client, paths.cache_dir(), version, spells=spells, runes=runes)
+    shards: dict[int, dict[str, str]] = {}
+    try:
+        shards = stat_shards(perks(client, paths.cache_dir()))
+    except (IngestError, KeyError, TypeError, ValueError) as e:
+        print(f"Warning: rune stat shards unavailable ({e}).", file=sys.stderr)
+    descriptions.setdefault("rune", {}).update({i: s["desc"] for i, s in shards.items()})
+    icons = IconCache(client, paths.cache_dir(), version, spells=spells, runes=runes,
+                      shards={i: s["icon"] for i, s in shards.items()})
     stats = load_stats(paths.data_dir() / "stats" / "elise.json")
     app = create_app(content, names, korean_names, icons=icons, stats=stats,
                      abilities=abilities, descriptions=descriptions)

@@ -19,8 +19,8 @@
 </section>
 {%- endmacro %}
 {#- An icon with its name as alt text (screen readers, failed loads) and hover text. -#}
-{% macro ico(kind, key, name) -%}
-<img class="ico ico-{{ kind }}" src="/icons/{{ kind }}/{{ key }}.png" alt="{{ name }}" title="{{ name }}{% set d = describe(kind, key) %}{% if d %}
+{% macro ico(kind, key, name, extra="") -%}
+<img class="ico ico-{{ kind }}{% if extra %} {{ extra }}{% endif %}" src="/icons/{{ kind }}/{{ key }}.png" alt="{{ name }}" title="{{ name }}{% set d = describe(kind, key) %}{% if d %}
 
 {{ d }}{% endif %}" loading="lazy" width="28" height="28">
 {%- endmacro %}
@@ -34,7 +34,7 @@
 <span class="icons">{% for key in order %}{% if not loop.first %}<span class="sep" aria-hidden="true">→</span>{% endif %}{% set icon, name = SKILL.get(key, ("eliser", key)) %}<span class="ab ab-human" role="img" aria-label="{{ key }}: {{ name }}" title="{{ key }}: {{ name }}" style="--icon:url(/icons/ability/{{ icon }}.png)"><b>{{ key }}</b></span>{% endfor %}</span>
 {%- endmacro %}
 {% block content %}
-<h1>High-elo Elise stats</h1>
+<h1>Elise stats</h1>
 {% if tier_names %}
 <details class="tier-filter">
   <summary>Tiers: {{ picked | join(", ") if picked else "All" }}</summary>
@@ -69,7 +69,7 @@
   {% call(r) table("Keystone", stats.keystones, "Keystone") %}{{ ico("rune", r.id, r.name) }}{% endcall %}
   {% call(r) table("Summoner spells", stats.summoner_spells, "Spells") %}{{ icons("spell", r.ids, r.spells) }}{% endcall %}
 </div>
-{% call(r) table("Full rune pages", stats.rune_pages, "Page") %}<span class="rune-page">{{ ico("rune", r.primary_id, r.primary) }}{{ icons("rune", r.rune_ids[:4], r.runes[:4]) }}<span class="gap" aria-hidden="true"></span>{{ ico("rune", r.secondary_id, r.secondary) }}{{ icons("rune", r.rune_ids[4:], r.runes[4:]) }}</span>{% endcall %}
+{% call(r) table("Full rune pages", stats.rune_pages, "Page") %}<span class="rune-page">{{ ico("rune", r.primary_id, r.primary) }}{{ icons("rune", r.rune_ids[:4], r.runes[:4]) }}<span class="gap" aria-hidden="true"></span>{{ ico("rune", r.secondary_id, r.secondary) }}{{ icons("rune", r.rune_ids[4:], r.runes[4:]) }}{% if r.shard_ids %}<span class="gap" aria-hidden="true"></span><span class="icons">{% for k in r.shard_ids %}{{ ico("rune", k, r.shards[loop.index0], "ico-shard") }}{% endfor %}</span>{% endif %}</span>{% endcall %}
 
 <h2>Skills</h2>
 <div class="stat-grid">

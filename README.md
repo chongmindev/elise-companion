@@ -26,7 +26,7 @@ app still works offline after the first run.
 | 2 | Enemy tips (watch out / go for) | ✅ Draft, position-aware, plus 1v1 ratings vs the enemy jungler at levels 1, 2, 3 and 6 (47 junglers) |
 | 3 | Build (items, runes) | ❌ Not started |
 | 4 | Playstyle | ❌ Not started |
-| 5 | High-elo stats from the Riot API | ✅ 10,468 games (Master+, Diamond I and part of Diamond II); build summary on the **High-elo stats** page (`/stats`), filterable by any mix of tiers |
+| 5 | High-elo stats from the Riot API | ✅ 10,475 games (Master+, Diamond I and part of Diamond II); build summary on the **Stats** page (`/stats`), filterable by any mix of tiers |
 | 6 | 잡기술 (tricks) page | 🟡 One trick written; no page yet |
 
 **All tips and ratings are drafts, marked unverified** until tested in game. They come
@@ -44,7 +44,7 @@ from guides, the official wiki and general LoL knowledge (see
   for human form and red for spider form.
 - 1v1 row for the enemy jungler: you win / even / they win at levels 1, 2, 3 and 6, plus
   high-elo Elise's record against that jungler.
-- **High-elo stats** page (http://127.0.0.1:8000/stats): items, runes, spells, skill order,
+- **Stats** page (http://127.0.0.1:8000/stats): items, runes, spells, skill order,
   and results against each enemy jungler, with game counts and win rates.
 - **How top Elise players build** (on the stats page): the 10 highest-mastery players with
   20+ games, each with their usual keystone and first 3 items. Shown by mastery rank only,
@@ -59,9 +59,9 @@ the jungle, with their timelines, from the Riot API.
   days. Master+ (Challenger, Grandmaster, Master): 1,304 of 11,000 players qualify.
   Diamond I: 1,774 of 21,938. Diamond II: 2,466 of 48,892 (downloading now). Diamond
   III and IV are on hold.
-- **Downloaded:** 10,468 Elise jungle games from the last 90 days (5,782 wins, 55%),
+- **Downloaded:** 10,475 Elise jungle games from the last 90 days (5,785 wins, 55%),
   patches 16.17 to 16.23: 3,625 Master+ (finished 2026-11-25), 5,311 Diamond I
-  (finished 2026-11-26; re-checked for new games on 2026-11-28) and 1,532 Diamond II so
+  (finished 2026-11-26; re-checked for new games on 2026-11-28) and 1,539 Diamond II so
   far (counted 2026-11-28 while still downloading). Master+ is lower than before because
   its oldest games have aged out of the 90 days. The stats page splits them **by tier**
   and can be filtered to any mix of tiers.
@@ -78,14 +78,14 @@ Most common picks in those games (`scripts/build_stats.py` writes the full summa
 
 | | Most common | Games | Win rate |
 |---|---|---|---|
-| Keystone | Dark Harvest (then Electrocute, 2,167) | 7,106 | 56% |
-| Spells | Flash + Smite | 10,455 | 55% |
-| Start | Health Potion + Scorchclaw Pup | 5,688 | 56% |
-| First item | Lich Bane (then Stormsurge, 3,293) | 6,381 | 55% |
-| First 3 items | Lich Bane → Shadowflame → Zhonya's Hourglass | 1,471 | 59% |
-| Boots | Sorcerer's Shoes | 9,543 | 56% |
-| Skill max | Q → W → E | 10,156 | 55% |
-| First 3 levels | W → Q → E | 8,551 | 56% |
+| Keystone | Dark Harvest (then Electrocute, 2,168) | 7,110 | 56% |
+| Spells | Flash + Smite | 10,462 | 55% |
+| Start | Health Potion + Scorchclaw Pup | 5,690 | 56% |
+| First item | Lich Bane (then Stormsurge, 3,293) | 6,388 | 55% |
+| First 3 items | Lich Bane → Shadowflame → Zhonya's Hourglass | 1,472 | 59% |
+| Boots | Sorcerer's Shoes | 9,549 | 56% |
+| Skill max | Q → W → E | 10,163 | 55% |
+| First 3 levels | W → Q → E | 8,556 | 56% |
 
 ```sh
 # Put your key in .env first: RIOT_API_KEY=RGAPI-...

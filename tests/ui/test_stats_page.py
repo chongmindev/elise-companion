@@ -296,3 +296,23 @@ def test_item_and_rune_icons_show_their_in_game_description_on_hover():
     assert 'title="Dark Harvest\n\nHarvest souls."' in text
     assert 'alt="Lich Bane"' in text
     assert 'title="Flash"' in text  # no description: just the name
+
+
+def test_stats_page_is_just_called_stats():
+    c = app()
+    for url in ("/", "/stats", "/vs/MasterYi"):
+        text = c.get(url).text
+        assert "High-elo stats" not in text and "High-elo Elise stats" not in text
+    assert '<a href="/stats">Stats</a>' in c.get("/").text
+    assert "<h1>Elise stats</h1>" in c.get("/stats").text
+    assert "← Stats</a>" in c.get("/vs/MasterYi").text
+
+
+def test_rune_pages_show_stat_shards():
+    stats = {**STATS, "rune_pages": [{**STATS["rune_pages"][0], "shard_ids": [5008, 5008, 5011],
+                                      "shards": ["Adaptive Force", "Adaptive Force", "Health"]}]}
+    text = app(stats).get("/stats").text
+    row = text[text.index("Full rune pages"):]
+    row = row[:row.index("</table>")]
+    assert row.count('src="/icons/rune/5008.png"') == 2 and 'alt="Health"' in row
+    assert 'class="ico ico-rune ico-shard"' in row

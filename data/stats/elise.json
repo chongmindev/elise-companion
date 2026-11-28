@@ -1,8 +1,8 @@
 {
   "source": "Riot API (Match-V5): KR solo queue, Master+, Diamond I and Diamond II players with 20,000+ Elise mastery, Elise played in the jungle, last 90 days (Diamond II still downloading)",
   "names_from_ddragon": "16.23.1",
-  "games": 10468,
-  "wins": 5782,
+  "games": 10475,
+  "wins": 5785,
   "patches": [
     {
       "patch": "16.17",
@@ -16,13 +16,13 @@
     },
     {
       "patch": "16.19",
-      "games": 1241,
-      "wins": 685
+      "games": 1243,
+      "wins": 686
     },
     {
       "patch": "16.20",
-      "games": 1897,
-      "wins": 1047
+      "games": 1900,
+      "wins": 1049
     },
     {
       "patch": "16.21",
@@ -31,12 +31,12 @@
     },
     {
       "patch": "16.22",
-      "games": 2330,
+      "games": 2331,
       "wins": 1273
     },
     {
       "patch": "16.23",
-      "games": 2100,
+      "games": 2101,
       "wins": 1157
     }
   ],
@@ -53,28 +53,28 @@
     },
     {
       "tier": "Diamond II",
-      "games": 1532,
-      "wins": 853
+      "games": 1539,
+      "wins": 856
     }
   ],
   "keystones": [
     {
       "id": 8128,
       "name": "Dark Harvest",
-      "games": 7106,
-      "wins": 3945
+      "games": 7110,
+      "wins": 3947
     },
     {
       "id": 8112,
       "name": "Electrocute",
-      "games": 2167,
+      "games": 2168,
       "wins": 1196
     },
     {
       "id": 8005,
       "name": "Press the Attack",
-      "games": 675,
-      "wins": 361
+      "games": 677,
+      "wins": 362
     },
     {
       "id": 8230,
@@ -141,8 +141,18 @@
         8014,
         9111
       ],
-      "games": 2023,
-      "wins": 1121
+      "shards": [
+        "Attack Speed",
+        "Adaptive Force",
+        "Health Scaling"
+      ],
+      "shard_ids": [
+        5005,
+        5008,
+        5001
+      ],
+      "games": 1918,
+      "wins": 1067
     },
     {
       "primary": "Domination",
@@ -165,8 +175,86 @@
         9111,
         8014
       ],
-      "games": 1408,
-      "wins": 819
+      "shards": [
+        "Attack Speed",
+        "Adaptive Force",
+        "Health"
+      ],
+      "shard_ids": [
+        5005,
+        5008,
+        5011
+      ],
+      "games": 856,
+      "wins": 512
+    },
+    {
+      "primary": "Domination",
+      "primary_id": 8100,
+      "secondary": "Precision",
+      "secondary_id": 8000,
+      "runes": [
+        "Dark Harvest",
+        "Sudden Impact",
+        "Sixth Sense",
+        "Treasure Hunter",
+        "Triumph",
+        "Coup de Grace"
+      ],
+      "rune_ids": [
+        8128,
+        8143,
+        8137,
+        8135,
+        9111,
+        8014
+      ],
+      "shards": [
+        "Attack Speed",
+        "Adaptive Force",
+        "Health Scaling"
+      ],
+      "shard_ids": [
+        5005,
+        5008,
+        5001
+      ],
+      "games": 475,
+      "wins": 261
+    },
+    {
+      "primary": "Domination",
+      "primary_id": 8100,
+      "secondary": "Precision",
+      "secondary_id": 8000,
+      "runes": [
+        "Dark Harvest",
+        "Cheap Shot",
+        "Grisly Mementos",
+        "Relentless Hunter",
+        "Triumph",
+        "Coup de Grace"
+      ],
+      "rune_ids": [
+        8128,
+        8126,
+        8140,
+        8105,
+        9111,
+        8014
+      ],
+      "shards": [
+        "Attack Speed",
+        "Adaptive Force",
+        "Health Scaling"
+      ],
+      "shard_ids": [
+        5005,
+        5008,
+        5001
+      ],
+      "games": 418,
+      "wins": 226
     },
     {
       "primary": "Domination",
@@ -189,8 +277,86 @@
         9111,
         8014
       ],
-      "games": 968,
-      "wins": 537
+      "shards": [
+        "Attack Speed",
+        "Adaptive Force",
+        "Health"
+      ],
+      "shard_ids": [
+        5005,
+        5008,
+        5011
+      ],
+      "games": 416,
+      "wins": 225
+    },
+    {
+      "primary": "Domination",
+      "primary_id": 8100,
+      "secondary": "Sorcery",
+      "secondary_id": 8200,
+      "runes": [
+        "Dark Harvest",
+        "Cheap Shot",
+        "Grisly Mementos",
+        "Relentless Hunter",
+        "Nimbus Cloak",
+        "Waterwalking"
+      ],
+      "rune_ids": [
+        8128,
+        8126,
+        8140,
+        8105,
+        8275,
+        8232
+      ],
+      "shards": [
+        "Attack Speed",
+        "Adaptive Force",
+        "Health Scaling"
+      ],
+      "shard_ids": [
+        5005,
+        5008,
+        5001
+      ],
+      "games": 377,
+      "wins": 189
+    },
+    {
+      "primary": "Domination",
+      "primary_id": 8100,
+      "secondary": "Precision",
+      "secondary_id": 8000,
+      "runes": [
+        "Dark Harvest",
+        "Sudden Impact",
+        "Sixth Sense",
+        "Relentless Hunter",
+        "Triumph",
+        "Coup de Grace"
+      ],
+      "rune_ids": [
+        8128,
+        8143,
+        8137,
+        8105,
+        9111,
+        8014
+      ],
+      "shards": [
+        "Attack Speed",
+        "Adaptive Force",
+        "Health"
+      ],
+      "shard_ids": [
+        5005,
+        5008,
+        5011
+      ],
+      "games": 324,
+      "wins": 188
     },
     {
       "primary": "Domination",
@@ -213,104 +379,18 @@
         8014,
         9111
       ],
-      "games": 548,
-      "wins": 312
-    },
-    {
-      "primary": "Domination",
-      "primary_id": 8100,
-      "secondary": "Precision",
-      "secondary_id": 8000,
-      "runes": [
-        "Dark Harvest",
-        "Cheap Shot",
-        "Grisly Mementos",
-        "Relentless Hunter",
-        "Triumph",
-        "Coup de Grace"
+      "shards": [
+        "Attack Speed",
+        "Adaptive Force",
+        "Health"
       ],
-      "rune_ids": [
-        8128,
-        8126,
-        8140,
-        8105,
-        9111,
-        8014
+      "shard_ids": [
+        5005,
+        5008,
+        5011
       ],
-      "games": 442,
-      "wins": 239
-    },
-    {
-      "primary": "Domination",
-      "primary_id": 8100,
-      "secondary": "Precision",
-      "secondary_id": 8000,
-      "runes": [
-        "Dark Harvest",
-        "Sudden Impact",
-        "Sixth Sense",
-        "Relentless Hunter",
-        "Triumph",
-        "Coup de Grace"
-      ],
-      "rune_ids": [
-        8128,
-        8143,
-        8137,
-        8105,
-        9111,
-        8014
-      ],
-      "games": 389,
-      "wins": 215
-    },
-    {
-      "primary": "Domination",
-      "primary_id": 8100,
-      "secondary": "Sorcery",
-      "secondary_id": 8200,
-      "runes": [
-        "Dark Harvest",
-        "Cheap Shot",
-        "Grisly Mementos",
-        "Relentless Hunter",
-        "Nimbus Cloak",
-        "Waterwalking"
-      ],
-      "rune_ids": [
-        8128,
-        8126,
-        8140,
-        8105,
-        8275,
-        8232
-      ],
-      "games": 389,
-      "wins": 195
-    },
-    {
-      "primary": "Domination",
-      "primary_id": 8100,
-      "secondary": "Precision",
-      "secondary_id": 8000,
-      "runes": [
-        "Dark Harvest",
-        "Sudden Impact",
-        "Grisly Mementos",
-        "Relentless Hunter",
-        "Coup de Grace",
-        "Triumph"
-      ],
-      "rune_ids": [
-        8128,
-        8143,
-        8140,
-        8105,
-        8014,
-        9111
-      ],
-      "games": 279,
-      "wins": 159
+      "games": 268,
+      "wins": 146
     },
     {
       "primary": "Domination",
@@ -333,8 +413,18 @@
         8275,
         8232
       ],
-      "games": 264,
-      "wins": 128
+      "shards": [
+        "Attack Speed",
+        "Adaptive Force",
+        "Health Scaling"
+      ],
+      "shard_ids": [
+        5005,
+        5008,
+        5001
+      ],
+      "games": 255,
+      "wins": 122
     },
     {
       "primary": "Domination",
@@ -345,7 +435,7 @@
         "Dark Harvest",
         "Sudden Impact",
         "Sixth Sense",
-        "Relentless Hunter",
+        "Treasure Hunter",
         "Coup de Grace",
         "Triumph"
       ],
@@ -353,12 +443,22 @@
         8128,
         8143,
         8137,
-        8105,
+        8135,
         8014,
         9111
       ],
-      "games": 159,
-      "wins": 91
+      "shards": [
+        "Attack Speed",
+        "Adaptive Force",
+        "Health Scaling"
+      ],
+      "shard_ids": [
+        5005,
+        5008,
+        5001
+      ],
+      "games": 252,
+      "wins": 152
     }
   ],
   "summoner_spells": [
@@ -371,8 +471,8 @@
         4,
         11
       ],
-      "games": 10455,
-      "wins": 5778
+      "games": 10462,
+      "wins": 5781
     },
     {
       "spells": [
@@ -433,8 +533,8 @@
         2003,
         1101
       ],
-      "games": 5688,
-      "wins": 3172
+      "games": 5690,
+      "wins": 3174
     },
     {
       "items": [
@@ -443,7 +543,7 @@
       "ids": [
         1101
       ],
-      "games": 2412,
+      "games": 2414,
       "wins": 1330
     },
     {
@@ -455,7 +555,7 @@
         1102,
         2003
       ],
-      "games": 1871,
+      "games": 1873,
       "wins": 1012
     },
     {
@@ -465,8 +565,8 @@
       "ids": [
         1102
       ],
-      "games": 440,
-      "wins": 247
+      "games": 441,
+      "wins": 248
     },
     {
       "items": [
@@ -547,8 +647,8 @@
     {
       "id": 3100,
       "name": "Lich Bane",
-      "games": 6381,
-      "wins": 3528
+      "games": 6388,
+      "wins": 3531
     },
     {
       "id": 4646,
@@ -617,7 +717,7 @@
         4645,
         3157
       ],
-      "games": 1471,
+      "games": 1472,
       "wins": 862
     },
     {
@@ -645,7 +745,7 @@
         4645,
         3135
       ],
-      "games": 638,
+      "games": 639,
       "wins": 399
     },
     {
@@ -701,8 +801,8 @@
         3157,
         4645
       ],
-      "games": 116,
-      "wins": 70
+      "games": 117,
+      "wins": 71
     },
     {
       "items": [
@@ -751,8 +851,8 @@
     {
       "id": 3020,
       "name": "Sorcerer's Shoes",
-      "games": 9543,
-      "wins": 5324
+      "games": 9549,
+      "wins": 5327
     },
     {
       "id": 3111,
@@ -794,8 +894,8 @@
   "skill_max": [
     {
       "order": "QWE",
-      "games": 10156,
-      "wins": 5596
+      "games": 10163,
+      "wins": 5599
     },
     {
       "order": "QEW",
@@ -821,12 +921,12 @@
   "first_three_skills": [
     {
       "order": "WQE",
-      "games": 8551,
-      "wins": 4747
+      "games": 8556,
+      "wins": 4750
     },
     {
       "order": "QWE",
-      "games": 1170,
+      "games": 1172,
       "wins": 633
     },
     {
@@ -873,7 +973,7 @@
   "vs_jungler": [
     {
       "champion": "LeeSin",
-      "games": 1559,
+      "games": 1560,
       "wins": 890
     },
     {
@@ -883,7 +983,7 @@
     },
     {
       "champion": "Nidalee",
-      "games": 545,
+      "games": 546,
       "wins": 284
     },
     {
@@ -938,8 +1038,8 @@
     },
     {
       "champion": "MasterYi",
-      "games": 229,
-      "wins": 135
+      "games": 230,
+      "wins": 136
     },
     {
       "champion": "MonkeyKing",
@@ -948,7 +1048,7 @@
     },
     {
       "champion": "Taliyah",
-      "games": 217,
+      "games": 218,
       "wins": 118
     },
     {
@@ -968,7 +1068,7 @@
     },
     {
       "champion": "Ekko",
-      "games": 194,
+      "games": 195,
       "wins": 105
     },
     {
@@ -978,8 +1078,8 @@
     },
     {
       "champion": "Kayn",
-      "games": 165,
-      "wins": 94
+      "games": 166,
+      "wins": 95
     },
     {
       "champion": "Zyra",
@@ -1038,8 +1138,8 @@
     },
     {
       "champion": "Nunu",
-      "games": 94,
-      "wins": 48
+      "games": 95,
+      "wins": 49
     },
     {
       "champion": "Fiddlesticks",
@@ -1729,32 +1829,18 @@
             9111,
             8014
           ],
-          "games": 803,
-          "wins": 471
-        },
-        {
-          "primary": "Domination",
-          "primary_id": 8100,
-          "secondary": "Precision",
-          "secondary_id": 8000,
-          "runes": [
-            "Electrocute",
-            "Sudden Impact",
-            "Sixth Sense",
-            "Treasure Hunter",
-            "Triumph",
-            "Coup de Grace"
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health"
           ],
-          "rune_ids": [
-            8112,
-            8143,
-            8137,
-            8135,
-            9111,
-            8014
+          "shard_ids": [
+            5005,
+            5008,
+            5011
           ],
-          "games": 518,
-          "wins": 293
+          "games": 555,
+          "wins": 335
         },
         {
           "primary": "Domination",
@@ -1777,8 +1863,18 @@
             8014,
             9111
           ],
-          "games": 367,
-          "wins": 206
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5001
+          ],
+          "games": 334,
+          "wins": 190
         },
         {
           "primary": "Domination",
@@ -1790,19 +1886,29 @@
             "Sudden Impact",
             "Sixth Sense",
             "Treasure Hunter",
-            "Coup de Grace",
-            "Triumph"
+            "Triumph",
+            "Coup de Grace"
           ],
           "rune_ids": [
             8128,
             8143,
             8137,
             8135,
-            8014,
-            9111
+            9111,
+            8014
           ],
-          "games": 196,
-          "wins": 110
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5001
+          ],
+          "games": 209,
+          "wins": 113
         },
         {
           "primary": "Domination",
@@ -1810,23 +1916,101 @@
           "secondary": "Precision",
           "secondary_id": 8000,
           "runes": [
-            "Dark Harvest",
+            "Electrocute",
             "Sudden Impact",
-            "Grisly Mementos",
-            "Relentless Hunter",
-            "Coup de Grace",
-            "Triumph"
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Triumph",
+            "Coup de Grace"
           ],
           "rune_ids": [
-            8128,
+            8112,
             8143,
-            8140,
-            8105,
-            8014,
-            9111
+            8137,
+            8135,
+            9111,
+            8014
           ],
-          "games": 149,
-          "wins": 81
+          "shards": [
+            "Adaptive Force",
+            "Adaptive Force",
+            "Health"
+          ],
+          "shard_ids": [
+            5008,
+            5008,
+            5011
+          ],
+          "games": 198,
+          "wins": 120
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Electrocute",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Triumph",
+            "Coup de Grace"
+          ],
+          "rune_ids": [
+            8112,
+            8143,
+            8137,
+            8135,
+            9111,
+            8014
+          ],
+          "shards": [
+            "Adaptive Force",
+            "Health Scaling",
+            "Health Scaling"
+          ],
+          "shard_ids": [
+            5008,
+            5001,
+            5001
+          ],
+          "games": 155,
+          "wins": 87
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Electrocute",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Triumph",
+            "Coup de Grace"
+          ],
+          "rune_ids": [
+            8112,
+            8143,
+            8137,
+            8135,
+            9111,
+            8014
+          ],
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5011
+          ],
+          "games": 120,
+          "wins": 58
         },
         {
           "primary": "Domination",
@@ -1849,8 +2033,86 @@
             9111,
             8014
           ],
-          "games": 133,
-          "wins": 70
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5011
+          ],
+          "games": 110,
+          "wins": 64
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Dark Harvest",
+            "Sudden Impact",
+            "Grisly Mementos",
+            "Relentless Hunter",
+            "Coup de Grace",
+            "Triumph"
+          ],
+          "rune_ids": [
+            8128,
+            8143,
+            8140,
+            8105,
+            8014,
+            9111
+          ],
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5001
+          ],
+          "games": 105,
+          "wins": 55
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Dark Harvest",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Coup de Grace",
+            "Triumph"
+          ],
+          "rune_ids": [
+            8128,
+            8143,
+            8137,
+            8135,
+            8014,
+            9111
+          ],
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5011
+          ],
+          "games": 102,
+          "wins": 50
         },
         {
           "primary": "Domination",
@@ -1873,80 +2135,18 @@
             9111,
             8014
           ],
-          "games": 100,
-          "wins": 60
-        },
-        {
-          "primary": "Sorcery",
-          "primary_id": 8200,
-          "secondary": "Precision",
-          "secondary_id": 8000,
-          "runes": [
-            "Stormraider's Surge",
-            "Nimbus Cloak",
-            "Transcendence",
-            "Waterwalking",
-            "Legend: Alacrity",
-            "Cut Down"
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health"
           ],
-          "rune_ids": [
-            8230,
-            8275,
-            8210,
-            8232,
-            9104,
-            8017
+          "shard_ids": [
+            5005,
+            5008,
+            5011
           ],
-          "games": 91,
-          "wins": 46
-        },
-        {
-          "primary": "Domination",
-          "primary_id": 8100,
-          "secondary": "Precision",
-          "secondary_id": 8000,
-          "runes": [
-            "Dark Harvest",
-            "Sudden Impact",
-            "Grisly Mementos",
-            "Relentless Hunter",
-            "Legend: Alacrity",
-            "Last Stand"
-          ],
-          "rune_ids": [
-            8128,
-            8143,
-            8140,
-            8105,
-            9104,
-            8299
-          ],
-          "games": 72,
-          "wins": 39
-        },
-        {
-          "primary": "Domination",
-          "primary_id": 8100,
-          "secondary": "Precision",
-          "secondary_id": 8000,
-          "runes": [
-            "Dark Harvest",
-            "Sudden Impact",
-            "Sixth Sense",
-            "Relentless Hunter",
-            "Coup de Grace",
-            "Triumph"
-          ],
-          "rune_ids": [
-            8128,
-            8143,
-            8137,
-            8105,
-            8014,
-            9111
-          ],
-          "games": 69,
-          "wins": 37
+          "games": 96,
+          "wins": 57
         }
       ],
       "summoner_spells": [
@@ -3214,32 +3414,18 @@
             8014,
             9111
           ],
-          "games": 1233,
-          "wins": 676
-        },
-        {
-          "primary": "Domination",
-          "primary_id": 8100,
-          "secondary": "Precision",
-          "secondary_id": 8000,
-          "runes": [
-            "Dark Harvest",
-            "Sudden Impact",
-            "Sixth Sense",
-            "Treasure Hunter",
-            "Triumph",
-            "Coup de Grace"
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
           ],
-          "rune_ids": [
-            8128,
-            8143,
-            8137,
-            8135,
-            9111,
-            8014
+          "shard_ids": [
+            5005,
+            5008,
+            5001
           ],
-          "games": 571,
-          "wins": 331
+          "games": 1167,
+          "wins": 643
         },
         {
           "primary": "Domination",
@@ -3262,32 +3448,18 @@
             9111,
             8014
           ],
-          "games": 323,
-          "wins": 180
-        },
-        {
-          "primary": "Domination",
-          "primary_id": 8100,
-          "secondary": "Precision",
-          "secondary_id": 8000,
-          "runes": [
-            "Electrocute",
-            "Sudden Impact",
-            "Sixth Sense",
-            "Treasure Hunter",
-            "Triumph",
-            "Coup de Grace"
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
           ],
-          "rune_ids": [
-            8112,
-            8143,
-            8137,
-            8135,
-            9111,
-            8014
+          "shard_ids": [
+            5005,
+            5008,
+            5001
           ],
           "games": 309,
-          "wins": 163
+          "wins": 173
         },
         {
           "primary": "Domination",
@@ -3310,8 +3482,18 @@
             8275,
             8232
           ],
-          "games": 299,
-          "wins": 150
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5001
+          ],
+          "games": 295,
+          "wins": 149
         },
         {
           "primary": "Domination",
@@ -3323,19 +3505,97 @@
             "Sudden Impact",
             "Sixth Sense",
             "Treasure Hunter",
-            "Coup de Grace",
-            "Triumph"
+            "Triumph",
+            "Coup de Grace"
           ],
           "rune_ids": [
             8128,
             8143,
             8137,
             8135,
-            8014,
-            9111
+            9111,
+            8014
           ],
-          "games": 290,
-          "wins": 168
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5011
+          ],
+          "games": 281,
+          "wins": 164
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Dark Harvest",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Triumph",
+            "Coup de Grace"
+          ],
+          "rune_ids": [
+            8128,
+            8143,
+            8137,
+            8135,
+            9111,
+            8014
+          ],
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5001
+          ],
+          "games": 255,
+          "wins": 144
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Electrocute",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Triumph",
+            "Coup de Grace"
+          ],
+          "rune_ids": [
+            8112,
+            8143,
+            8137,
+            8135,
+            9111,
+            8014
+          ],
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5011
+          ],
+          "games": 192,
+          "wins": 104
         },
         {
           "primary": "Domination",
@@ -3358,8 +3618,86 @@
             8275,
             8232
           ],
-          "games": 194,
-          "wins": 94
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5001
+          ],
+          "games": 190,
+          "wins": 91
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Dark Harvest",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Coup de Grace",
+            "Triumph"
+          ],
+          "rune_ids": [
+            8128,
+            8143,
+            8137,
+            8135,
+            8014,
+            9111
+          ],
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5011
+          ],
+          "games": 151,
+          "wins": 90
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Dark Harvest",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Coup de Grace",
+            "Triumph"
+          ],
+          "rune_ids": [
+            8128,
+            8143,
+            8137,
+            8135,
+            8014,
+            9111
+          ],
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5001
+          ],
+          "games": 121,
+          "wins": 70
         },
         {
           "primary": "Domination",
@@ -3382,56 +3720,18 @@
             9111,
             8014
           ],
-          "games": 140,
-          "wins": 80
-        },
-        {
-          "primary": "Precision",
-          "primary_id": 8000,
-          "secondary": "Domination",
-          "secondary_id": 8100,
-          "runes": [
-            "Press the Attack",
-            "Triumph",
-            "Legend: Alacrity",
-            "Coup de Grace",
-            "Relentless Hunter",
-            "Sixth Sense"
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health"
           ],
-          "rune_ids": [
-            8005,
-            9111,
-            9104,
-            8014,
-            8105,
-            8137
+          "shard_ids": [
+            5005,
+            5008,
+            5011
           ],
-          "games": 112,
-          "wins": 64
-        },
-        {
-          "primary": "Domination",
-          "primary_id": 8100,
-          "secondary": "Precision",
-          "secondary_id": 8000,
-          "runes": [
-            "Dark Harvest",
-            "Sudden Impact",
-            "Grisly Mementos",
-            "Relentless Hunter",
-            "Coup de Grace",
-            "Triumph"
-          ],
-          "rune_ids": [
-            8128,
-            8143,
-            8140,
-            8105,
-            8014,
-            9111
-          ],
-          "games": 99,
-          "wins": 61
+          "games": 109,
+          "wins": 66
         }
       ],
       "summoner_spells": [
@@ -4622,8 +4922,8 @@
       ]
     },
     "Diamond II": {
-      "games": 1532,
-      "wins": 853,
+      "games": 1539,
+      "wins": 856,
       "patches": [
         {
           "patch": "16.17",
@@ -4637,13 +4937,13 @@
         },
         {
           "patch": "16.19",
-          "games": 194,
-          "wins": 118
+          "games": 196,
+          "wins": 119
         },
         {
           "patch": "16.20",
-          "games": 221,
-          "wins": 117
+          "games": 224,
+          "wins": 119
         },
         {
           "patch": "16.21",
@@ -4652,33 +4952,33 @@
         },
         {
           "patch": "16.22",
-          "games": 331,
+          "games": 332,
           "wins": 188
         },
         {
           "patch": "16.23",
-          "games": 314,
+          "games": 315,
           "wins": 175
         }
       ],
       "tiers": [
         {
           "tier": "Diamond II",
-          "games": 1532,
-          "wins": 853
+          "games": 1539,
+          "wins": 856
         }
       ],
       "keystones": [
         {
           "id": 8128,
           "name": "Dark Harvest",
-          "games": 1038,
-          "wins": 567
+          "games": 1042,
+          "wins": 569
         },
         {
           "id": 8112,
           "name": "Electrocute",
-          "games": 294,
+          "games": 295,
           "wins": 176
         },
         {
@@ -4690,8 +4990,8 @@
         {
           "id": 8005,
           "name": "Press the Attack",
-          "games": 93,
-          "wins": 50
+          "games": 95,
+          "wins": 51
         },
         {
           "id": 8008,
@@ -4734,32 +5034,18 @@
             8014,
             9111
           ],
-          "games": 423,
-          "wins": 239
-        },
-        {
-          "primary": "Domination",
-          "primary_id": 8100,
-          "secondary": "Precision",
-          "secondary_id": 8000,
-          "runes": [
-            "Electrocute",
-            "Sudden Impact",
-            "Sixth Sense",
-            "Treasure Hunter",
-            "Triumph",
-            "Coup de Grace"
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
           ],
-          "rune_ids": [
-            8112,
-            8143,
-            8137,
-            8135,
-            9111,
-            8014
+          "shard_ids": [
+            5005,
+            5008,
+            5001
           ],
-          "games": 141,
-          "wins": 81
+          "games": 417,
+          "wins": 234
         },
         {
           "primary": "Domination",
@@ -4782,8 +5068,52 @@
             9111,
             8014
           ],
-          "games": 116,
-          "wins": 65
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5011
+          ],
+          "games": 105,
+          "wins": 58
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Electrocute",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Triumph",
+            "Coup de Grace"
+          ],
+          "rune_ids": [
+            8112,
+            8143,
+            8137,
+            8135,
+            9111,
+            8014
+          ],
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5011
+          ],
+          "games": 104,
+          "wins": 63
         },
         {
           "primary": "Sorcery",
@@ -4806,8 +5136,18 @@
             9104,
             8017
           ],
-          "games": 72,
-          "wins": 43
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5011
+          ],
+          "games": 70,
+          "wins": 41
         },
         {
           "primary": "Domination",
@@ -4830,8 +5170,18 @@
             9111,
             8014
           ],
-          "games": 71,
-          "wins": 34
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5001
+          ],
+          "games": 66,
+          "wins": 31
         },
         {
           "primary": "Domination",
@@ -4854,32 +5204,18 @@
             8014,
             9111
           ],
-          "games": 62,
-          "wins": 34
-        },
-        {
-          "primary": "Domination",
-          "primary_id": 8100,
-          "secondary": "Precision",
-          "secondary_id": 8000,
-          "runes": [
-            "Dark Harvest",
-            "Sudden Impact",
-            "Grisly Mementos",
-            "Treasure Hunter",
-            "Triumph",
-            "Coup de Grace"
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
           ],
-          "rune_ids": [
-            8128,
-            8143,
-            8140,
-            8135,
-            9111,
-            8014
+          "shard_ids": [
+            5005,
+            5008,
+            5001
           ],
-          "games": 49,
-          "wins": 32
+          "games": 47,
+          "wins": 29
         },
         {
           "primary": "Domination",
@@ -4902,8 +5238,18 @@
             8275,
             8232
           ],
-          "games": 43,
-          "wins": 22
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5001
+          ],
+          "games": 40,
+          "wins": 20
         },
         {
           "primary": "Domination",
@@ -4911,23 +5257,33 @@
           "secondary": "Precision",
           "secondary_id": 8000,
           "runes": [
-            "Electrocute",
+            "Dark Harvest",
             "Sudden Impact",
-            "Sixth Sense",
-            "Relentless Hunter",
+            "Grisly Mementos",
+            "Treasure Hunter",
             "Triumph",
             "Coup de Grace"
           ],
           "rune_ids": [
-            8112,
+            8128,
             8143,
-            8137,
-            8105,
+            8140,
+            8135,
             9111,
             8014
           ],
-          "games": 42,
-          "wins": 27
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5001
+          ],
+          "games": 30,
+          "wins": 20
         },
         {
           "primary": "Domination",
@@ -4950,8 +5306,52 @@
             9111,
             8014
           ],
-          "games": 35,
-          "wins": 17
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5001
+          ],
+          "games": 27,
+          "wins": 13
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Electrocute",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Relentless Hunter",
+            "Triumph",
+            "Coup de Grace"
+          ],
+          "rune_ids": [
+            8112,
+            8143,
+            8137,
+            8105,
+            9111,
+            8014
+          ],
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5011
+          ],
+          "games": 26,
+          "wins": 15
         }
       ],
       "summoner_spells": [
@@ -4964,8 +5364,8 @@
             4,
             11
           ],
-          "games": 1532,
-          "wins": 853
+          "games": 1539,
+          "wins": 856
         }
       ],
       "starting_items": [
@@ -4978,8 +5378,8 @@
             2003,
             1101
           ],
-          "games": 934,
-          "wins": 524
+          "games": 936,
+          "wins": 526
         },
         {
           "items": [
@@ -4988,7 +5388,7 @@
           "ids": [
             1101
           ],
-          "games": 388,
+          "games": 390,
           "wins": 208
         },
         {
@@ -5000,7 +5400,7 @@
             1102,
             2003
           ],
-          "games": 141,
+          "games": 143,
           "wins": 80
         },
         {
@@ -5010,8 +5410,8 @@
           "ids": [
             1102
           ],
-          "games": 63,
-          "wins": 37
+          "games": 64,
+          "wins": 38
         },
         {
           "items": [
@@ -5046,8 +5446,8 @@
         {
           "id": 3100,
           "name": "Lich Bane",
-          "games": 659,
-          "wins": 371
+          "games": 666,
+          "wins": 374
         },
         {
           "id": 6653,
@@ -5112,7 +5512,7 @@
             4645,
             3157
           ],
-          "games": 185,
+          "games": 186,
           "wins": 109
         },
         {
@@ -5140,7 +5540,7 @@
             4645,
             3135
           ],
-          "games": 37,
+          "games": 38,
           "wins": 26
         },
         {
@@ -5187,6 +5587,20 @@
         },
         {
           "items": [
+            "Lich Bane",
+            "Zhonya's Hourglass",
+            "Shadowflame"
+          ],
+          "ids": [
+            3100,
+            3157,
+            4645
+          ],
+          "games": 15,
+          "wins": 10
+        },
+        {
+          "items": [
             "Stormsurge",
             "Rabadon's Deathcap",
             "Shadowflame"
@@ -5198,20 +5612,6 @@
           ],
           "games": 15,
           "wins": 10
-        },
-        {
-          "items": [
-            "Lich Bane",
-            "Zhonya's Hourglass",
-            "Shadowflame"
-          ],
-          "ids": [
-            3100,
-            3157,
-            4645
-          ],
-          "games": 14,
-          "wins": 9
         },
         {
           "items": [
@@ -5232,8 +5632,8 @@
         {
           "id": 3020,
           "name": "Sorcerer's Shoes",
-          "games": 1425,
-          "wins": 800
+          "games": 1431,
+          "wins": 803
         },
         {
           "id": 3111,
@@ -5263,8 +5663,8 @@
       "skill_max": [
         {
           "order": "QWE",
-          "games": 1505,
-          "wins": 831
+          "games": 1512,
+          "wins": 834
         },
         {
           "order": "WQE",
@@ -5280,12 +5680,12 @@
       "first_three_skills": [
         {
           "order": "WQE",
-          "games": 1301,
-          "wins": 730
+          "games": 1306,
+          "wins": 733
         },
         {
           "order": "QWE",
-          "games": 125,
+          "games": 127,
           "wins": 61
         },
         {
@@ -5322,7 +5722,7 @@
       "vs_jungler": [
         {
           "champion": "LeeSin",
-          "games": 214,
+          "games": 215,
           "wins": 128
         },
         {
@@ -5346,14 +5746,14 @@
           "wins": 30
         },
         {
+          "champion": "Nidalee",
+          "games": 55,
+          "wins": 24
+        },
+        {
           "champion": "Viego",
           "games": 55,
           "wins": 41
-        },
-        {
-          "champion": "Nidalee",
-          "games": 54,
-          "wins": 24
         },
         {
           "champion": "Vi",
@@ -5392,8 +5792,8 @@
         },
         {
           "champion": "Kayn",
-          "games": 34,
-          "wins": 24
+          "games": 35,
+          "wins": 25
         },
         {
           "champion": "Khazix",
@@ -5407,7 +5807,7 @@
         },
         {
           "champion": "Ekko",
-          "games": 30,
+          "games": 31,
           "wins": 18
         },
         {
@@ -5447,18 +5847,18 @@
         },
         {
           "champion": "MasterYi",
-          "games": 19,
-          "wins": 12
+          "games": 20,
+          "wins": 13
         },
         {
           "champion": "Taliyah",
-          "games": 17,
+          "games": 18,
           "wins": 8
         },
         {
           "champion": "Nunu",
-          "games": 16,
-          "wins": 9
+          "games": 17,
+          "wins": 10
         },
         {
           "champion": "Shaco",
@@ -6155,8 +6555,18 @@
             8014,
             9111
           ],
-          "games": 1600,
-          "wins": 882
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5001
+          ],
+          "games": 1501,
+          "wins": 833
         },
         {
           "primary": "Domination",
@@ -6179,32 +6589,18 @@
             9111,
             8014
           ],
-          "games": 1374,
-          "wins": 802
-        },
-        {
-          "primary": "Domination",
-          "primary_id": 8100,
-          "secondary": "Precision",
-          "secondary_id": 8000,
-          "runes": [
-            "Electrocute",
-            "Sudden Impact",
-            "Sixth Sense",
-            "Treasure Hunter",
-            "Triumph",
-            "Coup de Grace"
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health"
           ],
-          "rune_ids": [
-            8112,
-            8143,
-            8137,
-            8135,
-            9111,
-            8014
+          "shard_ids": [
+            5005,
+            5008,
+            5011
           ],
-          "games": 827,
-          "wins": 456
+          "games": 836,
+          "wins": 499
         },
         {
           "primary": "Domination",
@@ -6216,19 +6612,29 @@
             "Sudden Impact",
             "Sixth Sense",
             "Treasure Hunter",
-            "Coup de Grace",
-            "Triumph"
+            "Triumph",
+            "Coup de Grace"
           ],
           "rune_ids": [
             8128,
             8143,
             8137,
             8135,
-            8014,
-            9111
+            9111,
+            8014
           ],
-          "games": 486,
-          "wins": 278
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5001
+          ],
+          "games": 464,
+          "wins": 257
         },
         {
           "primary": "Domination",
@@ -6251,8 +6657,18 @@
             9111,
             8014
           ],
-          "games": 371,
-          "wins": 205
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5001
+          ],
+          "games": 352,
+          "wins": 195
         },
         {
           "primary": "Domination",
@@ -6275,8 +6691,52 @@
             8275,
             8232
           ],
-          "games": 346,
-          "wins": 173
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5001
+          ],
+          "games": 337,
+          "wins": 169
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Electrocute",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Triumph",
+            "Coup de Grace"
+          ],
+          "rune_ids": [
+            8112,
+            8143,
+            8137,
+            8135,
+            9111,
+            8014
+          ],
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5011
+          ],
+          "games": 312,
+          "wins": 162
         },
         {
           "primary": "Domination",
@@ -6287,44 +6747,30 @@
             "Dark Harvest",
             "Sudden Impact",
             "Sixth Sense",
-            "Relentless Hunter",
-            "Triumph",
-            "Coup de Grace"
-          ],
-          "rune_ids": [
-            8128,
-            8143,
-            8137,
-            8105,
-            9111,
-            8014
-          ],
-          "games": 273,
-          "wins": 150
-        },
-        {
-          "primary": "Domination",
-          "primary_id": 8100,
-          "secondary": "Precision",
-          "secondary_id": 8000,
-          "runes": [
-            "Dark Harvest",
-            "Sudden Impact",
-            "Grisly Mementos",
-            "Relentless Hunter",
+            "Treasure Hunter",
             "Coup de Grace",
             "Triumph"
           ],
           "rune_ids": [
             8128,
             8143,
-            8140,
-            8105,
+            8137,
+            8135,
             8014,
             9111
           ],
-          "games": 248,
-          "wins": 142
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5011
+          ],
+          "games": 253,
+          "wins": 140
         },
         {
           "primary": "Domination",
@@ -6347,32 +6793,86 @@
             8275,
             8232
           ],
-          "games": 244,
-          "wins": 118
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5001
+          ],
+          "games": 235,
+          "wins": 112
         },
         {
-          "primary": "Sorcery",
-          "primary_id": 8200,
+          "primary": "Domination",
+          "primary_id": 8100,
           "secondary": "Precision",
           "secondary_id": 8000,
           "runes": [
-            "Stormraider's Surge",
-            "Nimbus Cloak",
-            "Transcendence",
-            "Waterwalking",
-            "Legend: Alacrity",
-            "Cut Down"
+            "Dark Harvest",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Relentless Hunter",
+            "Triumph",
+            "Coup de Grace"
           ],
           "rune_ids": [
-            8230,
-            8275,
-            8210,
-            8232,
-            9104,
-            8017
+            8128,
+            8143,
+            8137,
+            8105,
+            9111,
+            8014
           ],
-          "games": 132,
-          "wins": 64
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5011
+          ],
+          "games": 219,
+          "wins": 130
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Electrocute",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Triumph",
+            "Coup de Grace"
+          ],
+          "rune_ids": [
+            8112,
+            8143,
+            8137,
+            8135,
+            9111,
+            8014
+          ],
+          "shards": [
+            "Adaptive Force",
+            "Adaptive Force",
+            "Health"
+          ],
+          "shard_ids": [
+            5008,
+            5008,
+            5011
+          ],
+          "games": 216,
+          "wins": 126
         }
       ],
       "summoner_spells": [
@@ -7595,8 +8095,8 @@
       ]
     },
     "Master+|Diamond II": {
-      "games": 5157,
-      "wins": 2859,
+      "games": 5164,
+      "wins": 2862,
       "patches": [
         {
           "patch": "16.17",
@@ -7610,13 +8110,13 @@
         },
         {
           "patch": "16.19",
-          "games": 366,
-          "wins": 192
+          "games": 368,
+          "wins": 193
         },
         {
           "patch": "16.20",
-          "games": 682,
-          "wins": 375
+          "games": 685,
+          "wins": 377
         },
         {
           "patch": "16.21",
@@ -7625,12 +8125,12 @@
         },
         {
           "patch": "16.22",
-          "games": 1597,
+          "games": 1598,
           "wins": 885
         },
         {
           "patch": "16.23",
-          "games": 1245,
+          "games": 1246,
           "wins": 696
         }
       ],
@@ -7642,28 +8142,28 @@
         },
         {
           "tier": "Diamond II",
-          "games": 1532,
-          "wins": 853
+          "games": 1539,
+          "wins": 856
         }
       ],
       "keystones": [
         {
           "id": 8128,
           "name": "Dark Harvest",
-          "games": 3359,
-          "wins": 1861
+          "games": 3363,
+          "wins": 1863
         },
         {
           "id": 8112,
           "name": "Electrocute",
-          "games": 1184,
+          "games": 1185,
           "wins": 677
         },
         {
           "id": 8005,
           "name": "Press the Attack",
-          "games": 332,
-          "wins": 168
+          "games": 334,
+          "wins": 169
         },
         {
           "id": 8230,
@@ -7716,30 +8216,6 @@
           "secondary_id": 8000,
           "runes": [
             "Dark Harvest",
-            "Sudden Impact",
-            "Sixth Sense",
-            "Treasure Hunter",
-            "Triumph",
-            "Coup de Grace"
-          ],
-          "rune_ids": [
-            8128,
-            8143,
-            8137,
-            8135,
-            9111,
-            8014
-          ],
-          "games": 837,
-          "wins": 488
-        },
-        {
-          "primary": "Domination",
-          "primary_id": 8100,
-          "secondary": "Precision",
-          "secondary_id": 8000,
-          "runes": [
-            "Dark Harvest",
             "Cheap Shot",
             "Grisly Mementos",
             "Relentless Hunter",
@@ -7754,8 +8230,52 @@
             8014,
             9111
           ],
-          "games": 790,
-          "wins": 445
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5001
+          ],
+          "games": 751,
+          "wins": 424
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Dark Harvest",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Triumph",
+            "Coup de Grace"
+          ],
+          "rune_ids": [
+            8128,
+            8143,
+            8137,
+            8135,
+            9111,
+            8014
+          ],
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5011
+          ],
+          "games": 575,
+          "wins": 348
         },
         {
           "primary": "Domination",
@@ -7778,8 +8298,154 @@
             9111,
             8014
           ],
-          "games": 659,
-          "wins": 374
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5011
+          ],
+          "games": 224,
+          "wins": 121
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Dark Harvest",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Triumph",
+            "Coup de Grace"
+          ],
+          "rune_ids": [
+            8128,
+            8143,
+            8137,
+            8135,
+            9111,
+            8014
+          ],
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5001
+          ],
+          "games": 220,
+          "wins": 117
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Dark Harvest",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Relentless Hunter",
+            "Triumph",
+            "Coup de Grace"
+          ],
+          "rune_ids": [
+            8128,
+            8143,
+            8137,
+            8105,
+            9111,
+            8014
+          ],
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5011
+          ],
+          "games": 215,
+          "wins": 122
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Electrocute",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Triumph",
+            "Coup de Grace"
+          ],
+          "rune_ids": [
+            8112,
+            8143,
+            8137,
+            8135,
+            9111,
+            8014
+          ],
+          "shards": [
+            "Adaptive Force",
+            "Adaptive Force",
+            "Health"
+          ],
+          "shard_ids": [
+            5008,
+            5008,
+            5011
+          ],
+          "games": 206,
+          "wins": 125
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Electrocute",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Triumph",
+            "Coup de Grace"
+          ],
+          "rune_ids": [
+            8112,
+            8143,
+            8137,
+            8135,
+            9111,
+            8014
+          ],
+          "shards": [
+            "Adaptive Force",
+            "Health Scaling",
+            "Health Scaling"
+          ],
+          "shard_ids": [
+            5008,
+            5001,
+            5001
+          ],
+          "games": 158,
+          "wins": 87
         },
         {
           "primary": "Domination",
@@ -7802,32 +8468,18 @@
             8014,
             9111
           ],
-          "games": 258,
-          "wins": 144
-        },
-        {
-          "primary": "Domination",
-          "primary_id": 8100,
-          "secondary": "Precision",
-          "secondary_id": 8000,
-          "runes": [
-            "Dark Harvest",
-            "Sudden Impact",
-            "Sixth Sense",
-            "Relentless Hunter",
-            "Triumph",
-            "Coup de Grace"
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
           ],
-          "rune_ids": [
-            8128,
-            8143,
-            8137,
-            8105,
-            9111,
-            8014
+          "shard_ids": [
+            5005,
+            5008,
+            5001
           ],
-          "games": 249,
-          "wins": 135
+          "games": 131,
+          "wins": 82
         },
         {
           "primary": "Domination",
@@ -7850,56 +8502,18 @@
             8014,
             9111
           ],
-          "games": 180,
-          "wins": 98
-        },
-        {
-          "primary": "Domination",
-          "primary_id": 8100,
-          "secondary": "Precision",
-          "secondary_id": 8000,
-          "runes": [
-            "Dark Harvest",
-            "Cheap Shot",
-            "Grisly Mementos",
-            "Relentless Hunter",
-            "Triumph",
-            "Coup de Grace"
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
           ],
-          "rune_ids": [
-            8128,
-            8126,
-            8140,
-            8105,
-            9111,
-            8014
+          "shard_ids": [
+            5005,
+            5008,
+            5001
           ],
-          "games": 119,
-          "wins": 59
-        },
-        {
-          "primary": "Sorcery",
-          "primary_id": 8200,
-          "secondary": "Precision",
-          "secondary_id": 8000,
-          "runes": [
-            "Stormraider's Surge",
-            "Nimbus Cloak",
-            "Transcendence",
-            "Waterwalking",
-            "Legend: Alacrity",
-            "Cut Down"
-          ],
-          "rune_ids": [
-            8230,
-            8275,
-            8210,
-            8232,
-            9104,
-            8017
-          ],
-          "games": 118,
-          "wins": 59
+          "games": 127,
+          "wins": 69
         },
         {
           "primary": "Domination",
@@ -7910,7 +8524,7 @@
             "Dark Harvest",
             "Sudden Impact",
             "Sixth Sense",
-            "Relentless Hunter",
+            "Treasure Hunter",
             "Coup de Grace",
             "Triumph"
           ],
@@ -7918,36 +8532,22 @@
             8128,
             8143,
             8137,
-            8105,
+            8135,
             8014,
             9111
           ],
-          "games": 103,
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5011
+          ],
+          "games": 117,
           "wins": 56
-        },
-        {
-          "primary": "Domination",
-          "primary_id": 8100,
-          "secondary": "Precision",
-          "secondary_id": 8000,
-          "runes": [
-            "Electrocute",
-            "Cheap Shot",
-            "Sixth Sense",
-            "Treasure Hunter",
-            "Triumph",
-            "Coup de Grace"
-          ],
-          "rune_ids": [
-            8112,
-            8126,
-            8137,
-            8135,
-            9111,
-            8014
-          ],
-          "games": 101,
-          "wins": 61
         }
       ],
       "summoner_spells": [
@@ -7960,8 +8560,8 @@
             4,
             11
           ],
-          "games": 5147,
-          "wins": 2857
+          "games": 5154,
+          "wins": 2860
         },
         {
           "spells": [
@@ -7998,8 +8598,8 @@
             2003,
             1101
           ],
-          "games": 2978,
-          "wins": 1645
+          "games": 2980,
+          "wins": 1647
         },
         {
           "items": [
@@ -8008,7 +8608,7 @@
           "ids": [
             1101
           ],
-          "games": 1001,
+          "games": 1003,
           "wins": 549
         },
         {
@@ -8020,7 +8620,7 @@
             1102,
             2003
           ],
-          "games": 960,
+          "games": 962,
           "wins": 543
         },
         {
@@ -8030,8 +8630,8 @@
           "ids": [
             1102
           ],
-          "games": 189,
-          "wins": 106
+          "games": 190,
+          "wins": 107
         },
         {
           "items": [
@@ -8108,8 +8708,8 @@
         {
           "id": 3100,
           "name": "Lich Bane",
-          "games": 3303,
-          "wins": 1854
+          "games": 3310,
+          "wins": 1857
         },
         {
           "id": 4646,
@@ -8178,7 +8778,7 @@
             4645,
             3157
           ],
-          "games": 765,
+          "games": 766,
           "wins": 447
         },
         {
@@ -8206,7 +8806,7 @@
             4645,
             3135
           ],
-          "games": 356,
+          "games": 357,
           "wins": 227
         },
         {
@@ -8248,8 +8848,8 @@
             3157,
             4645
           ],
-          "games": 58,
-          "wins": 38
+          "games": 59,
+          "wins": 39
         },
         {
           "items": [
@@ -8312,8 +8912,8 @@
         {
           "id": 3020,
           "name": "Sorcerer's Shoes",
-          "games": 4723,
-          "wins": 2649
+          "games": 4729,
+          "wins": 2652
         },
         {
           "id": 3111,
@@ -8349,8 +8949,8 @@
       "skill_max": [
         {
           "order": "QWE",
-          "games": 4990,
-          "wins": 2754
+          "games": 4997,
+          "wins": 2757
         },
         {
           "order": "QEW",
@@ -8371,12 +8971,12 @@
       "first_three_skills": [
         {
           "order": "WQE",
-          "games": 4233,
-          "wins": 2352
+          "games": 4238,
+          "wins": 2355
         },
         {
           "order": "QWE",
-          "games": 557,
+          "games": 559,
           "wins": 298
         },
         {
@@ -8413,12 +9013,12 @@
       "vs_jungler": [
         {
           "champion": "LeeSin",
-          "games": 745,
+          "games": 746,
           "wins": 437
         },
         {
           "champion": "Nidalee",
-          "games": 296,
+          "games": 297,
           "wins": 150
         },
         {
@@ -8468,7 +9068,7 @@
         },
         {
           "champion": "Taliyah",
-          "games": 127,
+          "games": 128,
           "wins": 70
         },
         {
@@ -8503,13 +9103,13 @@
         },
         {
           "champion": "Ekko",
-          "games": 99,
+          "games": 100,
           "wins": 53
         },
         {
           "champion": "MasterYi",
-          "games": 93,
-          "wins": 57
+          "games": 94,
+          "wins": 58
         },
         {
           "champion": "Zyra",
@@ -8523,8 +9123,8 @@
         },
         {
           "champion": "Kayn",
-          "games": 78,
-          "wins": 43
+          "games": 79,
+          "wins": 44
         },
         {
           "champion": "Rengar",
@@ -8563,8 +9163,8 @@
         },
         {
           "champion": "Nunu",
-          "games": 52,
-          "wins": 30
+          "games": 53,
+          "wins": 31
         },
         {
           "champion": "Belveth",
@@ -9126,8 +9726,8 @@
       ]
     },
     "Diamond I|Diamond II": {
-      "games": 6843,
-      "wins": 3776,
+      "games": 6850,
+      "wins": 3779,
       "patches": [
         {
           "patch": "16.17",
@@ -9141,13 +9741,13 @@
         },
         {
           "patch": "16.19",
-          "games": 1069,
-          "wins": 611
+          "games": 1071,
+          "wins": 612
         },
         {
           "patch": "16.20",
-          "games": 1436,
-          "wins": 789
+          "games": 1439,
+          "wins": 791
         },
         {
           "patch": "16.21",
@@ -9156,12 +9756,12 @@
         },
         {
           "patch": "16.22",
-          "games": 1064,
+          "games": 1065,
           "wins": 576
         },
         {
           "patch": "16.23",
-          "games": 1169,
+          "games": 1170,
           "wins": 636
         }
       ],
@@ -9173,28 +9773,28 @@
         },
         {
           "tier": "Diamond II",
-          "games": 1532,
-          "wins": 853
+          "games": 1539,
+          "wins": 856
         }
       ],
       "keystones": [
         {
           "id": 8128,
           "name": "Dark Harvest",
-          "games": 4785,
-          "wins": 2651
+          "games": 4789,
+          "wins": 2653
         },
         {
           "id": 8112,
           "name": "Electrocute",
-          "games": 1277,
+          "games": 1278,
           "wins": 695
         },
         {
           "id": 8005,
           "name": "Press the Attack",
-          "games": 436,
-          "wins": 243
+          "games": 438,
+          "wins": 244
         },
         {
           "id": 8230,
@@ -9261,56 +9861,18 @@
             8014,
             9111
           ],
-          "games": 1656,
-          "wins": 915
-        },
-        {
-          "primary": "Domination",
-          "primary_id": 8100,
-          "secondary": "Precision",
-          "secondary_id": 8000,
-          "runes": [
-            "Dark Harvest",
-            "Sudden Impact",
-            "Sixth Sense",
-            "Treasure Hunter",
-            "Triumph",
-            "Coup de Grace"
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
           ],
-          "rune_ids": [
-            8128,
-            8143,
-            8137,
-            8135,
-            9111,
-            8014
+          "shard_ids": [
+            5005,
+            5008,
+            5001
           ],
-          "games": 605,
-          "wins": 348
-        },
-        {
-          "primary": "Domination",
-          "primary_id": 8100,
-          "secondary": "Precision",
-          "secondary_id": 8000,
-          "runes": [
-            "Electrocute",
-            "Sudden Impact",
-            "Sixth Sense",
-            "Treasure Hunter",
-            "Triumph",
-            "Coup de Grace"
-          ],
-          "rune_ids": [
-            8112,
-            8143,
-            8137,
-            8135,
-            9111,
-            8014
-          ],
-          "games": 450,
-          "wins": 244
+          "games": 1584,
+          "wins": 877
         },
         {
           "primary": "Domination",
@@ -9333,32 +9895,18 @@
             9111,
             8014
           ],
-          "games": 394,
-          "wins": 214
-        },
-        {
-          "primary": "Domination",
-          "primary_id": 8100,
-          "secondary": "Precision",
-          "secondary_id": 8000,
-          "runes": [
-            "Dark Harvest",
-            "Sudden Impact",
-            "Sixth Sense",
-            "Treasure Hunter",
-            "Coup de Grace",
-            "Triumph"
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
           ],
-          "rune_ids": [
-            8128,
-            8143,
-            8137,
-            8135,
-            8014,
-            9111
+          "shard_ids": [
+            5005,
+            5008,
+            5001
           ],
-          "games": 352,
-          "wins": 202
+          "games": 375,
+          "wins": 204
         },
         {
           "primary": "Domination",
@@ -9381,8 +9929,120 @@
             8275,
             8232
           ],
-          "games": 342,
-          "wins": 172
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5001
+          ],
+          "games": 335,
+          "wins": 169
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Dark Harvest",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Triumph",
+            "Coup de Grace"
+          ],
+          "rune_ids": [
+            8128,
+            8143,
+            8137,
+            8135,
+            9111,
+            8014
+          ],
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5011
+          ],
+          "games": 301,
+          "wins": 177
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Electrocute",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Triumph",
+            "Coup de Grace"
+          ],
+          "rune_ids": [
+            8112,
+            8143,
+            8137,
+            8135,
+            9111,
+            8014
+          ],
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5011
+          ],
+          "games": 296,
+          "wins": 167
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Dark Harvest",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Triumph",
+            "Coup de Grace"
+          ],
+          "rune_ids": [
+            8128,
+            8143,
+            8137,
+            8135,
+            9111,
+            8014
+          ],
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5001
+          ],
+          "games": 266,
+          "wins": 148
         },
         {
           "primary": "Domination",
@@ -9405,56 +10065,52 @@
             9111,
             8014
           ],
-          "games": 256,
-          "wins": 145
-        },
-        {
-          "primary": "Domination",
-          "primary_id": 8100,
-          "secondary": "Sorcery",
-          "secondary_id": 8200,
-          "runes": [
-            "Electrocute",
-            "Cheap Shot",
-            "Grisly Mementos",
-            "Relentless Hunter",
-            "Nimbus Cloak",
-            "Waterwalking"
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health"
           ],
-          "rune_ids": [
-            8112,
-            8126,
-            8140,
-            8105,
-            8275,
-            8232
+          "shard_ids": [
+            5005,
+            5008,
+            5011
           ],
           "games": 214,
-          "wins": 104
+          "wins": 124
         },
         {
-          "primary": "Precision",
-          "primary_id": 8000,
-          "secondary": "Domination",
-          "secondary_id": 8100,
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Sorcery",
+          "secondary_id": 8200,
           "runes": [
-            "Press the Attack",
-            "Triumph",
-            "Legend: Alacrity",
-            "Coup de Grace",
+            "Electrocute",
+            "Cheap Shot",
+            "Grisly Mementos",
             "Relentless Hunter",
-            "Sixth Sense"
+            "Nimbus Cloak",
+            "Waterwalking"
           ],
           "rune_ids": [
-            8005,
-            9111,
-            9104,
-            8014,
+            8112,
+            8126,
+            8140,
             8105,
-            8137
+            8275,
+            8232
           ],
-          "games": 134,
-          "wins": 76
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5001
+          ],
+          "games": 210,
+          "wins": 101
         },
         {
           "primary": "Domination",
@@ -9464,21 +10120,65 @@
           "runes": [
             "Dark Harvest",
             "Sudden Impact",
-            "Grisly Mementos",
-            "Relentless Hunter",
+            "Sixth Sense",
+            "Treasure Hunter",
             "Coup de Grace",
             "Triumph"
           ],
           "rune_ids": [
             8128,
             8143,
-            8140,
-            8105,
+            8137,
+            8135,
             8014,
             9111
           ],
-          "games": 130,
-          "wins": 78
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health Scaling"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5001
+          ],
+          "games": 168,
+          "wins": 99
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Dark Harvest",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Coup de Grace",
+            "Triumph"
+          ],
+          "rune_ids": [
+            8128,
+            8143,
+            8137,
+            8135,
+            8014,
+            9111
+          ],
+          "shards": [
+            "Attack Speed",
+            "Adaptive Force",
+            "Health"
+          ],
+          "shard_ids": [
+            5005,
+            5008,
+            5011
+          ],
+          "games": 166,
+          "wins": 96
         }
       ],
       "summoner_spells": [
@@ -9491,8 +10191,8 @@
             4,
             11
           ],
-          "games": 6840,
-          "wins": 3774
+          "games": 6847,
+          "wins": 3777
         },
         {
           "spells": [
@@ -9541,8 +10241,8 @@
             2003,
             1101
           ],
-          "games": 3644,
-          "wins": 2051
+          "games": 3646,
+          "wins": 2053
         },
         {
           "items": [
@@ -9551,7 +10251,7 @@
           "ids": [
             1101
           ],
-          "games": 1799,
+          "games": 1801,
           "wins": 989
         },
         {
@@ -9563,7 +10263,7 @@
             1102,
             2003
           ],
-          "games": 1052,
+          "games": 1054,
           "wins": 549
         },
         {
@@ -9573,8 +10273,8 @@
           "ids": [
             1102
           ],
-          "games": 314,
-          "wins": 178
+          "games": 315,
+          "wins": 179
         },
         {
           "items": [
@@ -9655,8 +10355,8 @@
         {
           "id": 3100,
           "name": "Lich Bane",
-          "games": 3737,
-          "wins": 2045
+          "games": 3744,
+          "wins": 2048
         },
         {
           "id": 4646,
@@ -9725,7 +10425,7 @@
             4645,
             3157
           ],
-          "games": 891,
+          "games": 892,
           "wins": 524
         },
         {
@@ -9753,7 +10453,7 @@
             4645,
             3135
           ],
-          "games": 319,
+          "games": 320,
           "wins": 198
         },
         {
@@ -9823,8 +10523,8 @@
             3157,
             4645
           ],
-          "games": 72,
-          "wins": 41
+          "games": 73,
+          "wins": 42
         },
         {
           "items": [
@@ -9859,8 +10559,8 @@
         {
           "id": 3020,
           "name": "Sorcerer's Shoes",
-          "games": 6245,
-          "wins": 3475
+          "games": 6251,
+          "wins": 3478
         },
         {
           "id": 3111,
@@ -9902,8 +10602,8 @@
       "skill_max": [
         {
           "order": "QWE",
-          "games": 6671,
-          "wins": 3673
+          "games": 6678,
+          "wins": 3676
         },
         {
           "order": "WQE",
@@ -9929,12 +10629,12 @@
       "first_three_skills": [
         {
           "order": "WQE",
-          "games": 5619,
-          "wins": 3125
+          "games": 5624,
+          "wins": 3128
         },
         {
           "order": "QWE",
-          "games": 738,
+          "games": 740,
           "wins": 396
         },
         {
@@ -9981,7 +10681,7 @@
       "vs_jungler": [
         {
           "champion": "LeeSin",
-          "games": 1028,
+          "games": 1029,
           "wins": 581
         },
         {
@@ -9990,14 +10690,14 @@
           "wins": 209
         },
         {
+          "champion": "Nidalee",
+          "games": 304,
+          "wins": 158
+        },
+        {
           "champion": "JarvanIV",
           "games": 303,
           "wins": 174
-        },
-        {
-          "champion": "Nidalee",
-          "games": 303,
-          "wins": 158
         },
         {
           "champion": "Sylas",
@@ -10051,8 +10751,8 @@
         },
         {
           "champion": "MasterYi",
-          "games": 155,
-          "wins": 90
+          "games": 156,
+          "wins": 91
         },
         {
           "champion": "Lillia",
@@ -10060,19 +10760,19 @@
           "wins": 80
         },
         {
+          "champion": "Ekko",
+          "games": 126,
+          "wins": 70
+        },
+        {
           "champion": "XinZhao",
           "games": 126,
           "wins": 70
         },
         {
-          "champion": "Ekko",
-          "games": 125,
-          "wins": 70
-        },
-        {
           "champion": "Kayn",
-          "games": 121,
-          "wins": 75
+          "games": 122,
+          "wins": 76
         },
         {
           "champion": "Zac",
@@ -10091,7 +10791,7 @@
         },
         {
           "champion": "Taliyah",
-          "games": 107,
+          "games": 108,
           "wins": 56
         },
         {
@@ -10141,8 +10841,8 @@
         },
         {
           "champion": "Nunu",
-          "games": 58,
-          "wins": 27
+          "games": 59,
+          "wins": 28
         },
         {
           "champion": "Warwick",

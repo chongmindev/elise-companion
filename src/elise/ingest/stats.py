@@ -98,12 +98,14 @@ class _Tally:
 
 def summarize(games: Iterable[dict], items: ItemKinds, runes: list[dict], spells: dict,
               top: int = 10, mastery: Callable[[str], int | None] | None = None,
-              top_players: int = 10, min_player_games: int = 20) -> dict:
+              top_players: int = 10, min_player_games: int = 20,
+              shards: dict[int, str] | None = None) -> dict:
     """games: [{"patch", "match", "timeline"}] for Elise jungle games.
 
     With `mastery` (PUUID -> Elise mastery points), "top_players" lists the `top_players`
     highest-mastery players with `min_player_games`+ games, each with their usual build.
     Rank is among every player in the games; rows carry no PUUID.
+    `shards` names the stat shards (stat shard id -> name, from CommunityDragon).
     """
     rune_names = {r["id"]: r["name"] for style in runes for slot in style["slots"]
                   for r in slot["runes"]}
@@ -127,7 +129,10 @@ def summarize(games: Iterable[dict], items: ItemKinds, runes: list[dict], spells
         primary, secondary = me["perks"]["styles"][0], me["perks"]["styles"][1]
         picks = [s["perk"] for s in primary["selections"] + secondary["selections"]]
         names["keystones"].add(picks[0], win)
-        names["rune_pages"].add((primary["style"], secondary["style"], tuple(picks)), win)
+        stat = me["perks"].get("statPerks", {})
+        shard_ids = tuple(stat[k] for k in ("offense", "flex", "defense") if k in stat)
+        names["rune_pages"].add((primary["style"], secondary["style"], tuple(picks), shard_ids),
+                                win)
         names["summoner_spells"].add(tuple(sorted((me["summoner1Id"], me["summoner2Id"]),
                                                   key=lambda i: spell_names.get(i, str(i)))), win)
 
@@ -166,10 +171,12 @@ def summarize(games: Iterable[dict], items: ItemKinds, runes: list[dict], spells
             names["vs_jungler"].add(enemy["championName"], win)
 
     def page(key: tuple) -> dict:
-        p, sec, picks = key
+        p, sec, picks, shard_ids = key
         return {"primary": style_names.get(p, str(p)), "primary_id": p,
                 "secondary": style_names.get(sec, str(sec)), "secondary_id": sec,
-                "runes": [rune_names.get(r, str(r)) for r in picks], "rune_ids": list(picks)}
+                "runes": [rune_names.get(r, str(r)) for r in picks], "rune_ids": list(picks),
+                "shards": [(shards or {}).get(i, str(i)) for i in shard_ids],
+                "shard_ids": list(shard_ids)}
 
     def one(names_of):
         return lambda k: {"id": k, "name": names_of(k)}

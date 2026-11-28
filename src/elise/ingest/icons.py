@@ -36,12 +36,14 @@ def rune_icon_paths(runes_json: list) -> dict[int, str]:
 
 class IconCache:
     def __init__(self, client: httpx.Client, cache_dir: Path, version: str | None,
-                 spells: dict[int, str] | None = None, runes: dict[int, str] | None = None):
+                 spells: dict[int, str] | None = None, runes: dict[int, str] | None = None,
+                 shards: dict[int, str] | None = None):
         self.client = client
         self.cache_dir = cache_dir
         self.version = version
         self.spells = spells or {}  # from spell_image_names()
         self.runes = runes or {}  # from rune_icon_paths()
+        self.shards = shards or {}  # stat shard id: CommunityDragon icon URL
 
     def _versioned(self, kind: str, name: str) -> Path:
         if self.version is None:
@@ -91,7 +93,10 @@ class IconCache:
         return self._versioned("spell", self.spells[key])
 
     def rune(self, rune_id: int) -> Path:
-        """Rune or rune tree by id; unknown ids raise KeyError before any fetch."""
+        """Rune, rune tree or stat shard by id; unknown ids raise KeyError before any fetch."""
+        if rune_id in self.shards:
+            return self._get(self.shards[rune_id],
+                             self.cache_dir / "cdragon" / "perk" / f"{int(rune_id)}.png")
         icon = self.runes[rune_id]
         return self._get(f"{BASE}/cdn/img/{icon}",
                          self.cache_dir / "ddragon" / "img" / "perk" / f"{int(rune_id)}.png")

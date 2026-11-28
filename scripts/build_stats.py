@@ -20,6 +20,7 @@ from pathlib import Path
 import httpx
 
 from elise import paths
+from elise.ingest.cdragon import perks, stat_shards
 from elise.ingest.ddragon import DataDragon
 from elise.ingest.stats import (
     ItemKinds,
@@ -62,6 +63,7 @@ def main() -> None:
     spells = dd.data_file(version, "summoner.json")
     mastery = cached_mastery(riot, dd.champion_keys(version)["Elise"])
     champion_names = dd.champion_names(version)
+    shards = {i: s["name"] for i, s in stat_shards(perks(dd.client, paths.cache_dir())).items()}
 
     # Read every game once, cut down to what the summary needs, then summarize each mix.
     games = [slim_game(g) for g in cached_games(riot, since, tiers=tiers,
@@ -69,7 +71,7 @@ def main() -> None:
 
     def build(mix: tuple[str, ...] | None = None) -> dict:
         s = summarize((g for g in games if mix is None or g["tier"] in mix),
-                      items, runes, spells, mastery=mastery)
+                      items, runes, spells, mastery=mastery, shards=shards)
         s["vs_jungler"] = ddragon_champion_ids(s["vs_jungler"], champion_names)
         return s
 

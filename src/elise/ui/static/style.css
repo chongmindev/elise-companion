@@ -88,7 +88,7 @@ button { justify-self: start; padding: 8px 16px; border: 1px solid var(--elise-t
 .nav a { color: #fff; text-decoration: none; opacity: .85; }
 .nav a:hover { opacity: 1; text-decoration: underline; }
 
-/* High-elo stats */
+/* Stats page */
 .small { font-size: .85rem; }
 .stat-summary { font-size: 1.05rem; margin: 0 0 4px; }
 .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0 12px; }
@@ -109,6 +109,7 @@ button { justify-self: start; padding: 8px 16px; border: 1px solid var(--elise-t
 .ico-champion { width: 30px; height: 30px; }
 .icons .sep { color: var(--muted); font-size: .8rem; }
 .rune-page .gap { width: 10px; }
+.ico-shard { width: 22px; height: 22px; padding: 2px; border-radius: 50%; background: #0b0910; }
 .stat-card .ab { font-size: 1rem; }
 .stat-card tr.small-sample .ico, .stat-card tr.small-sample .ab { opacity: .55; }
 

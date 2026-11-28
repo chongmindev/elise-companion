@@ -282,3 +282,15 @@ def test_tier_subsets_are_every_mix_but_all_keyed_best_first():
     assert [tiers_key(s) for s in subsets] == [
         "Master+", "Diamond I", "Diamond II", "Master+|Diamond I", "Master+|Diamond II",
         "Diamond I|Diamond II"]
+
+
+def test_rune_pages_include_stat_shards():
+    g = game(True)
+    g["match"]["info"]["participants"][0]["perks"]["statPerks"] = {
+        "offense": 5008, "flex": 5008, "defense": 5011}
+    s = summarize([g], ItemKinds(ITEMS), RUNES, SPELLS,
+                  shards={5008: "Adaptive Force", 5011: "Health"})
+    page = s["rune_pages"][0]
+    assert page["shard_ids"] == [5008, 5008, 5011]
+    assert page["shards"] == ["Adaptive Force", "Adaptive Force", "Health"]
+    assert summary([game(True)])["rune_pages"][0]["shard_ids"] == []
