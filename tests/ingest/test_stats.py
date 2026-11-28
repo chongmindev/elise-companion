@@ -262,3 +262,23 @@ def test_cached_mastery_reads_saved_points(tmp_path):
         json.dumps({"championPoints": 1234}))
     points = cached_mastery(tmp_path, 60)
     assert points("secret-a") == 1234 and points("secret-x") is None
+
+
+def test_slim_game_keeps_only_what_the_summary_needs():
+    from elise.ingest.stats import slim_game
+    games = [game(True), {**game(False, enemy="Shaco"), "tier": "Diamond I"}]
+    slim = [slim_game(g) for g in games]
+    assert summary(slim) == summary(games)
+    assert len(slim[0]["match"]["info"]["participants"]) == 2
+    assert all(e["participantId"] == 1 for f in slim[0]["timeline"]["info"]["frames"]
+               for e in f["events"])
+    assert slim[1]["tier"] == "Diamond I"
+
+
+def test_tier_subsets_are_every_mix_but_all_keyed_best_first():
+    from elise.ingest.stats import tier_subsets, tiers_key
+    assert tiers_key(["Diamond I", "Master+"]) == "Master+|Diamond I"
+    subsets = tier_subsets(["Master+", "Diamond I", "Diamond II"])
+    assert [tiers_key(s) for s in subsets] == [
+        "Master+", "Diamond I", "Diamond II", "Master+|Diamond I", "Master+|Diamond II",
+        "Diamond I|Diamond II"]

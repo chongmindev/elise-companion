@@ -2,8 +2,9 @@
 
 import json
 from pathlib import Path
+from typing import Annotated
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -13,6 +14,7 @@ from elise.engine.plan import ALLY_ROLES, ENEMY_ROLES, InvalidLineup, build_plan
 from elise.engine.resolve import UnknownChampion, resolve_champion
 from elise.ingest.ddragon import IngestError
 from elise.ingest.icons import IconCache
+from elise.ingest.stats import tiers_key
 from elise.ui.abilities import make_ability_filter
 
 HERE = Path(__file__).parent
@@ -40,11 +42,13 @@ def create_app(
     icons: IconCache | None = None,
     stats: dict | None = None,
     abilities: dict[str, list[dict]] | None = None,
+    descriptions: dict[str, dict[int, str]] | None = None,
 ) -> FastAPI:
     """`names` are English display names (shown in the page); `korean_names` are also
     accepted as input. Without `icons`, icon URLs 404 and the page shows plain letters.
     `stats` is the high-elo summary from data/stats/elise.json (None: not built yet).
-    `abilities` (from champion_abilities) turns other champions' ability names into icons."""
+    `abilities` (from champion_abilities) turns other champions' ability names into icons.
+    `descriptions` ({"item"|"rune": {id: text}}) are in-game texts shown when hovering icons."""
     korean_names = korean_names or {}
     app = FastAPI(title="Elise Companion")
     app.state.content = content
@@ -58,6 +62,8 @@ def create_app(
     ability_images = {(a["kind"], a["image"]) for rows in abilities.values() for a in rows}
     templates.env.globals["pct"] = _pct
     templates.env.globals["SMALL_SAMPLE"] = SMALL_SAMPLE
+    descriptions = descriptions or {}
+    templates.env.globals["describe"] = lambda kind, key: descriptions.get(kind, {}).get(key)
     jungler_record = {r["champion"]: r for r in (stats or {}).get("vs_jungler", [])}
     # Dropdown entries, sorted by English name. Elise is you, so she's left out.
     champion_data = _script_json(sorted(
@@ -112,16 +118,22 @@ def create_app(
         )
 
     @app.get("/stats", response_class=HTMLResponse)
-    def stats_page(request: Request, tier: str | None = None):
+    def stats_page(request: Request, tier: Annotated[list[str] | None, Query()] = None):
+        by_tier = (stats or {}).get("by_tier", {})
+        tier_names = [r["tier"] for r in (stats or {}).get("tiers", []) if r["tier"] in by_tier]
+        tier = tier or []
+        unknown = [t for t in tier if t not in tier_names]
+        if unknown:
+            raise HTTPException(404, f"No stats for tier {unknown[0]!r}")
+        picked = tiers_key(tier).split("|") if tier else []
         view = stats
-        if tier is not None:
-            by_tier = (stats or {}).get("by_tier", {})
-            if tier not in by_tier:
-                raise HTTPException(404, f"No stats for tier {tier!r}")
-            view = {**stats, **by_tier[tier]}
+        if picked and len(picked) < len(tier_names):
+            view = {**stats, **by_tier[tiers_key(picked)]}
+        else:
+            picked = []  # none or every tier ticked: all games
         return templates.TemplateResponse(
-            request, "stats.html", {"stats": view, "names": names, "tier": tier,
-                                    "tier_names": list((stats or {}).get("by_tier", {}))}
+            request, "stats.html", {"stats": view, "names": names, "picked": picked,
+                                    "tier_names": tier_names}
         )
 
     @app.get("/vs/{champion_id}", response_class=HTMLResponse)

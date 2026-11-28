@@ -6,6 +6,7 @@ reader can work out the win rate and judge the sample size.
 
 from collections import Counter
 from collections.abc import Callable, Iterable, Iterator
+from itertools import combinations
 from pathlib import Path
 from typing import Any
 
@@ -188,8 +189,7 @@ def summarize(games: Iterable[dict], items: ItemKinds, runes: list[dict], spells
         "patches": sorted(names["patches"].rows(None, lambda k: {"patch": k}),
                           key=lambda r: tuple(int(x) for x in r["patch"].split("."))),
         "tiers": sorted(names["tiers"].rows(None, lambda k: {"tier": k}),
-                        key=lambda r: (TIER_ORDER.index(r["tier"]) if r["tier"] in TIER_ORDER
-                                       else len(TIER_ORDER), r["tier"])),
+                        key=lambda r: _tier_rank(r["tier"])),
         "keystones": names["keystones"].rows(top, one(rune_name)),
         "rune_pages": names["rune_pages"].rows(top, page),
         "summoner_spells": names["summoner_spells"].rows(top, many("spells", spell_name)),
@@ -243,6 +243,31 @@ def _top_players(by_player: dict[str, list[dict]], mastery: Callable[[str], int 
 APEX_LABEL = "Master+"  # games from the Challenger/Grandmaster/Master pulls, before tiers were saved
 TIER_ORDER = [APEX_LABEL] + [f"{t} {d}" for t in ("Diamond", "Emerald", "Platinum")
                              for d in ("I", "II", "III", "IV")]
+
+
+def _tier_rank(label: str) -> tuple:
+    return (TIER_ORDER.index(label) if label in TIER_ORDER else len(TIER_ORDER), label)
+
+
+def tiers_key(labels) -> str:
+    """Key for a mix of tiers in "by_tier": labels best first, joined by "|"."""
+    return "|".join(sorted(set(labels), key=_tier_rank))
+
+
+def tier_subsets(labels: list[str]) -> list[tuple[str, ...]]:
+    """Every mix of `labels` (each best first) except all of them, smallest mixes first."""
+    ordered = sorted(set(labels), key=_tier_rank)
+    return [c for n in range(1, len(ordered)) for c in combinations(ordered, n)]
+
+
+def slim_game(g: dict) -> dict:
+    """A game cut down to what summarize reads (the junglers and Elise's events), so many
+    games fit in memory at once."""
+    parts = [p for p in g["match"]["info"]["participants"] if p["teamPosition"] == "JUNGLE"]
+    me = next(p for p in parts if p["championName"] == "Elise")
+    events = _events(g["timeline"], me["participantId"])
+    return {**g, "match": {"info": {"participants": parts}},
+           "timeline": {"info": {"frames": [{"events": events}]}}}
 
 
 def tier_label(tier: str | None) -> str:

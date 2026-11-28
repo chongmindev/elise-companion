@@ -234,25 +234,65 @@ def test_stats_page_without_top_players_has_no_section():
     assert 'id="top-players"' not in app(STATS).get("/stats").text
 
 
-BY_TIER = {**STATS,
-           "tiers": [{"tier": "Master+", "games": 30, "wins": 18},
-                     {"tier": "Diamond I", "games": 70, "wins": 38}],
+TIER_ROWS = [{"tier": "Master+", "games": 30, "wins": 18},
+             {"tier": "Diamond I", "games": 50, "wins": 26},
+             {"tier": "Diamond II", "games": 20, "wins": 12}]
+BY_TIER = {**STATS, "tiers": TIER_ROWS,
            "by_tier": {"Master+": {**STATS, "games": 30, "wins": 18},
-                       "Diamond I": {**STATS, "games": 70, "wins": 38}}}
+                       "Diamond I": {**STATS, "games": 50, "wins": 26},
+                       "Diamond II": {**STATS, "games": 20, "wins": 12},
+                       "Master+|Diamond I": {**STATS, "games": 80, "wins": 44},
+                       "Master+|Diamond II": {**STATS, "games": 50, "wins": 30},
+                       "Diamond I|Diamond II": {**STATS, "games": 70, "wins": 38}}}
 
 
-def test_stats_page_links_to_each_tier():
+def checkbox(text, tier):
+    at = text.index(f'value="{tier}"')
+    return text[text.rindex("<input", 0, at):text.index(">", at)]
+
+
+def test_tier_filter_is_a_dropdown_of_checkboxes_all_ticked_by_default():
     text = app(BY_TIER).get("/stats").text
-    assert 'href="/stats?tier=Master%2B"' in text and 'href="/stats?tier=Diamond%20I"' in text
-    assert 'aria-current="page">All tiers' in text and "<b>100 games</b>" in text
+    menu = text[text.index('<details class="tier-filter"'):text.index("</details>")]
+    assert "<summary>Tiers: All</summary>" in menu and 'method="get"' in menu
+    for t in ("Master+", "Diamond I", "Diamond II"):
+        box = checkbox(menu, t)
+        assert 'type="checkbox"' in box and 'name="tier"' in box and "checked" in box
+    assert "<b>100 games</b>" in text
 
 
 def test_stats_page_filtered_to_one_tier():
     text = app(BY_TIER).get("/stats", params={"tier": "Diamond I"}).text
-    assert "<b>70 games</b>" in text and 'aria-current="page">Diamond I' in text
+    assert "<b>50 games</b>" in text and "<summary>Tiers: Diamond I</summary>" in text
+    assert "checked" in checkbox(text, "Diamond I")
+    assert "checked" not in checkbox(text, "Master+")
     assert 'id="by-tier"' not in text
+
+
+def test_stats_page_filtered_to_a_mix_of_tiers_in_any_order():
+    text = app(BY_TIER).get("/stats", params=[("tier", "Diamond II"), ("tier", "Master+")]).text
+    assert "<b>50 games</b>" in text and "<summary>Tiers: Master+, Diamond II</summary>" in text
+    assert "checked" not in checkbox(text, "Diamond I")
+
+
+def test_every_tier_or_none_ticked_shows_all():
+    c = app(BY_TIER)
+    every = [("tier", t["tier"]) for t in TIER_ROWS]
+    assert "<b>100 games</b>" in c.get("/stats", params=every).text
+    assert "<summary>Tiers: All</summary>" in c.get("/stats", params=every).text
 
 
 def test_stats_page_unknown_tier_is_404():
     assert app(BY_TIER).get("/stats", params={"tier": "Iron IV"}).status_code == 404
     assert app(STATS).get("/stats", params={"tier": "Master+"}).status_code == 404
+
+
+def test_item_and_rune_icons_show_their_in_game_description_on_hover():
+    c = TestClient(create_app(load_content(paths.data_dir()), NAMES, stats=STATS,
+                              descriptions={"item": {3100: "100 Ability Power\nSpellblade"},
+                                            "rune": {8128: "Harvest souls."}}))
+    text = c.get("/stats").text
+    assert 'title="Lich Bane\n\n100 Ability Power\nSpellblade"' in text
+    assert 'title="Dark Harvest\n\nHarvest souls."' in text
+    assert 'alt="Lich Bane"' in text
+    assert 'title="Flash"' in text  # no description: just the name

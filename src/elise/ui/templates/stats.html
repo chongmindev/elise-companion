@@ -20,7 +20,9 @@
 {%- endmacro %}
 {#- An icon with its name as alt text (screen readers, failed loads) and hover text. -#}
 {% macro ico(kind, key, name) -%}
-<img class="ico ico-{{ kind }}" src="/icons/{{ kind }}/{{ key }}.png" alt="{{ name }}" title="{{ name }}" loading="lazy" width="28" height="28">
+<img class="ico ico-{{ kind }}" src="/icons/{{ kind }}/{{ key }}.png" alt="{{ name }}" title="{{ name }}{% set d = describe(kind, key) %}{% if d %}
+
+{{ d }}{% endif %}" loading="lazy" width="28" height="28">
 {%- endmacro %}
 {% macro icons(kind, keys, names, sep="") -%}
 <span class="icons">{% for k in keys %}{% if not loop.first and sep %}<span class="sep" aria-hidden="true">{{ sep }}</span>{% endif %}{{ ico(kind, k, names[loop.index0]) }}{% endfor %}</span>
@@ -34,12 +36,15 @@
 {% block content %}
 <h1>High-elo Elise stats</h1>
 {% if tier_names %}
-<nav class="tier-filter" aria-label="Filter by tier">
-  <a href="/stats"{% if not tier %} aria-current="page"{% endif %}>All tiers</a>
-  {%- for t in tier_names %}
-  <a href="/stats?tier={{ t | urlencode | replace("+", "%2B") }}"{% if tier == t %} aria-current="page"{% endif %}>{{ t }}</a>
-  {%- endfor %}
-</nav>
+<details class="tier-filter">
+  <summary>Tiers: {{ picked | join(", ") if picked else "All" }}</summary>
+  <form method="get" action="/stats">
+    {%- for t in tier_names %}
+    <label><input type="checkbox" name="tier" value="{{ t }}"{% if not picked or t in picked %} checked{% endif %}> {{ t }}</label>
+    {%- endfor %}
+    <button type="submit">Apply</button>
+  </form>
+</details>
 {% endif %}
 {% if not stats %}
 <p class="muted">No stats yet. Download games with <code>scripts/pull_elise_games.py</code>, then run
@@ -47,7 +52,7 @@
 {% else %}
 <p class="stat-summary"><b>{{ "{:,}".format(stats.games) }} games</b>. Elise won {{ "{:,}".format(stats.wins) }} ({{ pct(stats.wins, stats.games) }}).
   Patches {{ stats.patches[0].patch }}–{{ stats.patches[-1].patch }}.</p>
-<p class="muted small">{{ stats.source }}. Hover an icon for its name. These show what top Elise players pick most, not which
+<p class="muted small">{{ stats.source }}. Hover an icon for its name and in-game description. These show what top Elise players pick most, not which
   pick is best: a high win rate on a rare pick is often luck. Rows under {{ SMALL_SAMPLE }} games are greyed out.
   "Pick" is the share of all games.</p>
 
@@ -103,7 +108,7 @@
   Click a jungler for how to play against them.</p>
 {% call(r) table("Enemy jungler", stats.vs_jungler, "Jungler", id="vs-jungler") %}<a class="vs-link" href="/vs/{{ r.champion }}" title="How to play vs {{ names.get(r.champion, r.champion) }}">{{ ico("champion", r.champion, names.get(r.champion, r.champion)) }}</a>{% endcall %}
 
-{% if stats.tiers and not tier %}
+{% if stats.tiers and not picked %}
 <h2>By tier</h2>
 <p class="muted small">The player's rank when their games were downloaded.</p>
 {% call(r) table("Tier", stats.tiers, "Tier", id="by-tier") %}{{ r.tier }}{% endcall %}

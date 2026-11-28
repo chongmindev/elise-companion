@@ -2,8 +2,8 @@
 
 Usage: uv run python scripts/build_stats.py [--pending TIER]
 
-Writes the summary for all tiers, plus one per tier under "by_tier" (for the stats page
-filter).
+Writes the summary for all tiers, plus one for every mix of tiers under "by_tier", keyed
+like "Master+|Diamond I" (for the stats page filter).
 
 Reads every Elise jungle game saved in .cache/riot/ (from pull_elise_games.py), labelled
 with its tier from the index. Games of a tier still being pulled (not yet in the index)
@@ -26,8 +26,11 @@ from elise.ingest.stats import (
     cached_games,
     cached_mastery,
     ddragon_champion_ids,
+    slim_game,
     summarize,
     tier_label,
+    tier_subsets,
+    tiers_key,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,15 +58,19 @@ def main() -> None:
     mastery = cached_mastery(riot, dd.champion_keys(version)["Elise"])
     champion_names = dd.champion_names(version)
 
-    def build(only_tier: str | None = None) -> dict:
-        s = summarize(cached_games(riot, since, tiers=tiers, indexed_at=indexed_at,
-                                   pending=args.pending, only_tier=only_tier),
+    # Read every game once, cut down to what the summary needs, then summarize each mix.
+    games = [slim_game(g) for g in cached_games(riot, since, tiers=tiers,
+                                                 indexed_at=indexed_at, pending=args.pending)]
+
+    def build(mix: tuple[str, ...] | None = None) -> dict:
+        s = summarize((g for g in games if mix is None or g["tier"] in mix),
                       items, runes, spells, mastery=mastery)
         s["vs_jungler"] = ddragon_champion_ids(s["vs_jungler"], champion_names)
         return s
 
     summary = build()
-    summary["by_tier"] = {r["tier"]: build(r["tier"]) for r in summary["tiers"]}
+    summary["by_tier"] = {tiers_key(mix): build(mix)
+                          for mix in tier_subsets([r["tier"] for r in summary["tiers"]])}
     out = {
         "source": "Riot API (Match-V5): KR solo queue, "
                   f"{' and '.join(r['tier'] for r in summary['tiers'])} players "

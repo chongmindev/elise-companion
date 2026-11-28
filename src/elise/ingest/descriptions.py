@@ -1,0 +1,29 @@
+"""In-game item and rune descriptions from Data Dragon, as plain text for hover tooltips."""
+
+import html
+import re
+
+_BR = re.compile(r"<br\s*/?>", re.IGNORECASE)
+_TAG = re.compile(r"<[^>]+>")
+
+
+def _plain(text: str) -> str:
+    text = _TAG.sub("", _BR.sub("\n", text or ""))
+    lines = [" ".join(line.split()) for line in html.unescape(text).split("\n")]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+
+
+def item_descriptions(item_json: dict) -> dict[int, str]:
+    """item.json -> {item id: description}. Items without one are left out."""
+    out = {}
+    for key, item in item_json["data"].items():
+        text = _plain(item.get("description", ""))
+        if text:
+            out[int(key)] = text
+    return out
+
+
+def rune_descriptions(runes_json: list[dict]) -> dict[int, str]:
+    """runesReforged.json -> {rune id: short description}."""
+    return {r["id"]: text for style in runes_json for slot in style["slots"]
+            for r in slot["runes"] if (text := _plain(r.get("shortDesc", "")))}
