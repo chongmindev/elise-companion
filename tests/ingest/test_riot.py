@@ -286,3 +286,29 @@ def test_division_entries_reads_every_page(tmp_path):
     assert [u.params["page"] for u in seen] == ["1", "2", "3"]
     c.division_entries("diamond", "I")
     assert len(seen) == 3  # cached
+
+
+def test_before_write_runs_before_every_cache_save_and_can_stop_it(tmp_path):
+    clock = FakeClock()
+    limiter = RateLimiter([(20, 1), (100, 120)], clock.time, clock.sleep)
+    http = httpx.Client(transport=httpx.MockTransport(
+        lambda req: httpx.Response(200, json={"championPoints": 1})))
+    checks = []
+
+    class Full(Exception):
+        pass
+
+    def before_write():
+        checks.append(1)
+        if len(checks) == 2:
+            raise Full
+
+    c = RiotClient(http, KEY, tmp_path, limiter, sleep=clock.sleep, now=clock.wall,
+                   before_write=before_write)
+    c.mastery("p1", 60)
+    c.mastery("p1", 60)  # cached: no save, no check
+    with pytest.raises(Full):
+        c.mastery("p2", 60)
+    assert len(checks) == 2
+    assert read_cached(tmp_path / "riot" / "mastery" / "60" / "p1.json") == {"championPoints": 1}
+    assert read_cached(tmp_path / "riot" / "mastery" / "60" / "p2.json") is None

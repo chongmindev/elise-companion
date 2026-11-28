@@ -119,6 +119,7 @@ class RiotClient:
         now: Callable[[], float] = time.time,
         note: Callable[[str], None] = lambda s: None,
         reload_key: Callable[[], str] | None = None,
+        before_write: Callable[[], None] | None = None,
     ):
         self.http = http
         self.key = api_key
@@ -128,6 +129,7 @@ class RiotClient:
         self.now = now
         self.note = note  # reports waits and retries, so a long pause is never silent
         self.reload_key = reload_key  # when set, an expired key waits for a new one in .env
+        self.before_write = before_write  # runs before every cache save; may raise to stop
         self._key_noted = False
 
     def _cached(self, path: Path, url: str, params: dict | None = None,
@@ -142,6 +144,8 @@ class RiotClient:
         except OSError:
             pass
         data = self._fetch(url, params)
+        if self.before_write:
+            self.before_write()
         _write_gz(path, _MISSING if data is None else data)
         return data
 

@@ -65,6 +65,7 @@ def main() -> None:
 
     def save(games: list[dict]) -> None:
         nonlocal index
+        check_disk()
         index = merge_index(index, games)
         out.write_text(json.dumps(index, indent=1), encoding="utf-8")
 
@@ -81,7 +82,8 @@ def main() -> None:
         dd = DataDragon(http, paths.cache_dir())
         elise = dd.champion_keys(dd.latest_version())["Elise"]
         riot = RiotClient(http, key, paths.cache_dir(), RateLimiter(DEV_KEY_LIMITS), note=log,
-                          reload_key=lambda: load_api_key(ROOT / ".env"))
+                          reload_key=lambda: load_api_key(ROOT / ".env"),
+                         before_write=check_disk)
 
         for tier, division in groups(tiers):
             name = f"{tier} {division}" if division else tier
