@@ -179,6 +179,9 @@ def test_cached_games_label_tiers_and_skip_games_not_yet_indexed(tmp_path):
     games = cached_games(tmp_path, 0, tiers={"KR_1": "diamond I"}, indexed_at=1_000)
     assert sorted((g["match"]["info"]["gameCreation"], g["tier"]) for g in games) == [
         (1, "Diamond I"), (1, "Master+")]
+    only = cached_games(tmp_path, 0, tiers={"KR_1": "diamond I"}, indexed_at=1_000,
+                        only_tier="Master+")
+    assert [g["tier"] for g in only] == ["Master+"]
 
 
 def test_summarize_counts_tiers_best_first():

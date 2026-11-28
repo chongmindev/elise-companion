@@ -232,3 +232,27 @@ def test_stats_page_shows_top_players_builds():
 def test_stats_page_without_top_players_has_no_section():
     assert 'id="top-players"' not in app({**STATS, "top_players": []}).get("/stats").text
     assert 'id="top-players"' not in app(STATS).get("/stats").text
+
+
+BY_TIER = {**STATS,
+           "tiers": [{"tier": "Master+", "games": 30, "wins": 18},
+                     {"tier": "Diamond I", "games": 70, "wins": 38}],
+           "by_tier": {"Master+": {**STATS, "games": 30, "wins": 18},
+                       "Diamond I": {**STATS, "games": 70, "wins": 38}}}
+
+
+def test_stats_page_links_to_each_tier():
+    text = app(BY_TIER).get("/stats").text
+    assert 'href="/stats?tier=Master%2B"' in text and 'href="/stats?tier=Diamond%20I"' in text
+    assert 'aria-current="page">All tiers' in text and "<b>100 games</b>" in text
+
+
+def test_stats_page_filtered_to_one_tier():
+    text = app(BY_TIER).get("/stats", params={"tier": "Diamond I"}).text
+    assert "<b>70 games</b>" in text and 'aria-current="page">Diamond I' in text
+    assert 'id="by-tier"' not in text
+
+
+def test_stats_page_unknown_tier_is_404():
+    assert app(BY_TIER).get("/stats", params={"tier": "Iron IV"}).status_code == 404
+    assert app(STATS).get("/stats", params={"tier": "Master+"}).status_code == 404

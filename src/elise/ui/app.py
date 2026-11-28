@@ -112,9 +112,16 @@ def create_app(
         )
 
     @app.get("/stats", response_class=HTMLResponse)
-    def stats_page(request: Request):
+    def stats_page(request: Request, tier: str | None = None):
+        view = stats
+        if tier is not None:
+            by_tier = (stats or {}).get("by_tier", {})
+            if tier not in by_tier:
+                raise HTTPException(404, f"No stats for tier {tier!r}")
+            view = {**stats, **by_tier[tier]}
         return templates.TemplateResponse(
-            request, "stats.html", {"stats": stats, "names": names}
+            request, "stats.html", {"stats": view, "names": names, "tier": tier,
+                                    "tier_names": list((stats or {}).get("by_tier", {}))}
         )
 
     @app.get("/vs/{champion_id}", response_class=HTMLResponse)

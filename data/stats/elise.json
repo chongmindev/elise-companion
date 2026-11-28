@@ -1,75 +1,75 @@
 {
-  "source": "Riot API (Match-V5): KR solo queue, Master+ and Diamond I players with 20,000+ Elise mastery, Elise played in the jungle, last 90 days",
+  "source": "Riot API (Match-V5): KR solo queue, Master+ and Diamond I players with 20,000+ Elise mastery, Elise played in the jungle, last 90 days (Diamond I still downloading)",
   "names_from_ddragon": "16.23.1",
-  "games": 8201,
-  "wins": 4502,
+  "games": 8332,
+  "wins": 4572,
   "patches": [
     {
       "patch": "16.17",
-      "games": 204,
-      "wins": 108
+      "games": 186,
+      "wins": 98
     },
     {
       "patch": "16.18",
-      "games": 382,
-      "wins": 219
+      "games": 387,
+      "wins": 221
     },
     {
       "patch": "16.19",
-      "games": 1002,
-      "wins": 543
+      "games": 1010,
+      "wins": 545
     },
     {
       "patch": "16.20",
-      "games": 1615,
-      "wins": 893
+      "games": 1636,
+      "wins": 905
     },
     {
       "patch": "16.21",
-      "games": 1686,
-      "wins": 933
+      "games": 1703,
+      "wins": 944
     },
     {
       "patch": "16.22",
-      "games": 1832,
-      "wins": 996
+      "games": 1855,
+      "wins": 1007
     },
     {
       "patch": "16.23",
-      "games": 1480,
-      "wins": 810
+      "games": 1555,
+      "wins": 852
     }
   ],
   "tiers": [
     {
       "tier": "Master+",
-      "games": 3750,
-      "wins": 2071
+      "games": 3748,
+      "wins": 2069
     },
     {
       "tier": "Diamond I",
-      "games": 4451,
-      "wins": 2431
+      "games": 4584,
+      "wins": 2503
     }
   ],
   "keystones": [
     {
       "id": 8128,
       "name": "Dark Harvest",
-      "games": 5510,
-      "wins": 3053
+      "games": 5623,
+      "wins": 3114
     },
     {
       "id": 8112,
       "name": "Electrocute",
-      "games": 1738,
-      "wins": 944
+      "games": 1756,
+      "wins": 952
     },
     {
       "id": 8005,
       "name": "Press the Attack",
-      "games": 553,
-      "wins": 291
+      "games": 554,
+      "wins": 293
     },
     {
       "id": 8230,
@@ -86,8 +86,8 @@
     {
       "id": 8369,
       "name": "First Strike",
-      "games": 30,
-      "wins": 14
+      "games": 29,
+      "wins": 13
     },
     {
       "id": 8021,
@@ -136,8 +136,8 @@
         8014,
         9111
       ],
-      "games": 1373,
-      "wins": 760
+      "games": 1464,
+      "wins": 813
     },
     {
       "primary": "Domination",
@@ -160,8 +160,8 @@
         9111,
         8014
       ],
-      "games": 1340,
-      "wins": 781
+      "games": 1331,
+      "wins": 778
     },
     {
       "primary": "Domination",
@@ -184,8 +184,8 @@
         9111,
         8014
       ],
-      "games": 812,
-      "wins": 450
+      "games": 814,
+      "wins": 449
     },
     {
       "primary": "Domination",
@@ -208,8 +208,8 @@
         8014,
         9111
       ],
-      "games": 441,
-      "wins": 248
+      "games": 443,
+      "wins": 249
     },
     {
       "primary": "Domination",
@@ -232,8 +232,8 @@
         9111,
         8014
       ],
-      "games": 349,
-      "wins": 196
+      "games": 356,
+      "wins": 197
     },
     {
       "primary": "Domination",
@@ -256,8 +256,8 @@
         8275,
         8232
       ],
-      "games": 282,
-      "wins": 137
+      "games": 289,
+      "wins": 139
     },
     {
       "primary": "Domination",
@@ -304,8 +304,8 @@
         8275,
         8232
       ],
-      "games": 233,
-      "wins": 116
+      "games": 237,
+      "wins": 117
     },
     {
       "primary": "Domination",
@@ -366,8 +366,8 @@
         4,
         11
       ],
-      "games": 8189,
-      "wins": 4499
+      "games": 8319,
+      "wins": 4568
     },
     {
       "spells": [
@@ -395,6 +395,18 @@
     },
     {
       "spells": [
+        "Cleanse",
+        "Smite"
+      ],
+      "ids": [
+        1,
+        11
+      ],
+      "games": 1,
+      "wins": 1
+    },
+    {
+      "spells": [
         "Ghost",
         "Smite"
       ],
@@ -416,8 +428,8 @@
         2003,
         1101
       ],
-      "games": 4492,
-      "wins": 2490
+      "games": 4528,
+      "wins": 2509
     },
     {
       "items": [
@@ -426,8 +438,8 @@
       "ids": [
         1101
       ],
-      "games": 1781,
-      "wins": 984
+      "games": 1818,
+      "wins": 1000
     },
     {
       "items": [
@@ -439,7 +451,7 @@
         2003
       ],
       "games": 1577,
-      "wins": 845
+      "wins": 844
     },
     {
       "items": [
@@ -448,8 +460,8 @@
       "ids": [
         1102
       ],
-      "games": 305,
-      "wins": 166
+      "games": 361,
+      "wins": 202
     },
     {
       "items": [
@@ -530,26 +542,26 @@
     {
       "id": 3100,
       "name": "Lich Bane",
-      "games": 5335,
-      "wins": 2942
+      "games": 5375,
+      "wins": 2960
     },
     {
       "id": 4646,
       "name": "Stormsurge",
-      "games": 2237,
-      "wins": 1256
+      "games": 2322,
+      "wins": 1303
     },
     {
       "id": 6653,
       "name": "Liandry's Torment",
-      "games": 135,
+      "games": 134,
       "wins": 76
     },
     {
       "id": 3152,
       "name": "Hextech Rocketbelt",
-      "games": 127,
-      "wins": 58
+      "games": 128,
+      "wins": 60
     },
     {
       "id": 2510,
@@ -600,8 +612,8 @@
         4645,
         3157
       ],
-      "games": 1178,
-      "wins": 684
+      "games": 1184,
+      "wins": 686
     },
     {
       "items": [
@@ -614,8 +626,8 @@
         4645,
         3135
       ],
-      "games": 568,
-      "wins": 353
+      "games": 572,
+      "wins": 355
     },
     {
       "items": [
@@ -628,8 +640,8 @@
         4645,
         3157
       ],
-      "games": 502,
-      "wins": 291
+      "games": 521,
+      "wins": 302
     },
     {
       "items": [
@@ -642,8 +654,8 @@
         4645,
         3089
       ],
-      "games": 293,
-      "wins": 193
+      "games": 302,
+      "wins": 199
     },
     {
       "items": [
@@ -656,22 +668,8 @@
         4645,
         3135
       ],
-      "games": 171,
-      "wins": 100
-    },
-    {
-      "items": [
-        "Lich Bane",
-        "Zhonya's Hourglass",
-        "Shadowflame"
-      ],
-      "ids": [
-        3100,
-        3157,
-        4645
-      ],
-      "games": 101,
-      "wins": 61
+      "games": 181,
+      "wins": 106
     },
     {
       "items": [
@@ -684,8 +682,22 @@
         4646,
         3157
       ],
-      "games": 100,
+      "games": 101,
       "wins": 60
+    },
+    {
+      "items": [
+        "Lich Bane",
+        "Zhonya's Hourglass",
+        "Shadowflame"
+      ],
+      "ids": [
+        3100,
+        3157,
+        4645
+      ],
+      "games": 97,
+      "wins": 59
     },
     {
       "items": [
@@ -698,8 +710,8 @@
         3157,
         4645
       ],
-      "games": 95,
-      "wins": 63
+      "games": 96,
+      "wins": 64
     },
     {
       "items": [
@@ -734,8 +746,8 @@
     {
       "id": 3020,
       "name": "Sorcerer's Shoes",
-      "games": 7426,
-      "wins": 4123
+      "games": 7553,
+      "wins": 4191
     },
     {
       "id": 3111,
@@ -777,8 +789,8 @@
   "skill_max": [
     {
       "order": "QWE",
-      "games": 7923,
-      "wins": 4344
+      "games": 8053,
+      "wins": 4413
     },
     {
       "order": "QEW",
@@ -787,8 +799,8 @@
     },
     {
       "order": "WQE",
-      "games": 102,
-      "wins": 63
+      "games": 103,
+      "wins": 64
     },
     {
       "order": "WEQ",
@@ -804,32 +816,32 @@
   "first_three_skills": [
     {
       "order": "WQE",
-      "games": 6623,
-      "wins": 3648
+      "games": 6728,
+      "wins": 3707
     },
     {
       "order": "QWE",
-      "games": 988,
-      "wins": 542
+      "games": 1000,
+      "wins": 548
     },
     {
       "order": "WQQ",
-      "games": 196,
-      "wins": 106
+      "games": 201,
+      "wins": 107
     },
     {
       "order": "QEW",
-      "games": 83,
-      "wins": 59
+      "games": 86,
+      "wins": 61
     },
     {
       "order": "EWQ",
-      "games": 58,
-      "wins": 28
+      "games": 60,
+      "wins": 29
     },
     {
       "order": "EQW",
-      "games": 49,
+      "games": 50,
       "wins": 23
     },
     {
@@ -839,8 +851,8 @@
     },
     {
       "order": "WEQ",
-      "games": 42,
-      "wins": 20
+      "games": 43,
+      "wins": 21
     },
     {
       "order": "EWE",
@@ -856,43 +868,43 @@
   "vs_jungler": [
     {
       "champion": "LeeSin",
-      "games": 1249,
-      "wins": 717
+      "games": 1263,
+      "wins": 723
     },
     {
       "champion": "Qiyana",
-      "games": 514,
-      "wins": 265
+      "games": 521,
+      "wins": 267
     },
     {
       "champion": "Nidalee",
-      "games": 458,
-      "wins": 241
+      "games": 460,
+      "wins": 242
     },
     {
       "champion": "JarvanIV",
-      "games": 320,
-      "wins": 177
+      "games": 328,
+      "wins": 183
     },
     {
       "champion": "Talon",
-      "games": 276,
-      "wins": 151
+      "games": 282,
+      "wins": 156
     },
     {
       "champion": "Graves",
-      "games": 273,
-      "wins": 157
+      "games": 277,
+      "wins": 160
     },
     {
       "champion": "Hecarim",
-      "games": 271,
+      "games": 272,
       "wins": 132
     },
     {
       "champion": "Sylas",
-      "games": 261,
-      "wins": 142
+      "games": 269,
+      "wins": 149
     },
     {
       "champion": "Naafiri",
@@ -901,78 +913,78 @@
     },
     {
       "champion": "Khazix",
-      "games": 211,
-      "wins": 116
+      "games": 214,
+      "wins": 117
     },
     {
       "champion": "Viego",
-      "games": 206,
-      "wins": 115
+      "games": 211,
+      "wins": 117
     },
     {
       "champion": "Jayce",
-      "games": 203,
-      "wins": 122
+      "games": 207,
+      "wins": 125
     },
     {
       "champion": "MasterYi",
-      "games": 197,
-      "wins": 114
+      "games": 199,
+      "wins": 115
     },
     {
       "champion": "Taliyah",
-      "games": 182,
-      "wins": 100
+      "games": 188,
+      "wins": 103
     },
     {
       "champion": "Vi",
-      "games": 182,
-      "wins": 108
+      "games": 187,
+      "wins": 110
     },
     {
       "champion": "Kindred",
-      "games": 171,
-      "wins": 93
+      "games": 173,
+      "wins": 94
     },
     {
       "champion": "XinZhao",
-      "games": 162,
-      "wins": 83
+      "games": 168,
+      "wins": 88
     },
     {
       "champion": "Lillia",
-      "games": 158,
-      "wins": 92
-    },
-    {
-      "champion": "Ekko",
-      "games": 152,
-      "wins": 81
+      "games": 160,
+      "wins": 94
     },
     {
       "champion": "MonkeyKing",
-      "games": 150,
-      "wins": 73
+      "games": 155,
+      "wins": 76
+    },
+    {
+      "champion": "Ekko",
+      "games": 154,
+      "wins": 82
     },
     {
       "champion": "Zyra",
-      "games": 136,
-      "wins": 71
+      "games": 137,
+      "wins": 72
     },
     {
       "champion": "RekSai",
-      "games": 129,
-      "wins": 58
-    },
-    {
-      "champion": "Zac",
-      "games": 122,
-      "wins": 61
+      "games": 132,
+      "wins": 59
     },
     {
       "champion": "Kayn",
-      "games": 120,
-      "wins": 65
+      "games": 125,
+      "wins": 67
+    },
+    {
+      "champion": "Zac",
+      "games": 123,
+      "wins": 62
     },
     {
       "champion": "Rengar",
@@ -981,33 +993,33 @@
     },
     {
       "champion": "Evelynn",
-      "games": 110,
-      "wins": 60
+      "games": 113,
+      "wins": 61
     },
     {
       "champion": "Shaco",
-      "games": 107,
+      "games": 109,
       "wins": 62
     },
     {
       "champion": "Chogath",
-      "games": 101,
-      "wins": 58
+      "games": 104,
+      "wins": 60
     },
     {
       "champion": "Nocturne",
-      "games": 98,
-      "wins": 64
+      "games": 99,
+      "wins": 65
     },
     {
       "champion": "Belveth",
-      "games": 93,
-      "wins": 50
+      "games": 92,
+      "wins": 49
     },
     {
       "champion": "Karthus",
-      "games": 81,
-      "wins": 41
+      "games": 82,
+      "wins": 42
     },
     {
       "champion": "Zed",
@@ -1021,7 +1033,7 @@
     },
     {
       "champion": "Briar",
-      "games": 69,
+      "games": 70,
       "wins": 40
     },
     {
@@ -1037,7 +1049,7 @@
     {
       "champion": "Fiddlesticks",
       "games": 65,
-      "wins": 37
+      "wins": 36
     },
     {
       "champion": "Locke",
@@ -1045,18 +1057,18 @@
       "wins": 33
     },
     {
+      "champion": "Warwick",
+      "games": 54,
+      "wins": 26
+    },
+    {
       "champion": "Ivern",
       "games": 51,
       "wins": 31
     },
     {
-      "champion": "Warwick",
-      "games": 50,
-      "wins": 26
-    },
-    {
       "champion": "Fizz",
-      "games": 47,
+      "games": 46,
       "wins": 31
     },
     {
@@ -1066,23 +1078,23 @@
     },
     {
       "champion": "Sejuani",
-      "games": 40,
+      "games": 41,
       "wins": 17
     },
     {
       "champion": "Skarner",
-      "games": 38,
-      "wins": 17
-    },
-    {
-      "champion": "Rammus",
-      "games": 35,
-      "wins": 16
+      "games": 39,
+      "wins": 18
     },
     {
       "champion": "Aatrox",
-      "games": 34,
+      "games": 36,
       "wins": 20
+    },
+    {
+      "champion": "Rammus",
+      "games": 36,
+      "wins": 17
     },
     {
       "champion": "Udyr",
@@ -1091,13 +1103,13 @@
     },
     {
       "champion": "Maokai",
-      "games": 30,
-      "wins": 13
+      "games": 32,
+      "wins": 14
     },
     {
       "champion": "Gragas",
-      "games": 27,
-      "wins": 17
+      "games": 28,
+      "wins": 18
     },
     {
       "champion": "Gwen",
@@ -1105,14 +1117,14 @@
       "wins": 11
     },
     {
+      "champion": "Shyvana",
+      "games": 20,
+      "wins": 11
+    },
+    {
       "champion": "Darius",
       "games": 19,
       "wins": 13
-    },
-    {
-      "champion": "Shyvana",
-      "games": 19,
-      "wins": 10
     },
     {
       "champion": "Olaf",
@@ -1130,8 +1142,18 @@
       "wins": 9
     },
     {
+      "champion": "Jax",
+      "games": 14,
+      "wins": 9
+    },
+    {
       "champion": "Quinn",
       "games": 14,
+      "wins": 8
+    },
+    {
+      "champion": "Amumu",
+      "games": 13,
       "wins": 8
     },
     {
@@ -1145,24 +1167,19 @@
       "wins": 4
     },
     {
-      "champion": "Jax",
-      "games": 11,
-      "wins": 8
-    },
-    {
       "champion": "Trundle",
       "games": 11,
       "wins": 7
     },
     {
-      "champion": "Amumu",
-      "games": 10,
-      "wins": 6
-    },
-    {
       "champion": "Brand",
       "games": 10,
       "wins": 4
+    },
+    {
+      "champion": "Rumble",
+      "games": 8,
+      "wins": 3
     },
     {
       "champion": "Volibear",
@@ -1178,11 +1195,6 @@
       "champion": "Morgana",
       "games": 7,
       "wins": 6
-    },
-    {
-      "champion": "Rumble",
-      "games": 7,
-      "wins": 3
     },
     {
       "champion": "Camille",
@@ -1342,7 +1354,7 @@
       }
     },
     {
-      "rank": 9,
+      "rank": 10,
       "mastery": 2.0,
       "tier": "Master+",
       "games": 102,
@@ -1372,7 +1384,7 @@
       }
     },
     {
-      "rank": 10,
+      "rank": 12,
       "mastery": 1.9,
       "tier": "Master+",
       "games": 26,
@@ -1402,7 +1414,7 @@
       }
     },
     {
-      "rank": 11,
+      "rank": 13,
       "mastery": 1.9,
       "tier": "Diamond I",
       "games": 90,
@@ -1432,7 +1444,7 @@
       }
     },
     {
-      "rank": 12,
+      "rank": 14,
       "mastery": 1.8,
       "tier": "Master+",
       "games": 75,
@@ -1462,7 +1474,7 @@
       }
     },
     {
-      "rank": 13,
+      "rank": 15,
       "mastery": 1.8,
       "tier": "Master+",
       "games": 70,
@@ -1492,7 +1504,7 @@
       }
     },
     {
-      "rank": 14,
+      "rank": 16,
       "mastery": 1.5,
       "tier": "Diamond I",
       "games": 32,
@@ -1522,7 +1534,7 @@
       }
     },
     {
-      "rank": 16,
+      "rank": 18,
       "mastery": 1.5,
       "tier": "Master+",
       "games": 70,
@@ -1551,5 +1563,2991 @@
         "games": 39
       }
     }
-  ]
+  ],
+  "by_tier": {
+    "Master+": {
+      "games": 3748,
+      "wins": 2069,
+      "patches": [
+        {
+          "patch": "16.17",
+          "games": 21,
+          "wins": 9
+        },
+        {
+          "patch": "16.18",
+          "games": 42,
+          "wins": 23
+        },
+        {
+          "patch": "16.19",
+          "games": 172,
+          "wins": 74
+        },
+        {
+          "patch": "16.20",
+          "games": 471,
+          "wins": 266
+        },
+        {
+          "patch": "16.21",
+          "games": 829,
+          "wins": 471
+        },
+        {
+          "patch": "16.22",
+          "games": 1276,
+          "wins": 701
+        },
+        {
+          "patch": "16.23",
+          "games": 937,
+          "wins": 525
+        }
+      ],
+      "tiers": [
+        {
+          "tier": "Master+",
+          "games": 3748,
+          "wins": 2069
+        }
+      ],
+      "keystones": [
+        {
+          "id": 8128,
+          "name": "Dark Harvest",
+          "games": 2427,
+          "wins": 1351
+        },
+        {
+          "id": 8112,
+          "name": "Electrocute",
+          "games": 897,
+          "wins": 503
+        },
+        {
+          "id": 8005,
+          "name": "Press the Attack",
+          "games": 246,
+          "wins": 121
+        },
+        {
+          "id": 8230,
+          "name": "Stormraider's Surge",
+          "games": 135,
+          "wins": 74
+        },
+        {
+          "id": 8369,
+          "name": "First Strike",
+          "games": 23,
+          "wins": 10
+        },
+        {
+          "id": 8010,
+          "name": "Conqueror",
+          "games": 14,
+          "wins": 7
+        },
+        {
+          "id": 8229,
+          "name": "Arcane Comet",
+          "games": 5,
+          "wins": 2
+        },
+        {
+          "id": 9923,
+          "name": "Hail of Blades",
+          "games": 1,
+          "wins": 1
+        }
+      ],
+      "rune_pages": [
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Dark Harvest",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Triumph",
+            "Coup de Grace"
+          ],
+          "rune_ids": [
+            8128,
+            8143,
+            8137,
+            8135,
+            9111,
+            8014
+          ],
+          "games": 885,
+          "wins": 518
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Electrocute",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Triumph",
+            "Coup de Grace"
+          ],
+          "rune_ids": [
+            8112,
+            8143,
+            8137,
+            8135,
+            9111,
+            8014
+          ],
+          "games": 520,
+          "wins": 294
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Dark Harvest",
+            "Cheap Shot",
+            "Grisly Mementos",
+            "Relentless Hunter",
+            "Coup de Grace",
+            "Triumph"
+          ],
+          "rune_ids": [
+            8128,
+            8126,
+            8140,
+            8105,
+            8014,
+            9111
+          ],
+          "games": 378,
+          "wins": 212
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Dark Harvest",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Coup de Grace",
+            "Triumph"
+          ],
+          "rune_ids": [
+            8128,
+            8143,
+            8137,
+            8135,
+            8014,
+            9111
+          ],
+          "games": 196,
+          "wins": 110
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Dark Harvest",
+            "Sudden Impact",
+            "Grisly Mementos",
+            "Relentless Hunter",
+            "Coup de Grace",
+            "Triumph"
+          ],
+          "rune_ids": [
+            8128,
+            8143,
+            8140,
+            8105,
+            8014,
+            9111
+          ],
+          "games": 150,
+          "wins": 81
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Dark Harvest",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Relentless Hunter",
+            "Triumph",
+            "Coup de Grace"
+          ],
+          "rune_ids": [
+            8128,
+            8143,
+            8137,
+            8105,
+            9111,
+            8014
+          ],
+          "games": 133,
+          "wins": 70
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Electrocute",
+            "Cheap Shot",
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Triumph",
+            "Coup de Grace"
+          ],
+          "rune_ids": [
+            8112,
+            8126,
+            8137,
+            8135,
+            9111,
+            8014
+          ],
+          "games": 101,
+          "wins": 60
+        },
+        {
+          "primary": "Sorcery",
+          "primary_id": 8200,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Stormraider's Surge",
+            "Nimbus Cloak",
+            "Transcendence",
+            "Waterwalking",
+            "Legend: Alacrity",
+            "Cut Down"
+          ],
+          "rune_ids": [
+            8230,
+            8275,
+            8210,
+            8232,
+            9104,
+            8017
+          ],
+          "games": 94,
+          "wins": 47
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Dark Harvest",
+            "Sudden Impact",
+            "Grisly Mementos",
+            "Relentless Hunter",
+            "Legend: Alacrity",
+            "Last Stand"
+          ],
+          "rune_ids": [
+            8128,
+            8143,
+            8140,
+            8105,
+            9104,
+            8299
+          ],
+          "games": 74,
+          "wins": 41
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Dark Harvest",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Relentless Hunter",
+            "Coup de Grace",
+            "Triumph"
+          ],
+          "rune_ids": [
+            8128,
+            8143,
+            8137,
+            8105,
+            8014,
+            9111
+          ],
+          "games": 70,
+          "wins": 38
+        }
+      ],
+      "summoner_spells": [
+        {
+          "spells": [
+            "Flash",
+            "Smite"
+          ],
+          "ids": [
+            4,
+            11
+          ],
+          "games": 3738,
+          "wins": 2067
+        },
+        {
+          "spells": [
+            "Ignite",
+            "Smite"
+          ],
+          "ids": [
+            14,
+            11
+          ],
+          "games": 6,
+          "wins": 1
+        },
+        {
+          "spells": [
+            "Exhaust",
+            "Smite"
+          ],
+          "ids": [
+            3,
+            11
+          ],
+          "games": 4,
+          "wins": 1
+        }
+      ],
+      "starting_items": [
+        {
+          "items": [
+            "Health Potion",
+            "Scorchclaw Pup"
+          ],
+          "ids": [
+            2003,
+            1101
+          ],
+          "games": 2139,
+          "wins": 1171
+        },
+        {
+          "items": [
+            "Gustwalker Hatchling",
+            "Health Potion"
+          ],
+          "ids": [
+            1102,
+            2003
+          ],
+          "games": 838,
+          "wins": 472
+        },
+        {
+          "items": [
+            "Scorchclaw Pup"
+          ],
+          "ids": [
+            1101
+          ],
+          "games": 620,
+          "wins": 344
+        },
+        {
+          "items": [
+            "Gustwalker Hatchling"
+          ],
+          "ids": [
+            1102
+          ],
+          "games": 128,
+          "wins": 70
+        },
+        {
+          "items": [
+            "Health Potion",
+            "Mosstomper Seedling"
+          ],
+          "ids": [
+            2003,
+            1103
+          ],
+          "games": 9,
+          "wins": 6
+        },
+        {
+          "items": [
+            "Mosstomper Seedling"
+          ],
+          "ids": [
+            1103
+          ],
+          "games": 2,
+          "wins": 1
+        },
+        {
+          "items": [
+            "Dark Seal",
+            "Scorchclaw Pup"
+          ],
+          "ids": [
+            1082,
+            1101
+          ],
+          "games": 1,
+          "wins": 1
+        },
+        {
+          "items": [
+            "Dark Seal",
+            "Gustwalker Hatchling",
+            "Health Potion"
+          ],
+          "ids": [
+            1082,
+            1102,
+            2003
+          ],
+          "games": 1,
+          "wins": 1
+        },
+        {
+          "items": [
+            "Health Potion",
+            "Health Potion"
+          ],
+          "ids": [
+            2003,
+            2003
+          ],
+          "games": 1,
+          "wins": 1
+        },
+        {
+          "items": [
+            "Control Ward",
+            "Health Potion",
+            "Scorchclaw Pup"
+          ],
+          "ids": [
+            2055,
+            2003,
+            1101
+          ],
+          "games": 1,
+          "wins": 0
+        }
+      ],
+      "first_item": [
+        {
+          "id": 3100,
+          "name": "Lich Bane",
+          "games": 2747,
+          "wins": 1536
+        },
+        {
+          "id": 4646,
+          "name": "Stormsurge",
+          "games": 758,
+          "wins": 422
+        },
+        {
+          "id": 3152,
+          "name": "Hextech Rocketbelt",
+          "games": 63,
+          "wins": 31
+        },
+        {
+          "id": 2510,
+          "name": "Dusk and Dawn",
+          "games": 28,
+          "wins": 12
+        },
+        {
+          "id": 6653,
+          "name": "Liandry's Torment",
+          "games": 22,
+          "wins": 9
+        },
+        {
+          "id": 4645,
+          "name": "Shadowflame",
+          "games": 18,
+          "wins": 13
+        },
+        {
+          "id": 3115,
+          "name": "Nashor's Tooth",
+          "games": 4,
+          "wins": 1
+        },
+        {
+          "id": 3089,
+          "name": "Rabadon's Deathcap",
+          "games": 1,
+          "wins": 1
+        },
+        {
+          "id": 3116,
+          "name": "Rylai's Crystal Scepter",
+          "games": 1,
+          "wins": 1
+        },
+        {
+          "id": 3137,
+          "name": "Cryptbloom",
+          "games": 1,
+          "wins": 0
+        }
+      ],
+      "core_items": [
+        {
+          "items": [
+            "Lich Bane",
+            "Shadowflame",
+            "Zhonya's Hourglass"
+          ],
+          "ids": [
+            3100,
+            4645,
+            3157
+          ],
+          "games": 597,
+          "wins": 348
+        },
+        {
+          "items": [
+            "Lich Bane",
+            "Shadowflame",
+            "Void Staff"
+          ],
+          "ids": [
+            3100,
+            4645,
+            3135
+          ],
+          "games": 346,
+          "wins": 217
+        },
+        {
+          "items": [
+            "Stormsurge",
+            "Shadowflame",
+            "Zhonya's Hourglass"
+          ],
+          "ids": [
+            4646,
+            4645,
+            3157
+          ],
+          "games": 144,
+          "wins": 76
+        },
+        {
+          "items": [
+            "Lich Bane",
+            "Shadowflame",
+            "Rabadon's Deathcap"
+          ],
+          "ids": [
+            3100,
+            4645,
+            3089
+          ],
+          "games": 139,
+          "wins": 92
+        },
+        {
+          "items": [
+            "Stormsurge",
+            "Shadowflame",
+            "Void Staff"
+          ],
+          "ids": [
+            4646,
+            4645,
+            3135
+          ],
+          "games": 61,
+          "wins": 37
+        },
+        {
+          "items": [
+            "Lich Bane",
+            "Zhonya's Hourglass",
+            "Shadowflame"
+          ],
+          "ids": [
+            3100,
+            3157,
+            4645
+          ],
+          "games": 45,
+          "wins": 30
+        },
+        {
+          "items": [
+            "Lich Bane",
+            "Shadowflame",
+            "Banshee's Veil"
+          ],
+          "ids": [
+            3100,
+            4645,
+            3102
+          ],
+          "games": 43,
+          "wins": 25
+        },
+        {
+          "items": [
+            "Lich Bane",
+            "Shadowflame",
+            "Cryptbloom"
+          ],
+          "ids": [
+            3100,
+            4645,
+            3137
+          ],
+          "games": 36,
+          "wins": 24
+        },
+        {
+          "items": [
+            "Lich Bane",
+            "Stormsurge",
+            "Zhonya's Hourglass"
+          ],
+          "ids": [
+            3100,
+            4646,
+            3157
+          ],
+          "games": 33,
+          "wins": 22
+        },
+        {
+          "items": [
+            "Stormsurge",
+            "Zhonya's Hourglass",
+            "Shadowflame"
+          ],
+          "ids": [
+            4646,
+            3157,
+            4645
+          ],
+          "games": 26,
+          "wins": 19
+        }
+      ],
+      "boots": [
+        {
+          "id": 3020,
+          "name": "Sorcerer's Shoes",
+          "games": 3408,
+          "wins": 1908
+        },
+        {
+          "id": 3111,
+          "name": "Mercury's Treads",
+          "games": 25,
+          "wins": 18
+        },
+        {
+          "id": 3009,
+          "name": "Boots of Swiftness",
+          "games": 12,
+          "wins": 9
+        },
+        {
+          "id": 3047,
+          "name": "Plated Steelcaps",
+          "games": 11,
+          "wins": 8
+        },
+        {
+          "id": 3158,
+          "name": "Ionian Boots of Lucidity",
+          "games": 11,
+          "wins": 3
+        },
+        {
+          "id": 3008,
+          "name": "Gluttonous Greaves",
+          "games": 6,
+          "wins": 5
+        }
+      ],
+      "skill_max": [
+        {
+          "order": "QWE",
+          "games": 3604,
+          "wins": 1984
+        },
+        {
+          "order": "QEW",
+          "games": 107,
+          "wins": 62
+        },
+        {
+          "order": "WQE",
+          "games": 36,
+          "wins": 23
+        },
+        {
+          "order": "EQW",
+          "games": 1,
+          "wins": 0
+        }
+      ],
+      "first_three_skills": [
+        {
+          "order": "WQE",
+          "games": 3042,
+          "wins": 1677
+        },
+        {
+          "order": "QWE",
+          "games": 437,
+          "wins": 239
+        },
+        {
+          "order": "WQQ",
+          "games": 79,
+          "wins": 48
+        },
+        {
+          "order": "QEW",
+          "games": 41,
+          "wins": 32
+        },
+        {
+          "order": "EWQ",
+          "games": 36,
+          "wins": 15
+        },
+        {
+          "order": "EQW",
+          "games": 32,
+          "wins": 15
+        },
+        {
+          "order": "WEQ",
+          "games": 17,
+          "wins": 11
+        },
+        {
+          "order": "QWQ",
+          "games": 15,
+          "wins": 6
+        }
+      ],
+      "vs_jungler": [
+        {
+          "champion": "LeeSin",
+          "games": 541,
+          "wins": 313
+        },
+        {
+          "champion": "Nidalee",
+          "games": 251,
+          "wins": 132
+        },
+        {
+          "champion": "Qiyana",
+          "games": 230,
+          "wins": 120
+        },
+        {
+          "champion": "JarvanIV",
+          "games": 140,
+          "wins": 69
+        },
+        {
+          "champion": "Hecarim",
+          "games": 138,
+          "wins": 71
+        },
+        {
+          "champion": "Talon",
+          "games": 133,
+          "wins": 80
+        },
+        {
+          "champion": "Naafiri",
+          "games": 128,
+          "wins": 69
+        },
+        {
+          "champion": "Graves",
+          "games": 116,
+          "wins": 63
+        },
+        {
+          "champion": "Kindred",
+          "games": 112,
+          "wins": 60
+        },
+        {
+          "champion": "Taliyah",
+          "games": 112,
+          "wins": 63
+        },
+        {
+          "champion": "Jayce",
+          "games": 109,
+          "wins": 72
+        },
+        {
+          "champion": "Sylas",
+          "games": 99,
+          "wins": 60
+        },
+        {
+          "champion": "XinZhao",
+          "games": 86,
+          "wins": 42
+        },
+        {
+          "champion": "Khazix",
+          "games": 83,
+          "wins": 42
+        },
+        {
+          "champion": "Viego",
+          "games": 83,
+          "wins": 44
+        },
+        {
+          "champion": "MasterYi",
+          "games": 76,
+          "wins": 46
+        },
+        {
+          "champion": "Vi",
+          "games": 76,
+          "wins": 43
+        },
+        {
+          "champion": "Zyra",
+          "games": 73,
+          "wins": 40
+        },
+        {
+          "champion": "Ekko",
+          "games": 71,
+          "wins": 37
+        },
+        {
+          "champion": "Lillia",
+          "games": 70,
+          "wins": 45
+        },
+        {
+          "champion": "RekSai",
+          "games": 64,
+          "wins": 26
+        },
+        {
+          "champion": "Rengar",
+          "games": 61,
+          "wins": 36
+        },
+        {
+          "champion": "Evelynn",
+          "games": 60,
+          "wins": 35
+        },
+        {
+          "champion": "MonkeyKing",
+          "games": 55,
+          "wins": 30
+        },
+        {
+          "champion": "Shaco",
+          "games": 50,
+          "wins": 29
+        },
+        {
+          "champion": "Kayn",
+          "games": 47,
+          "wins": 20
+        },
+        {
+          "champion": "Karthus",
+          "games": 45,
+          "wins": 20
+        },
+        {
+          "champion": "Zac",
+          "games": 42,
+          "wins": 21
+        },
+        {
+          "champion": "Belveth",
+          "games": 41,
+          "wins": 17
+        },
+        {
+          "champion": "Chogath",
+          "games": 39,
+          "wins": 23
+        },
+        {
+          "champion": "Nocturne",
+          "games": 37,
+          "wins": 29
+        },
+        {
+          "champion": "Locke",
+          "games": 36,
+          "wins": 24
+        },
+        {
+          "champion": "Nunu",
+          "games": 36,
+          "wins": 21
+        },
+        {
+          "champion": "Pantheon",
+          "games": 35,
+          "wins": 16
+        },
+        {
+          "champion": "Diana",
+          "games": 28,
+          "wins": 12
+        },
+        {
+          "champion": "Fiddlesticks",
+          "games": 28,
+          "wins": 17
+        },
+        {
+          "champion": "Zed",
+          "games": 28,
+          "wins": 16
+        },
+        {
+          "champion": "Briar",
+          "games": 27,
+          "wins": 14
+        },
+        {
+          "champion": "Ambessa",
+          "games": 24,
+          "wins": 12
+        },
+        {
+          "champion": "Ivern",
+          "games": 23,
+          "wins": 15
+        },
+        {
+          "champion": "Fizz",
+          "games": 20,
+          "wins": 12
+        },
+        {
+          "champion": "Aatrox",
+          "games": 16,
+          "wins": 11
+        },
+        {
+          "champion": "Maokai",
+          "games": 15,
+          "wins": 4
+        },
+        {
+          "champion": "Gragas",
+          "games": 14,
+          "wins": 8
+        },
+        {
+          "champion": "Darius",
+          "games": 13,
+          "wins": 9
+        },
+        {
+          "champion": "Gwen",
+          "games": 12,
+          "wins": 7
+        },
+        {
+          "champion": "Olaf",
+          "games": 11,
+          "wins": 7
+        },
+        {
+          "champion": "Rammus",
+          "games": 11,
+          "wins": 6
+        },
+        {
+          "champion": "Udyr",
+          "games": 11,
+          "wins": 8
+        },
+        {
+          "champion": "Warwick",
+          "games": 11,
+          "wins": 6
+        },
+        {
+          "champion": "Zaahen",
+          "games": 11,
+          "wins": 6
+        },
+        {
+          "champion": "Skarner",
+          "games": 10,
+          "wins": 3
+        },
+        {
+          "champion": "Sejuani",
+          "games": 9,
+          "wins": 5
+        },
+        {
+          "champion": "Shyvana",
+          "games": 8,
+          "wins": 5
+        },
+        {
+          "champion": "Quinn",
+          "games": 5,
+          "wins": 3
+        },
+        {
+          "champion": "Shen",
+          "games": 5,
+          "wins": 2
+        },
+        {
+          "champion": "Morgana",
+          "games": 4,
+          "wins": 4
+        },
+        {
+          "champion": "Poppy",
+          "games": 4,
+          "wins": 4
+        },
+        {
+          "champion": "Camille",
+          "games": 3,
+          "wins": 3
+        },
+        {
+          "champion": "DrMundo",
+          "games": 3,
+          "wins": 1
+        },
+        {
+          "champion": "Riven",
+          "games": 3,
+          "wins": 3
+        },
+        {
+          "champion": "Amumu",
+          "games": 2,
+          "wins": 2
+        },
+        {
+          "champion": "Brand",
+          "games": 2,
+          "wins": 1
+        },
+        {
+          "champion": "Jax",
+          "games": 2,
+          "wins": 0
+        },
+        {
+          "champion": "Yone",
+          "games": 2,
+          "wins": 1
+        },
+        {
+          "champion": "Illaoi",
+          "games": 1,
+          "wins": 1
+        },
+        {
+          "champion": "Malphite",
+          "games": 1,
+          "wins": 1
+        },
+        {
+          "champion": "Mordekaiser",
+          "games": 1,
+          "wins": 0
+        },
+        {
+          "champion": "Rumble",
+          "games": 1,
+          "wins": 0
+        },
+        {
+          "champion": "Teemo",
+          "games": 1,
+          "wins": 1
+        },
+        {
+          "champion": "Trundle",
+          "games": 1,
+          "wins": 1
+        },
+        {
+          "champion": "Tryndamere",
+          "games": 1,
+          "wins": 0
+        },
+        {
+          "champion": "Volibear",
+          "games": 1,
+          "wins": 0
+        }
+      ],
+      "top_players": [
+        {
+          "rank": 1,
+          "mastery": 3.1,
+          "tier": "Master+",
+          "games": 89,
+          "wins": 52,
+          "keystone": {
+            "id": 8128,
+            "name": "Dark Harvest",
+            "games": 89
+          },
+          "first_item": {
+            "id": 3100,
+            "name": "Lich Bane",
+            "games": 50
+          },
+          "core": {
+            "ids": [
+              3100,
+              4645,
+              3137
+            ],
+            "items": [
+              "Lich Bane",
+              "Shadowflame",
+              "Cryptbloom"
+            ],
+            "games": 13
+          }
+        },
+        {
+          "rank": 2,
+          "mastery": 2.0,
+          "tier": "Master+",
+          "games": 89,
+          "wins": 49,
+          "keystone": {
+            "id": 8112,
+            "name": "Electrocute",
+            "games": 72
+          },
+          "first_item": {
+            "id": 3100,
+            "name": "Lich Bane",
+            "games": 84
+          },
+          "core": {
+            "ids": [
+              3100,
+              4645,
+              3157
+            ],
+            "items": [
+              "Lich Bane",
+              "Shadowflame",
+              "Zhonya's Hourglass"
+            ],
+            "games": 40
+          }
+        },
+        {
+          "rank": 3,
+          "mastery": 1.9,
+          "tier": "Master+",
+          "games": 20,
+          "wins": 5,
+          "keystone": {
+            "id": 8128,
+            "name": "Dark Harvest",
+            "games": 20
+          },
+          "first_item": {
+            "id": 3100,
+            "name": "Lich Bane",
+            "games": 18
+          },
+          "core": {
+            "ids": [
+              3100,
+              4645,
+              3135
+            ],
+            "items": [
+              "Lich Bane",
+              "Shadowflame",
+              "Void Staff"
+            ],
+            "games": 6
+          }
+        },
+        {
+          "rank": 4,
+          "mastery": 1.8,
+          "tier": "Master+",
+          "games": 67,
+          "wins": 33,
+          "keystone": {
+            "id": 8128,
+            "name": "Dark Harvest",
+            "games": 66
+          },
+          "first_item": {
+            "id": 4646,
+            "name": "Stormsurge",
+            "games": 66
+          },
+          "core": {
+            "ids": [
+              4646,
+              4645,
+              3157
+            ],
+            "items": [
+              "Stormsurge",
+              "Shadowflame",
+              "Zhonya's Hourglass"
+            ],
+            "games": 18
+          }
+        },
+        {
+          "rank": 5,
+          "mastery": 1.8,
+          "tier": "Master+",
+          "games": 68,
+          "wins": 32,
+          "keystone": {
+            "id": 8005,
+            "name": "Press the Attack",
+            "games": 68
+          },
+          "first_item": {
+            "id": 4646,
+            "name": "Stormsurge",
+            "games": 62
+          },
+          "core": {
+            "ids": [
+              4646,
+              4645,
+              3157
+            ],
+            "items": [
+              "Stormsurge",
+              "Shadowflame",
+              "Zhonya's Hourglass"
+            ],
+            "games": 16
+          }
+        },
+        {
+          "rank": 7,
+          "mastery": 1.5,
+          "tier": "Master+",
+          "games": 67,
+          "wins": 32,
+          "keystone": {
+            "id": 8112,
+            "name": "Electrocute",
+            "games": 66
+          },
+          "first_item": {
+            "id": 3100,
+            "name": "Lich Bane",
+            "games": 64
+          },
+          "core": {
+            "ids": [
+              3100,
+              4645,
+              3157
+            ],
+            "items": [
+              "Lich Bane",
+              "Shadowflame",
+              "Zhonya's Hourglass"
+            ],
+            "games": 38
+          }
+        },
+        {
+          "rank": 11,
+          "mastery": 1.1,
+          "tier": "Master+",
+          "games": 33,
+          "wins": 19,
+          "keystone": {
+            "id": 8128,
+            "name": "Dark Harvest",
+            "games": 27
+          },
+          "first_item": {
+            "id": 3100,
+            "name": "Lich Bane",
+            "games": 28
+          },
+          "core": {
+            "ids": [
+              3100,
+              4646,
+              3157
+            ],
+            "items": [
+              "Lich Bane",
+              "Stormsurge",
+              "Zhonya's Hourglass"
+            ],
+            "games": 3
+          }
+        },
+        {
+          "rank": 13,
+          "mastery": 1.0,
+          "tier": "Master+",
+          "games": 36,
+          "wins": 16,
+          "keystone": {
+            "id": 8128,
+            "name": "Dark Harvest",
+            "games": 36
+          },
+          "first_item": {
+            "id": 3100,
+            "name": "Lich Bane",
+            "games": 35
+          },
+          "core": {
+            "ids": [
+              3100,
+              4645,
+              3157
+            ],
+            "items": [
+              "Lich Bane",
+              "Shadowflame",
+              "Zhonya's Hourglass"
+            ],
+            "games": 6
+          }
+        },
+        {
+          "rank": 17,
+          "mastery": 1.0,
+          "tier": "Master+",
+          "games": 24,
+          "wins": 16,
+          "keystone": {
+            "id": 8128,
+            "name": "Dark Harvest",
+            "games": 24
+          },
+          "first_item": {
+            "id": 3100,
+            "name": "Lich Bane",
+            "games": 22
+          },
+          "core": {
+            "ids": [
+              3100,
+              4645,
+              3157
+            ],
+            "items": [
+              "Lich Bane",
+              "Shadowflame",
+              "Zhonya's Hourglass"
+            ],
+            "games": 3
+          }
+        },
+        {
+          "rank": 18,
+          "mastery": 0.9,
+          "tier": "Master+",
+          "games": 39,
+          "wins": 30,
+          "keystone": {
+            "id": 8128,
+            "name": "Dark Harvest",
+            "games": 30
+          },
+          "first_item": {
+            "id": 3100,
+            "name": "Lich Bane",
+            "games": 32
+          },
+          "core": {
+            "ids": [
+              3100,
+              4645,
+              3157
+            ],
+            "items": [
+              "Lich Bane",
+              "Shadowflame",
+              "Zhonya's Hourglass"
+            ],
+            "games": 10
+          }
+        }
+      ]
+    },
+    "Diamond I": {
+      "games": 4602,
+      "wins": 2512,
+      "patches": [
+        {
+          "patch": "16.17",
+          "games": 167,
+          "wins": 89
+        },
+        {
+          "patch": "16.18",
+          "games": 349,
+          "wins": 201
+        },
+        {
+          "patch": "16.19",
+          "games": 846,
+          "wins": 475
+        },
+        {
+          "patch": "16.20",
+          "games": 1166,
+          "wins": 640
+        },
+        {
+          "patch": "16.21",
+          "games": 874,
+          "wins": 473
+        },
+        {
+          "patch": "16.22",
+          "games": 582,
+          "wins": 307
+        },
+        {
+          "patch": "16.23",
+          "games": 618,
+          "wins": 327
+        }
+      ],
+      "tiers": [
+        {
+          "tier": "Diamond I",
+          "games": 4602,
+          "wins": 2512
+        }
+      ],
+      "keystones": [
+        {
+          "id": 8128,
+          "name": "Dark Harvest",
+          "games": 3197,
+          "wins": 1763
+        },
+        {
+          "id": 8112,
+          "name": "Electrocute",
+          "games": 876,
+          "wins": 458
+        },
+        {
+          "id": 8005,
+          "name": "Press the Attack",
+          "games": 308,
+          "wins": 172
+        },
+        {
+          "id": 8230,
+          "name": "Stormraider's Surge",
+          "games": 137,
+          "wins": 72
+        },
+        {
+          "id": 8010,
+          "name": "Conqueror",
+          "games": 60,
+          "wins": 35
+        },
+        {
+          "id": 8021,
+          "name": "Fleet Footwork",
+          "games": 11,
+          "wins": 5
+        },
+        {
+          "id": 8369,
+          "name": "First Strike",
+          "games": 6,
+          "wins": 3
+        },
+        {
+          "id": 8008,
+          "name": "Lethal Tempo",
+          "games": 3,
+          "wins": 1
+        },
+        {
+          "id": 8229,
+          "name": "Arcane Comet",
+          "games": 2,
+          "wins": 1
+        },
+        {
+          "id": 8992,
+          "name": "Deathfire Touch",
+          "games": 2,
+          "wins": 2
+        }
+      ],
+      "rune_pages": [
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Dark Harvest",
+            "Cheap Shot",
+            "Grisly Mementos",
+            "Relentless Hunter",
+            "Coup de Grace",
+            "Triumph"
+          ],
+          "rune_ids": [
+            8128,
+            8126,
+            8140,
+            8105,
+            8014,
+            9111
+          ],
+          "games": 1086,
+          "wins": 601
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Dark Harvest",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Triumph",
+            "Coup de Grace"
+          ],
+          "rune_ids": [
+            8128,
+            8143,
+            8137,
+            8135,
+            9111,
+            8014
+          ],
+          "games": 446,
+          "wins": 260
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Dark Harvest",
+            "Cheap Shot",
+            "Grisly Mementos",
+            "Relentless Hunter",
+            "Triumph",
+            "Coup de Grace"
+          ],
+          "rune_ids": [
+            8128,
+            8126,
+            8140,
+            8105,
+            9111,
+            8014
+          ],
+          "games": 308,
+          "wins": 172
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Electrocute",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Triumph",
+            "Coup de Grace"
+          ],
+          "rune_ids": [
+            8112,
+            8143,
+            8137,
+            8135,
+            9111,
+            8014
+          ],
+          "games": 294,
+          "wins": 155
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Dark Harvest",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Treasure Hunter",
+            "Coup de Grace",
+            "Triumph"
+          ],
+          "rune_ids": [
+            8128,
+            8143,
+            8137,
+            8135,
+            8014,
+            9111
+          ],
+          "games": 247,
+          "wins": 139
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Sorcery",
+          "secondary_id": 8200,
+          "runes": [
+            "Dark Harvest",
+            "Cheap Shot",
+            "Grisly Mementos",
+            "Relentless Hunter",
+            "Nimbus Cloak",
+            "Waterwalking"
+          ],
+          "rune_ids": [
+            8128,
+            8126,
+            8140,
+            8105,
+            8275,
+            8232
+          ],
+          "games": 239,
+          "wins": 115
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Sorcery",
+          "secondary_id": 8200,
+          "runes": [
+            "Electrocute",
+            "Cheap Shot",
+            "Grisly Mementos",
+            "Relentless Hunter",
+            "Nimbus Cloak",
+            "Waterwalking"
+          ],
+          "rune_ids": [
+            8112,
+            8126,
+            8140,
+            8105,
+            8275,
+            8232
+          ],
+          "games": 186,
+          "wins": 93
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Dark Harvest",
+            "Sudden Impact",
+            "Sixth Sense",
+            "Relentless Hunter",
+            "Triumph",
+            "Coup de Grace"
+          ],
+          "rune_ids": [
+            8128,
+            8143,
+            8137,
+            8105,
+            9111,
+            8014
+          ],
+          "games": 138,
+          "wins": 79
+        },
+        {
+          "primary": "Precision",
+          "primary_id": 8000,
+          "secondary": "Domination",
+          "secondary_id": 8100,
+          "runes": [
+            "Press the Attack",
+            "Triumph",
+            "Legend: Alacrity",
+            "Coup de Grace",
+            "Relentless Hunter",
+            "Sixth Sense"
+          ],
+          "rune_ids": [
+            8005,
+            9111,
+            9104,
+            8014,
+            8105,
+            8137
+          ],
+          "games": 111,
+          "wins": 64
+        },
+        {
+          "primary": "Domination",
+          "primary_id": 8100,
+          "secondary": "Precision",
+          "secondary_id": 8000,
+          "runes": [
+            "Dark Harvest",
+            "Cheap Shot",
+            "Sixth Sense",
+            "Relentless Hunter",
+            "Coup de Grace",
+            "Triumph"
+          ],
+          "rune_ids": [
+            8128,
+            8126,
+            8137,
+            8105,
+            8014,
+            9111
+          ],
+          "games": 79,
+          "wins": 43
+        }
+      ],
+      "summoner_spells": [
+        {
+          "spells": [
+            "Flash",
+            "Smite"
+          ],
+          "ids": [
+            4,
+            11
+          ],
+          "games": 4599,
+          "wins": 2510
+        },
+        {
+          "spells": [
+            "Cleanse",
+            "Smite"
+          ],
+          "ids": [
+            1,
+            11
+          ],
+          "games": 1,
+          "wins": 1
+        },
+        {
+          "spells": [
+            "Ignite",
+            "Smite"
+          ],
+          "ids": [
+            14,
+            11
+          ],
+          "games": 1,
+          "wins": 0
+        },
+        {
+          "spells": [
+            "Ghost",
+            "Smite"
+          ],
+          "ids": [
+            6,
+            11
+          ],
+          "games": 1,
+          "wins": 1
+        }
+      ],
+      "starting_items": [
+        {
+          "items": [
+            "Health Potion",
+            "Scorchclaw Pup"
+          ],
+          "ids": [
+            2003,
+            1101
+          ],
+          "games": 2406,
+          "wins": 1347
+        },
+        {
+          "items": [
+            "Scorchclaw Pup"
+          ],
+          "ids": [
+            1101
+          ],
+          "games": 1199,
+          "wins": 656
+        },
+        {
+          "items": [
+            "Gustwalker Hatchling",
+            "Health Potion"
+          ],
+          "ids": [
+            1102,
+            2003
+          ],
+          "games": 739,
+          "wins": 372
+        },
+        {
+          "items": [
+            "Gustwalker Hatchling"
+          ],
+          "ids": [
+            1102
+          ],
+          "games": 233,
+          "wins": 132
+        },
+        {
+          "items": [
+            "Health Potion",
+            "Mosstomper Seedling"
+          ],
+          "ids": [
+            2003,
+            1103
+          ],
+          "games": 9,
+          "wins": 3
+        },
+        {
+          "items": [
+            "Boots",
+            "Health Potion",
+            "Scorchclaw Pup"
+          ],
+          "ids": [
+            1001,
+            2003,
+            1101
+          ],
+          "games": 1,
+          "wins": 0
+        },
+        {
+          "items": [
+            "Dark Seal",
+            "Health Potion",
+            "Scorchclaw Pup"
+          ],
+          "ids": [
+            1082,
+            2003,
+            1101
+          ],
+          "games": 1,
+          "wins": 0
+        },
+        {
+          "items": [
+            "Health Potion",
+            "Health Potion"
+          ],
+          "ids": [
+            2003,
+            2003
+          ],
+          "games": 1,
+          "wins": 0
+        }
+      ],
+      "first_item": [
+        {
+          "id": 3100,
+          "name": "Lich Bane",
+          "games": 2643,
+          "wins": 1432
+        },
+        {
+          "id": 4646,
+          "name": "Stormsurge",
+          "games": 1566,
+          "wins": 881
+        },
+        {
+          "id": 6653,
+          "name": "Liandry's Torment",
+          "games": 112,
+          "wins": 67
+        },
+        {
+          "id": 3152,
+          "name": "Hextech Rocketbelt",
+          "games": 65,
+          "wins": 29
+        },
+        {
+          "id": 2510,
+          "name": "Dusk and Dawn",
+          "games": 31,
+          "wins": 17
+        },
+        {
+          "id": 4645,
+          "name": "Shadowflame",
+          "games": 19,
+          "wins": 8
+        },
+        {
+          "id": 3115,
+          "name": "Nashor's Tooth",
+          "games": 18,
+          "wins": 6
+        },
+        {
+          "id": 3089,
+          "name": "Rabadon's Deathcap",
+          "games": 2,
+          "wins": 2
+        },
+        {
+          "id": 3116,
+          "name": "Rylai's Crystal Scepter",
+          "games": 2,
+          "wins": 2
+        },
+        {
+          "id": 3146,
+          "name": "Hextech Gunblade",
+          "games": 1,
+          "wins": 1
+        }
+      ],
+      "core_items": [
+        {
+          "items": [
+            "Lich Bane",
+            "Shadowflame",
+            "Zhonya's Hourglass"
+          ],
+          "ids": [
+            3100,
+            4645,
+            3157
+          ],
+          "games": 591,
+          "wins": 340
+        },
+        {
+          "items": [
+            "Stormsurge",
+            "Shadowflame",
+            "Zhonya's Hourglass"
+          ],
+          "ids": [
+            4646,
+            4645,
+            3157
+          ],
+          "games": 377,
+          "wins": 226
+        },
+        {
+          "items": [
+            "Lich Bane",
+            "Shadowflame",
+            "Void Staff"
+          ],
+          "ids": [
+            3100,
+            4645,
+            3135
+          ],
+          "games": 226,
+          "wins": 138
+        },
+        {
+          "items": [
+            "Lich Bane",
+            "Shadowflame",
+            "Rabadon's Deathcap"
+          ],
+          "ids": [
+            3100,
+            4645,
+            3089
+          ],
+          "games": 164,
+          "wins": 108
+        },
+        {
+          "items": [
+            "Stormsurge",
+            "Shadowflame",
+            "Void Staff"
+          ],
+          "ids": [
+            4646,
+            4645,
+            3135
+          ],
+          "games": 120,
+          "wins": 69
+        },
+        {
+          "items": [
+            "Stormsurge",
+            "Zhonya's Hourglass",
+            "Shadowflame"
+          ],
+          "ids": [
+            4646,
+            3157,
+            4645
+          ],
+          "games": 70,
+          "wins": 45
+        },
+        {
+          "items": [
+            "Lich Bane",
+            "Stormsurge",
+            "Zhonya's Hourglass"
+          ],
+          "ids": [
+            3100,
+            4646,
+            3157
+          ],
+          "games": 68,
+          "wins": 38
+        },
+        {
+          "items": [
+            "Lich Bane",
+            "Zhonya's Hourglass",
+            "Shadowflame"
+          ],
+          "ids": [
+            3100,
+            3157,
+            4645
+          ],
+          "games": 52,
+          "wins": 29
+        },
+        {
+          "items": [
+            "Lich Bane",
+            "Stormsurge",
+            "Shadowflame"
+          ],
+          "ids": [
+            3100,
+            4646,
+            4645
+          ],
+          "games": 48,
+          "wins": 23
+        },
+        {
+          "items": [
+            "Stormsurge",
+            "Shadowflame",
+            "Rabadon's Deathcap"
+          ],
+          "ids": [
+            4646,
+            4645,
+            3089
+          ],
+          "games": 35,
+          "wins": 23
+        }
+      ],
+      "boots": [
+        {
+          "id": 3020,
+          "name": "Sorcerer's Shoes",
+          "games": 4163,
+          "wins": 2292
+        },
+        {
+          "id": 3111,
+          "name": "Mercury's Treads",
+          "games": 44,
+          "wins": 28
+        },
+        {
+          "id": 3158,
+          "name": "Ionian Boots of Lucidity",
+          "games": 38,
+          "wins": 27
+        },
+        {
+          "id": 3009,
+          "name": "Boots of Swiftness",
+          "games": 14,
+          "wins": 10
+        },
+        {
+          "id": 3047,
+          "name": "Plated Steelcaps",
+          "games": 11,
+          "wins": 7
+        },
+        {
+          "id": 3006,
+          "name": "Berserker's Greaves",
+          "games": 2,
+          "wins": 1
+        },
+        {
+          "id": 3008,
+          "name": "Gluttonous Greaves",
+          "games": 1,
+          "wins": 0
+        }
+      ],
+      "skill_max": [
+        {
+          "order": "QWE",
+          "games": 4467,
+          "wins": 2438
+        },
+        {
+          "order": "WQE",
+          "games": 67,
+          "wins": 41
+        },
+        {
+          "order": "QEW",
+          "games": 64,
+          "wins": 29
+        },
+        {
+          "order": "WEQ",
+          "games": 3,
+          "wins": 3
+        },
+        {
+          "order": "EQW",
+          "games": 1,
+          "wins": 1
+        }
+      ],
+      "first_three_skills": [
+        {
+          "order": "WQE",
+          "games": 3704,
+          "wins": 2039
+        },
+        {
+          "order": "QWE",
+          "games": 563,
+          "wins": 309
+        },
+        {
+          "order": "WQQ",
+          "games": 122,
+          "wins": 59
+        },
+        {
+          "order": "QEW",
+          "games": 45,
+          "wins": 29
+        },
+        {
+          "order": "QWQ",
+          "games": 34,
+          "wins": 15
+        },
+        {
+          "order": "WEQ",
+          "games": 26,
+          "wins": 10
+        },
+        {
+          "order": "EWQ",
+          "games": 24,
+          "wins": 14
+        },
+        {
+          "order": "EQW",
+          "games": 18,
+          "wins": 8
+        },
+        {
+          "order": "EWE",
+          "games": 1,
+          "wins": 0
+        },
+        {
+          "order": "WQW",
+          "games": 1,
+          "wins": 0
+        }
+      ],
+      "vs_jungler": [
+        {
+          "champion": "LeeSin",
+          "games": 728,
+          "wins": 413
+        },
+        {
+          "champion": "Qiyana",
+          "games": 292,
+          "wins": 147
+        },
+        {
+          "champion": "Nidalee",
+          "games": 209,
+          "wins": 110
+        },
+        {
+          "champion": "JarvanIV",
+          "games": 188,
+          "wins": 114
+        },
+        {
+          "champion": "Sylas",
+          "games": 171,
+          "wins": 90
+        },
+        {
+          "champion": "Graves",
+          "games": 161,
+          "wins": 97
+        },
+        {
+          "champion": "Talon",
+          "games": 149,
+          "wins": 76
+        },
+        {
+          "champion": "Hecarim",
+          "games": 134,
+          "wins": 61
+        },
+        {
+          "champion": "Khazix",
+          "games": 131,
+          "wins": 75
+        },
+        {
+          "champion": "Viego",
+          "games": 129,
+          "wins": 73
+        },
+        {
+          "champion": "MasterYi",
+          "games": 123,
+          "wins": 69
+        },
+        {
+          "champion": "Naafiri",
+          "games": 112,
+          "wins": 67
+        },
+        {
+          "champion": "Vi",
+          "games": 112,
+          "wins": 68
+        },
+        {
+          "champion": "MonkeyKing",
+          "games": 101,
+          "wins": 46
+        },
+        {
+          "champion": "Jayce",
+          "games": 99,
+          "wins": 54
+        },
+        {
+          "champion": "Lillia",
+          "games": 91,
+          "wins": 49
+        },
+        {
+          "champion": "Ekko",
+          "games": 83,
+          "wins": 45
+        },
+        {
+          "champion": "XinZhao",
+          "games": 82,
+          "wins": 46
+        },
+        {
+          "champion": "Zac",
+          "games": 81,
+          "wins": 41
+        },
+        {
+          "champion": "Kayn",
+          "games": 79,
+          "wins": 47
+        },
+        {
+          "champion": "Taliyah",
+          "games": 76,
+          "wins": 40
+        },
+        {
+          "champion": "RekSai",
+          "games": 69,
+          "wins": 34
+        },
+        {
+          "champion": "Chogath",
+          "games": 65,
+          "wins": 37
+        },
+        {
+          "champion": "Zyra",
+          "games": 64,
+          "wins": 32
+        },
+        {
+          "champion": "Nocturne",
+          "games": 62,
+          "wins": 36
+        },
+        {
+          "champion": "Kindred",
+          "games": 61,
+          "wins": 34
+        },
+        {
+          "champion": "Shaco",
+          "games": 59,
+          "wins": 33
+        },
+        {
+          "champion": "Rengar",
+          "games": 54,
+          "wins": 30
+        },
+        {
+          "champion": "Evelynn",
+          "games": 53,
+          "wins": 26
+        },
+        {
+          "champion": "Belveth",
+          "games": 51,
+          "wins": 32
+        },
+        {
+          "champion": "Zed",
+          "games": 50,
+          "wins": 26
+        },
+        {
+          "champion": "Warwick",
+          "games": 44,
+          "wins": 20
+        },
+        {
+          "champion": "Briar",
+          "games": 43,
+          "wins": 26
+        },
+        {
+          "champion": "Diana",
+          "games": 38,
+          "wins": 21
+        },
+        {
+          "champion": "Fiddlesticks",
+          "games": 37,
+          "wins": 19
+        },
+        {
+          "champion": "Karthus",
+          "games": 37,
+          "wins": 22
+        },
+        {
+          "champion": "Nunu",
+          "games": 35,
+          "wins": 15
+        },
+        {
+          "champion": "Sejuani",
+          "games": 32,
+          "wins": 12
+        },
+        {
+          "champion": "Pantheon",
+          "games": 31,
+          "wins": 15
+        },
+        {
+          "champion": "Skarner",
+          "games": 29,
+          "wins": 15
+        },
+        {
+          "champion": "Ivern",
+          "games": 28,
+          "wins": 16
+        },
+        {
+          "champion": "Fizz",
+          "games": 26,
+          "wins": 19
+        },
+        {
+          "champion": "Rammus",
+          "games": 25,
+          "wins": 11
+        },
+        {
+          "champion": "Udyr",
+          "games": 22,
+          "wins": 15
+        },
+        {
+          "champion": "Ambessa",
+          "games": 21,
+          "wins": 16
+        },
+        {
+          "champion": "Aatrox",
+          "games": 20,
+          "wins": 9
+        },
+        {
+          "champion": "Locke",
+          "games": 19,
+          "wins": 9
+        },
+        {
+          "champion": "Maokai",
+          "games": 17,
+          "wins": 10
+        },
+        {
+          "champion": "Gragas",
+          "games": 14,
+          "wins": 10
+        },
+        {
+          "champion": "Poppy",
+          "games": 14,
+          "wins": 6
+        },
+        {
+          "champion": "Amumu",
+          "games": 12,
+          "wins": 7
+        },
+        {
+          "champion": "Jax",
+          "games": 12,
+          "wins": 9
+        },
+        {
+          "champion": "Shyvana",
+          "games": 12,
+          "wins": 6
+        },
+        {
+          "champion": "Malphite",
+          "games": 11,
+          "wins": 5
+        },
+        {
+          "champion": "Trundle",
+          "games": 10,
+          "wins": 6
+        },
+        {
+          "champion": "Quinn",
+          "games": 9,
+          "wins": 5
+        },
+        {
+          "champion": "Brand",
+          "games": 8,
+          "wins": 3
+        },
+        {
+          "champion": "Gwen",
+          "games": 8,
+          "wins": 4
+        },
+        {
+          "champion": "Olaf",
+          "games": 7,
+          "wins": 4
+        },
+        {
+          "champion": "Rumble",
+          "games": 7,
+          "wins": 3
+        },
+        {
+          "champion": "Shen",
+          "games": 7,
+          "wins": 2
+        },
+        {
+          "champion": "Volibear",
+          "games": 7,
+          "wins": 2
+        },
+        {
+          "champion": "Darius",
+          "games": 6,
+          "wins": 4
+        },
+        {
+          "champion": "Zaahen",
+          "games": 5,
+          "wins": 3
+        },
+        {
+          "champion": "DrMundo",
+          "games": 4,
+          "wins": 4
+        },
+        {
+          "champion": "Yone",
+          "games": 4,
+          "wins": 1
+        },
+        {
+          "champion": "Camille",
+          "games": 3,
+          "wins": 1
+        },
+        {
+          "champion": "Morgana",
+          "games": 3,
+          "wins": 2
+        },
+        {
+          "champion": "Riven",
+          "games": 3,
+          "wins": 1
+        },
+        {
+          "champion": "Twitch",
+          "games": 3,
+          "wins": 2
+        },
+        {
+          "champion": "Mordekaiser",
+          "games": 2,
+          "wins": 1
+        },
+        {
+          "champion": "Nasus",
+          "games": 2,
+          "wins": 1
+        },
+        {
+          "champion": "Singed",
+          "games": 2,
+          "wins": 1
+        },
+        {
+          "champion": "Sion",
+          "games": 2,
+          "wins": 0
+        },
+        {
+          "champion": "Ezreal",
+          "games": 1,
+          "wins": 1
+        },
+        {
+          "champion": "TwistedFate",
+          "games": 1,
+          "wins": 0
+        }
+      ],
+      "top_players": [
+        {
+          "rank": 6,
+          "mastery": 2.3,
+          "tier": "Diamond I",
+          "games": 88,
+          "wins": 50,
+          "keystone": {
+            "id": 8128,
+            "name": "Dark Harvest",
+            "games": 84
+          },
+          "first_item": {
+            "id": 4646,
+            "name": "Stormsurge",
+            "games": 64
+          },
+          "core": {
+            "ids": [
+              4646,
+              4645,
+              3157
+            ],
+            "items": [
+              "Stormsurge",
+              "Shadowflame",
+              "Zhonya's Hourglass"
+            ],
+            "games": 37
+          }
+        },
+        {
+          "rank": 7,
+          "mastery": 2.2,
+          "tier": "Diamond I",
+          "games": 88,
+          "wins": 46,
+          "keystone": {
+            "id": 8128,
+            "name": "Dark Harvest",
+            "games": 88
+          },
+          "first_item": {
+            "id": 3100,
+            "name": "Lich Bane",
+            "games": 86
+          },
+          "core": {
+            "ids": [
+              3100,
+              4645,
+              3089
+            ],
+            "items": [
+              "Lich Bane",
+              "Shadowflame",
+              "Rabadon's Deathcap"
+            ],
+            "games": 30
+          }
+        },
+        {
+          "rank": 13,
+          "mastery": 1.9,
+          "tier": "Diamond I",
+          "games": 90,
+          "wins": 54,
+          "keystone": {
+            "id": 8005,
+            "name": "Press the Attack",
+            "games": 88
+          },
+          "first_item": {
+            "id": 6653,
+            "name": "Liandry's Torment",
+            "games": 84
+          },
+          "core": {
+            "ids": [
+              6653,
+              4646,
+              4645
+            ],
+            "items": [
+              "Liandry's Torment",
+              "Stormsurge",
+              "Shadowflame"
+            ],
+            "games": 29
+          }
+        },
+        {
+          "rank": 16,
+          "mastery": 1.5,
+          "tier": "Diamond I",
+          "games": 32,
+          "wins": 17,
+          "keystone": {
+            "id": 8112,
+            "name": "Electrocute",
+            "games": 29
+          },
+          "first_item": {
+            "id": 3100,
+            "name": "Lich Bane",
+            "games": 22
+          },
+          "core": {
+            "ids": [
+              3100,
+              4645,
+              3157
+            ],
+            "items": [
+              "Lich Bane",
+              "Shadowflame",
+              "Zhonya's Hourglass"
+            ],
+            "games": 6
+          }
+        },
+        {
+          "rank": 19,
+          "mastery": 1.4,
+          "tier": "Diamond I",
+          "games": 35,
+          "wins": 23,
+          "keystone": {
+            "id": 8128,
+            "name": "Dark Harvest",
+            "games": 35
+          },
+          "first_item": {
+            "id": 3100,
+            "name": "Lich Bane",
+            "games": 34
+          },
+          "core": {
+            "ids": [
+              3100,
+              4645,
+              3157
+            ],
+            "items": [
+              "Lich Bane",
+              "Shadowflame",
+              "Zhonya's Hourglass"
+            ],
+            "games": 5
+          }
+        },
+        {
+          "rank": 21,
+          "mastery": 1.3,
+          "tier": "Diamond I",
+          "games": 26,
+          "wins": 13,
+          "keystone": {
+            "id": 8112,
+            "name": "Electrocute",
+            "games": 26
+          },
+          "first_item": {
+            "id": 3100,
+            "name": "Lich Bane",
+            "games": 26
+          },
+          "core": {
+            "ids": [
+              3100,
+              4646,
+              3157
+            ],
+            "items": [
+              "Lich Bane",
+              "Stormsurge",
+              "Zhonya's Hourglass"
+            ],
+            "games": 5
+          }
+        },
+        {
+          "rank": 23,
+          "mastery": 1.2,
+          "tier": "Diamond I",
+          "games": 41,
+          "wins": 22,
+          "keystone": {
+            "id": 8128,
+            "name": "Dark Harvest",
+            "games": 41
+          },
+          "first_item": {
+            "id": 3100,
+            "name": "Lich Bane",
+            "games": 38
+          },
+          "core": {
+            "ids": [
+              3100,
+              4645,
+              3135
+            ],
+            "items": [
+              "Lich Bane",
+              "Shadowflame",
+              "Void Staff"
+            ],
+            "games": 21
+          }
+        },
+        {
+          "rank": 25,
+          "mastery": 1.1,
+          "tier": "Diamond I",
+          "games": 58,
+          "wins": 38,
+          "keystone": {
+            "id": 8128,
+            "name": "Dark Harvest",
+            "games": 51
+          },
+          "first_item": {
+            "id": 4646,
+            "name": "Stormsurge",
+            "games": 53
+          },
+          "core": {
+            "ids": [
+              4646,
+              4645,
+              3157
+            ],
+            "items": [
+              "Stormsurge",
+              "Shadowflame",
+              "Zhonya's Hourglass"
+            ],
+            "games": 11
+          }
+        },
+        {
+          "rank": 26,
+          "mastery": 1.1,
+          "tier": "Diamond I",
+          "games": 54,
+          "wins": 31,
+          "keystone": {
+            "id": 8128,
+            "name": "Dark Harvest",
+            "games": 54
+          },
+          "first_item": {
+            "id": 3100,
+            "name": "Lich Bane",
+            "games": 51
+          },
+          "core": {
+            "ids": [
+              3100,
+              4645,
+              3157
+            ],
+            "items": [
+              "Lich Bane",
+              "Shadowflame",
+              "Zhonya's Hourglass"
+            ],
+            "games": 11
+          }
+        },
+        {
+          "rank": 30,
+          "mastery": 1.0,
+          "tier": "Diamond I",
+          "games": 23,
+          "wins": 13,
+          "keystone": {
+            "id": 8128,
+            "name": "Dark Harvest",
+            "games": 23
+          },
+          "first_item": {
+            "id": 4646,
+            "name": "Stormsurge",
+            "games": 15
+          },
+          "core": {
+            "ids": [
+              4646,
+              4645,
+              3135
+            ],
+            "items": [
+              "Stormsurge",
+              "Shadowflame",
+              "Void Staff"
+            ],
+            "games": 7
+          }
+        }
+      ]
+    }
+  }
 }

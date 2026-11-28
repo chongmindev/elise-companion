@@ -114,6 +114,11 @@ button { justify-self: start; padding: 8px 16px; border: 1px solid var(--elise-t
 
 
 /* Matchup page for one enemy jungler */
+.tier-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.tier-filter a { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px;
+  color: var(--fg); text-decoration: none; font-size: .9rem; }
+.tier-filter a:hover { border-color: var(--accent); }
+.tier-filter a[aria-current="page"] { background: var(--elise); border-color: var(--elise); color: #fff; }
 .back { color: var(--accent); text-decoration: none; }
 .back:hover { text-decoration: underline; }
 .vs-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
