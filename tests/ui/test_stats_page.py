@@ -254,7 +254,7 @@ def checkbox(text, tier):
 def test_tier_filter_is_a_dropdown_of_checkboxes_all_ticked_by_default():
     text = app(BY_TIER).get("/stats").text
     menu = text[text.index('<details class="tier-filter"'):text.index("</details>")]
-    assert "<summary>Tiers: All</summary>" in menu and 'method="get"' in menu
+    assert "<summary>Tiers: All</summary>" in menu and '<form class="filters" method="get"' in text
     for t in ("Master+", "Diamond I", "Diamond II"):
         box = checkbox(menu, t)
         assert 'type="checkbox"' in box and 'name="tier"' in box and "checked" in box
@@ -316,3 +316,52 @@ def test_rune_pages_show_stat_shards():
     row = row[:row.index("</table>")]
     assert row.count('src="/icons/rune/5008.png"') == 2 and 'alt="Health"' in row
     assert 'class="ico ico-rune ico-shard"' in row
+
+
+BY_MASTERY = {**BY_TIER, "by_mastery": {
+    "300000": {**STATS, "games": 40, "wins": 25,
+               "by_tier": {"Diamond I": {**STATS, "games": 15, "wins": 9},
+                           "Master+|Diamond II": {**STATS, "games": 12, "wins": 7}}},
+    "1000000": {**STATS, "games": 9, "wins": 6, "by_tier": {}}}}
+
+
+def test_mastery_filter_is_a_dropdown_of_choices_any_by_default():
+    text = app(BY_MASTERY).get("/stats").text
+    menu = text[text.index('<details class="mastery-filter"'):]
+    menu = menu[:menu.index("</details>")]
+    assert "<summary>Elise mastery: Any</summary>" in menu
+    assert 'type="radio" name="mastery" value="" checked' in menu
+    assert 'value="300000"' in menu and ">300k+<" in menu and ">1M+<" in menu
+    form = text[text.index("<form"):text.index("</form>")]
+    assert 'name="tier"' in form and 'name="mastery"' in form  # one form: both filters apply
+
+
+def test_stats_page_filtered_by_mastery():
+    text = app(BY_MASTERY).get("/stats", params={"mastery": 300000}).text
+    assert "<b>40 games</b>" in text and "<summary>Elise mastery: 300k+</summary>" in text
+    assert 'value="300000" checked' in text
+    assert "300,000+ Elise mastery" in text
+
+
+def test_stats_page_filtered_by_mastery_and_tiers():
+    c = app(BY_MASTERY)
+    assert "<b>15 games</b>" in c.get("/stats", params={"mastery": 300000, "tier": "Diamond I"}).text
+    text = c.get("/stats", params=[("mastery", "300000"), ("tier", "Diamond II"),
+                                   ("tier", "Master+")]).text
+    assert "<b>12 games</b>" in text
+
+
+def test_stats_page_any_mastery_is_all_games():
+    assert "<b>100 games</b>" in app(BY_MASTERY).get("/stats", params={"mastery": ""}).text
+
+
+def test_stats_page_unknown_mastery_step_is_404():
+    c = app(BY_MASTERY)
+    assert c.get("/stats", params={"mastery": 12345}).status_code == 404
+    assert c.get("/stats", params={"mastery": "lots"}).status_code in (404, 422)
+    assert app(STATS).get("/stats", params={"mastery": 300000}).status_code == 404
+    assert c.get("/stats", params={"mastery": 1000000, "tier": "Diamond I"}).status_code == 404
+
+
+def test_no_mastery_filter_without_mastery_data():
+    assert "mastery-filter" not in app(BY_TIER).get("/stats").text

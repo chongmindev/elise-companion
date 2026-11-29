@@ -35,23 +35,44 @@
 {%- endmacro %}
 {% block content %}
 <h1>Elise stats</h1>
-{% if tier_names %}
-<details class="tier-filter">
-  <summary>Tiers: {{ picked | join(", ") if picked else "All" }}</summary>
-  <form method="get" action="/stats">
-    {%- for t in tier_names %}
-    <label><input type="checkbox" name="tier" value="{{ t }}"{% if not picked or t in picked %} checked{% endif %}> {{ t }}</label>
-    {%- endfor %}
-    <button type="submit">Apply</button>
-  </form>
-</details>
+{% if tier_names or mastery_steps %}
+<form class="filters" method="get" action="/stats">
+  {%- if tier_names %}
+  <details class="tier-filter">
+    <summary>Tiers: {{ picked | join(", ") if picked else "All" }}</summary>
+    <div class="menu">
+      {%- for t in tier_names %}
+      <label><input type="checkbox" name="tier" value="{{ t }}"{% if not picked or t in picked %} checked{% endif %}> {{ t }}</label>
+      {%- endfor %}
+      <button type="submit">Apply</button>
+    </div>
+  </details>
+  {%- else %}
+  {%- for t in picked %}<input type="hidden" name="tier" value="{{ t }}">{% endfor %}
+  {%- endif %}
+  {%- if mastery_steps %}
+  {%- set ns = namespace(label="Any") %}
+  {%- for value, label, _ in mastery_steps %}{% if value == mastery %}{% set ns.label = label %}{% endif %}{% endfor %}
+  <details class="mastery-filter">
+    <summary>Elise mastery: {{ ns.label }}</summary>
+    <div class="menu">
+      <label><input type="radio" name="mastery" value=""{% if not mastery %} checked{% endif %}>Any</label>
+      {%- for value, label, _ in mastery_steps %}
+      <label><input type="radio" name="mastery" value="{{ value }}"{% if value == mastery %} checked{% endif %}>{{ label }}</label>
+      {%- endfor %}
+      <button type="submit">Apply</button>
+    </div>
+  </details>
+  {%- endif %}
+</form>
 {% endif %}
 {% if not stats %}
 <p class="muted">No stats yet. Download games with <code>scripts/pull_elise_games.py</code>, then run
 <code>uv run python scripts/build_stats.py</code> and restart the app.</p>
 {% else %}
 <p class="stat-summary"><b>{{ "{:,}".format(stats.games) }} games</b>. Elise won {{ "{:,}".format(stats.wins) }} ({{ pct(stats.wins, stats.games) }}).
-  Patches {{ stats.patches[0].patch }}–{{ stats.patches[-1].patch }}.</p>
+  {% if stats.patches %}Patches {{ stats.patches[0].patch }}–{{ stats.patches[-1].patch }}.{% endif %}
+  {%- for value, _, points in mastery_steps if value == mastery %} Only players with {{ "{:,}".format(points) }}+ Elise mastery.{% endfor %}</p>
 <p class="muted small">{{ stats.source }}. Hover an icon for its name and in-game description. These show what top Elise players pick most, not which
   pick is best: a high win rate on a rare pick is often luck. Rows under {{ SMALL_SAMPLE }} games are greyed out.
   "Pick" is the share of all games.</p>

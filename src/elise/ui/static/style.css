@@ -115,21 +115,22 @@ button { justify-self: start; padding: 8px 16px; border: 1px solid var(--elise-t
 
 
 /* Matchup page for one enemy jungler */
-.tier-filter { position: relative; display: inline-block; margin: 0 0 16px; }
-.tier-filter summary { cursor: pointer; list-style: none; padding: 6px 14px; border: 1px solid var(--line);
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.tier-filter, .mastery-filter { position: relative; display: inline-block; }
+.filters summary { cursor: pointer; list-style: none; padding: 6px 14px; border: 1px solid var(--line);
   border-radius: 8px; font-size: .9rem; user-select: none; }
-.tier-filter summary::-webkit-details-marker { display: none; }
-.tier-filter summary::after { content: " ▾"; color: var(--muted); }
-.tier-filter[open] summary::after { content: " ▴"; }
-.tier-filter summary:hover, .tier-filter[open] summary { border-color: var(--accent); }
-.tier-filter form { position: absolute; z-index: 10; top: calc(100% + 4px); left: 0; min-width: 180px;
+.filters summary::-webkit-details-marker { display: none; }
+.filters summary::after { content: " ▾"; color: var(--muted); }
+.filters details[open] summary::after { content: " ▴"; }
+.filters summary:hover, .filters details[open] summary { border-color: var(--accent); }
+.filters .menu { position: absolute; z-index: 10; top: calc(100% + 4px); left: 0; min-width: 180px;
   display: flex; flex-direction: column; gap: 2px; padding: 8px; background: var(--card);
   border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgb(0 0 0 / .4); }
-.tier-filter label { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 4px;
+.filters label { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 4px;
   cursor: pointer; font-size: .9rem; }
-.tier-filter label:hover { background: var(--line); }
-.tier-filter input { accent-color: var(--elise); }
-.tier-filter button { margin-top: 6px; }
+.filters label:hover { background: var(--line); }
+.filters input { accent-color: var(--elise); }
+.filters button { margin-top: 6px; }
 .back { color: var(--accent); text-decoration: none; }
 .back:hover { text-decoration: underline; }
 .vs-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }

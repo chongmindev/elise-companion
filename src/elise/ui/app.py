@@ -14,7 +14,7 @@ from elise.engine.plan import ALLY_ROLES, ENEMY_ROLES, InvalidLineup, build_plan
 from elise.engine.resolve import UnknownChampion, resolve_champion
 from elise.ingest.ddragon import IngestError
 from elise.ingest.icons import IconCache
-from elise.ingest.stats import tiers_key
+from elise.ingest.stats import mastery_label, tiers_key
 from elise.ui.abilities import make_ability_filter
 
 HERE = Path(__file__).parent
@@ -118,22 +118,35 @@ def create_app(
         )
 
     @app.get("/stats", response_class=HTMLResponse)
-    def stats_page(request: Request, tier: Annotated[list[str] | None, Query()] = None):
-        by_tier = (stats or {}).get("by_tier", {})
-        tier_names = [r["tier"] for r in (stats or {}).get("tiers", []) if r["tier"] in by_tier]
+    def stats_page(request: Request, tier: Annotated[list[str] | None, Query()] = None,
+                   mastery: str | None = None):
+        stats_ = stats or {}
         tier = tier or []
+        by_mastery = stats_.get("by_mastery", {})
+        base = stats
+        if mastery:  # "" is "Any"
+            if mastery not in by_mastery:
+                raise HTTPException(404, f"No stats for Elise mastery {mastery!r}")
+            base = {**stats, **by_mastery[mastery]}
+        by_tier = stats_.get("by_tier", {})
+        tier_names = [r["tier"] for r in stats_.get("tiers", []) if r["tier"] in by_tier]
         unknown = [t for t in tier if t not in tier_names]
         if unknown:
             raise HTTPException(404, f"No stats for tier {unknown[0]!r}")
         picked = tiers_key(tier).split("|") if tier else []
-        view = stats
+        view = base
         if picked and len(picked) < len(tier_names):
-            view = {**stats, **by_tier[tiers_key(picked)]}
+            key = tiers_key(picked)
+            if key not in base.get("by_tier", {}):
+                raise HTTPException(404, f"No stats for {key!r} at that mastery")
+            view = {**base, **base["by_tier"][key]}
         else:
             picked = []  # none or every tier ticked: all games
+        steps = [(str(m), mastery_label(m), m) for m in sorted(map(int, by_mastery))]
         return templates.TemplateResponse(
             request, "stats.html", {"stats": view, "names": names, "picked": picked,
-                                    "tier_names": tier_names}
+                                    "tier_names": tier_names, "mastery_steps": steps,
+                                    "mastery": mastery or ""}
         )
 
     @app.get("/vs/{champion_id}", response_class=HTMLResponse)

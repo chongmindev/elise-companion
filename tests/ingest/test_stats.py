@@ -294,3 +294,9 @@ def test_rune_pages_include_stat_shards():
     assert page["shard_ids"] == [5008, 5008, 5011]
     assert page["shards"] == ["Adaptive Force", "Adaptive Force", "Health"]
     assert summary([game(True)])["rune_pages"][0]["shard_ids"] == []
+
+
+def test_mastery_steps_and_labels():
+    from elise.ingest.stats import MASTERY_STEPS, mastery_label
+    assert MASTERY_STEPS == [100_000, 300_000, 500_000, 1_000_000]
+    assert [mastery_label(m) for m in MASTERY_STEPS] == ["100k+", "300k+", "500k+", "1M+"]

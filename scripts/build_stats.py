@@ -3,7 +3,9 @@
 Usage: uv run python scripts/build_stats.py [--pending TIER]
 
 Writes the summary for all tiers, plus one for every mix of tiers under "by_tier", keyed
-like "Master+|Diamond I" (for the stats page filter).
+like "Master+|Diamond I", and the same again under "by_mastery" for each Elise mastery
+step (players with 100,000+ points, ...) (for the stats page filters). Mastery is the
+player's points when the pull checked them.
 
 Reads every Elise jungle game saved in .cache/riot/ (from pull_elise_games.py), labelled
 with its tier from the index. Games of a tier still being pulled (not yet in the index)
@@ -22,7 +24,9 @@ import httpx
 from elise import paths
 from elise.ingest.cdragon import perks, stat_shards
 from elise.ingest.ddragon import DataDragon
+from elise.ingest.riot import elise_jungler
 from elise.ingest.stats import (
+    MASTERY_STEPS,
     ItemKinds,
     cached_games,
     cached_mastery,
@@ -65,19 +69,30 @@ def main() -> None:
     champion_names = dd.champion_names(version)
     shards = {i: s["name"] for i, s in stat_shards(perks(dd.client, paths.cache_dir())).items()}
 
-    # Read every game once, cut down to what the summary needs, then summarize each mix.
-    games = [slim_game(g) for g in cached_games(riot, since, tiers=tiers,
-                                                 indexed_at=indexed_at, pending=args.pending)]
+    # Read every game once, cut down to what the summary needs, then summarize each view.
+    games = []
+    for g in cached_games(riot, since, tiers=tiers, indexed_at=indexed_at, pending=args.pending):
+        me = elise_jungler(g["match"])
+        games.append({**slim_game(g), "mastery": mastery(me["puuid"]) or 0})
 
-    def build(mix: tuple[str, ...] | None = None) -> dict:
+    def build(games: list[dict], mix: tuple[str, ...] | None = None) -> dict:
         s = summarize((g for g in games if mix is None or g["tier"] in mix),
                       items, runes, spells, mastery=mastery, shards=shards)
         s["vs_jungler"] = ddragon_champion_ids(s["vs_jungler"], champion_names)
         return s
 
-    summary = build()
-    summary["by_tier"] = {tiers_key(mix): build(mix)
-                          for mix in tier_subsets([r["tier"] for r in summary["tiers"]])}
+    def with_tiers(games: list[dict], tier_names: list[str]) -> dict:
+        s = build(games)
+        present = {r["tier"] for r in s["tiers"]}
+        s["by_tier"] = {tiers_key(mix): build(games, mix) for mix in tier_subsets(tier_names)
+                        if present & set(mix)}
+        return s
+
+    tier_names = tiers_key(g["tier"] for g in games).split("|")
+    summary = with_tiers(games, tier_names)
+    summary["by_mastery"] = {
+        str(step): with_tiers([g for g in games if g["mastery"] >= step], tier_names)
+        for step in MASTERY_STEPS}
     out = {
         "source": "Riot API (Match-V5): KR solo queue, "
                   f"{_and([r['tier'] for r in summary['tiers']])} players "

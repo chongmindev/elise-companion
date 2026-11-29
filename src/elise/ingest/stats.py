@@ -252,6 +252,16 @@ TIER_ORDER = [APEX_LABEL] + [f"{t} {d}" for t in ("Diamond", "Emerald", "Platinu
                              for d in ("I", "II", "III", "IV")]
 
 
+MASTERY_STEPS = [100_000, 300_000, 500_000, 1_000_000]  # stats page "Elise mastery" filter
+
+
+def mastery_label(points: int) -> str:
+    """100_000 -> "100k+", 1_000_000 -> "1M+"."""
+    if points >= 1_000_000:
+        return f"{points / 1_000_000:g}M+"
+    return f"{points / 1_000:g}k+"
+
+
 def _tier_rank(label: str) -> tuple:
     return (TIER_ORDER.index(label) if label in TIER_ORDER else len(TIER_ORDER), label)
 
