@@ -116,6 +116,10 @@ def summarize(games: Iterable[dict], items: ItemKinds, runes: list[dict], spells
     rune_names = {r["id"]: r["name"] for style in runes for slot in style["slots"]
                   for r in slot["runes"]}
     style_names = {style["id"]: style["name"] for style in runes}
+    # Riot lists a style's runes in the order the player clicked them; sort by slot so the
+    # same page always has the same key.
+    rune_slot = {r["id"]: i for style in runes for i, slot in enumerate(style["slots"])
+                 for r in slot["runes"]}
     spell_names = {int(s["key"]): s["name"] for s in spells["data"].values()}
     names = {k: _Tally() for k in ("patches", "keystones", "rune_pages", "summoner_spells",
                                    "starting_items", "first_item", "core_items", "boots",
@@ -137,7 +141,9 @@ def summarize(games: Iterable[dict], items: ItemKinds, runes: list[dict], spells
             names["tiers"].add(g["tier"], win)
 
         primary, secondary = me["perks"]["styles"][0], me["perks"]["styles"][1]
-        picks = [s["perk"] for s in primary["selections"] + secondary["selections"]]
+        picks = [s["perk"] for style in (primary, secondary)
+                 for s in sorted(style["selections"],
+                                 key=lambda s: rune_slot.get(s["perk"], 99))]
         names["keystones"].add(picks[0], win)
         stat = me["perks"].get("statPerks", {})
         shard_ids = tuple(stat[k] for k in ("offense", "flex", "defense") if k in stat)

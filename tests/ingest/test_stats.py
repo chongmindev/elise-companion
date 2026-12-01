@@ -26,7 +26,8 @@ ITEMS = {"data": {
 RUNES = [{"id": 8100, "name": "Domination", "slots": [
     {"runes": [{"id": 8112, "name": "Electrocute"}, {"id": 8128, "name": "Dark Harvest"}]},
     {"runes": [{"id": 8143, "name": "Sudden Impact"}]}]},
-    {"id": 8000, "name": "Precision", "slots": [{"runes": [{"id": 9111, "name": "Triumph"}]}]}]
+    {"id": 8000, "name": "Precision", "slots": [{"runes": [{"id": 9111, "name": "Triumph"}]},
+                                                {"runes": [{"id": 8014, "name": "Coup de Grace"}]}]}]
 SPELLS = {"data": {"SummonerFlash": {"key": "4", "name": "Flash"},
                    "SummonerSmite": {"key": "11", "name": "Smite"}}}
 
@@ -346,3 +347,17 @@ def test_slim_game_keeps_team_objectives():
     from elise.ingest.stats import slim_game
     g = with_teams(game(True), objectives({"dragon"}), objectives())
     assert slim_game(g)["match"]["info"]["teams"] == g["match"]["info"]["teams"]
+
+
+def test_rune_pages_ignore_the_order_secondary_runes_were_picked_in():
+    # Riot lists secondary runes in click order; the same page must count once, in slot order.
+    games = []
+    for order in ((9111, 8014), (8014, 9111)):
+        g = game(True)
+        g["match"]["info"]["participants"][0]["perks"]["styles"][1]["selections"] = [
+            {"perk": r} for r in order]
+        games.append(g)
+    pages = summary(games)["rune_pages"]
+    assert len(pages) == 1
+    assert pages[0]["games"] == 2
+    assert pages[0]["runes"][-2:] == ["Triumph", "Coup de Grace"]
