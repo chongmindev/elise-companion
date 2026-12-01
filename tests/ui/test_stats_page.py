@@ -28,6 +28,8 @@ STATS = {
     "first_three_skills": [{"order": "WQE", **ROW}],
     "vs_jungler": [{"champion": "MasterYi", "games": 40, "wins": 30},
                    {"champion": "MonkeyKing", "games": 3, "wins": 1}],
+    "with_ally": [{"champion": "Leona", "role": "support", "games": 30, "wins": 21},
+                  {"champion": "Ahri", "role": "mid", "games": 4, "wins": 1}],
 }
 
 
@@ -81,8 +83,8 @@ def test_nav_links_both_pages():
 
 def test_plan_shows_high_elo_record_vs_enemy_jungler():
     body = app().post("/plan", data=LINEUP).text
-    assert body.count('class="hi-elo"') == 1
-    row = body[body.index('class="hi-elo"'):]
+    assert body.count("High-elo Elise vs") == 1
+    row = body[body.index("High-elo Elise vs"):]
     assert "30" in row[:300] and "40" in row[:300] and "75%" in row[:300]
 
 
@@ -365,3 +367,33 @@ def test_stats_page_unknown_mastery_step_is_404():
 
 def test_no_mastery_filter_without_mastery_data():
     assert "mastery-filter" not in app(BY_TIER).get("/stats").text
+
+
+def test_stats_allies_link_to_their_ally_page():
+    text = app().get("/stats").text
+    assert "With each ally" in text
+    assert 'href="/with/Leona"' in text and 'href="/with/Ahri"' in text
+
+
+def test_ally_page_shows_record_and_tips():
+    text = app().get("/with/Leona").text
+    assert "Elise with Leona" in text and "(support)" in text
+    assert "won 21 of 30 games" in text
+    assert "← Stats</a>" in text
+
+
+def test_ally_page_without_stats_row_still_shows():
+    text = app().get("/with/Garen").text
+    assert "Elise with Garen" in text and "No high-elo games with Garen yet" in text
+
+
+def test_ally_page_unknown_or_elise_is_404():
+    c = app()
+    assert c.get("/with/Nobody").status_code == 404
+    assert c.get("/with/Elise").status_code == 404
+
+
+def test_plan_shows_high_elo_record_with_allies():
+    plan = app().post("/plan", data=LINEUP).text
+    assert "High-elo Elise with Leona: won 21 of 30 games" in plan
+    assert "No high-elo games with Jinx yet" in plan

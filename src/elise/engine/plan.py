@@ -27,7 +27,7 @@ class PlanTip(BaseModel):
 
 
 class AllySection(BaseModel):
-    role: Role
+    role: Role | None  # None: position unknown, so tips for every position show
     champion: str
     tips: list[PlanTip]
     has_data: bool
@@ -60,12 +60,12 @@ def _check_lineup(allies: dict[Role, str], enemies: dict[Role, str]) -> None:
         raise InvalidLineup(f"Each champion can only appear once: {', '.join(dupes)}.")
 
 
-def _fits_role(tip: Tip | TagTip, role: Role) -> bool:
-    return tip.roles is None or role in tip.roles
+def _fits_role(tip: Tip | TagTip, role: Role | None) -> bool:
+    return tip.roles is None or role is None or role in tip.roles
 
 
 def _tips_for(
-    champ: ChampionFile | None, role: Role, side: Side, kind: Kind, content: Content
+    champ: ChampionFile | None, role: Role | None, side: Side, kind: Kind, content: Content
 ) -> list[PlanTip]:
     if champ is None:
         return []
@@ -94,20 +94,17 @@ def _tips_for(
 
 def build_plan(allies: dict[Role, str], enemies: dict[Role, str], content: Content) -> GamePlan:
     _check_lineup(allies, enemies)
-    champs = content.champions
     return GamePlan(
-        allies=[
-            AllySection(
-                role=role,
-                champion=cid,
-                tips=_tips_for(champs.get(cid), role, "ally", "tip", content),
-                has_data=cid in champs,
-            )
-            for role in ALLY_ROLES
-            for cid in [allies[role]]
-        ],
+        allies=[ally_section(allies[role], role, content) for role in ALLY_ROLES],
         enemies=[enemy_section(enemies[role], role, content) for role in ENEMY_ROLES],
     )
+
+
+def ally_section(cid: str, role: Role | None, content: Content) -> AllySection:
+    """How to play with one ally in one position (None: any position)."""
+    champs = content.champions
+    return AllySection(role=role, champion=cid, has_data=cid in champs,
+                       tips=_tips_for(champs.get(cid), role, "ally", "tip", content))
 
 
 def enemy_section(cid: str, role: Role, content: Content) -> EnemySection:

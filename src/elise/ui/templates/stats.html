@@ -129,6 +129,13 @@
   Click a jungler for how to play against them.</p>
 {% call(r) table("Enemy jungler", stats.vs_jungler, "Jungler", id="vs-jungler") %}<a class="vs-link" href="/vs/{{ r.champion }}" title="How to play vs {{ names.get(r.champion, r.champion) }}">{{ ico("champion", r.champion, names.get(r.champion, r.champion)) }}</a>{% endcall %}
 
+{% if stats.with_ally %}
+<h2>With each ally</h2>
+<p class="muted small">Elise's results in these games by champion on her own team, in any position. A
+  whole-game result. Click an ally for how to play with them.</p>
+{% call(r) table("Ally", stats.with_ally, "Ally", id="with-ally") %}<a class="vs-link" href="/with/{{ r.champion }}" title="How to play with {{ names.get(r.champion, r.champion) }}">{{ ico("champion", r.champion, names.get(r.champion, r.champion)) }}</a>{% endcall %}
+{% endif %}
+
 {% if stats.tiers and not picked %}
 <h2>By tier</h2>
 <p class="muted small">The player's rank when their games were downloaded.</p>

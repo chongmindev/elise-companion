@@ -79,6 +79,7 @@ def main() -> None:
         s = summarize((g for g in games if mix is None or g["tier"] in mix),
                       items, runes, spells, mastery=mastery, shards=shards)
         s["vs_jungler"] = ddragon_champion_ids(s["vs_jungler"], champion_names)
+        s["with_ally"] = ddragon_champion_ids(s["with_ally"], champion_names)
         return s
 
     def with_tiers(games: list[dict], tier_names: list[str]) -> dict:

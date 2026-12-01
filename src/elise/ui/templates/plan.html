@@ -1,4 +1,4 @@
-{% from "_macros.html" import tip_item, duel_row, hi_elo_row, ability_legend, enemy_tips with context %}
+{% from "_macros.html" import tip_item, duel_row, hi_elo_row, ally_record_row, ally_tips, ability_legend, enemy_tips with context %}
 {{ ability_legend() }}
 <h2>Enemies</h2>
 {% for e in plan.enemies %}
@@ -12,8 +12,7 @@
 {% for a in plan.allies %}
 <article class="champ">
   <h3><span class="pos">{{ roles[a.role] }}</span> {{ names.get(a.champion, a.champion) }}</h3>
-  {% if not a.tips %}<p class="muted">No tips yet</p>{% else %}
-  <ul>{% for t in a.tips %}{{ tip_item(t, a.champion) }}{% endfor %}</ul>
-  {% endif %}
+  {{ ally_record_row(a.champion) }}
+  {{ ally_tips(a) }}
 </article>
 {% endfor %}

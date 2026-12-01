@@ -14,6 +14,8 @@ from elise.ingest.riot import elise_jungler, read_cached
 
 SKILLS = {1: "Q", 2: "W", 3: "E"}
 START_SECONDS = 60  # purchases before this count as the starting items
+POSITION_ROLES = {"TOP": "top", "JUNGLE": "jungle", "MIDDLE": "mid", "BOTTOM": "bot",
+                  "UTILITY": "support"}  # Match-V5 teamPosition -> content role
 CORE_SIZE = 3
 MAX_RANK = 5
 
@@ -113,7 +115,9 @@ def summarize(games: Iterable[dict], items: ItemKinds, runes: list[dict], spells
     spell_names = {int(s["key"]): s["name"] for s in spells["data"].values()}
     names = {k: _Tally() for k in ("patches", "keystones", "rune_pages", "summoner_spells",
                                    "starting_items", "first_item", "core_items", "boots",
-                                   "skill_max", "first_three_skills", "vs_jungler", "tiers")}
+                                   "skill_max", "first_three_skills", "vs_jungler", "with_ally",
+                                   "tiers")}
+    ally_positions: dict[str, Counter] = {}
     by_player: dict[str, list[dict]] = {}
     total = wins = 0
     for g in games:
@@ -169,6 +173,11 @@ def summarize(games: Iterable[dict], items: ItemKinds, runes: list[dict], spells
                       and p["teamPosition"] == "JUNGLE"), None)
         if enemy:
             names["vs_jungler"].add(enemy["championName"], win)
+        for ally in parts:
+            if ally["teamId"] == me["teamId"] and ally is not me:
+                names["with_ally"].add(ally["championName"], win)
+                ally_positions.setdefault(ally["championName"], Counter())[
+                    ally["teamPosition"]] += 1
 
     def page(key: tuple) -> dict:
         p, sec, picks, shard_ids = key
@@ -207,6 +216,8 @@ def summarize(games: Iterable[dict], items: ItemKinds, runes: list[dict], spells
         "skill_max": names["skill_max"].rows(top, lambda k: {"order": k}),
         "first_three_skills": names["first_three_skills"].rows(top, lambda k: {"order": k}),
         "vs_jungler": names["vs_jungler"].rows(None, lambda k: {"champion": k}),
+        "with_ally": names["with_ally"].rows(None, lambda k: {
+            "champion": k, "role": _usual_role(ally_positions[k])}),
         "top_players": _top_players(by_player, mastery, items, rune_name, top_players,
                                     min_player_games) if mastery else [],
     }
@@ -277,11 +288,19 @@ def tier_subsets(labels: list[str]) -> list[tuple[str, ...]]:
     return [c for n in range(1, len(ordered)) for c in combinations(ordered, n)]
 
 
+def _usual_role(positions: Counter) -> str | None:
+    """Most common Match-V5 position ("UTILITY") as a content role ("support")."""
+    pos = min(positions, key=lambda p: (-positions[p], p))
+    return POSITION_ROLES.get(pos)
+
+
 def slim_game(g: dict) -> dict:
-    """A game cut down to what summarize reads (the junglers and Elise's events), so many
-    games fit in memory at once."""
-    parts = [p for p in g["match"]["info"]["participants"] if p["teamPosition"] == "JUNGLE"]
-    me = next(p for p in parts if p["championName"] == "Elise")
+    """A game cut down to what summarize reads (Elise's team, the enemy jungler and
+    Elise's events), so many games fit in memory at once."""
+    everyone = g["match"]["info"]["participants"]
+    me = next(p for p in everyone if p["championName"] == "Elise"
+              and p["teamPosition"] == "JUNGLE")
+    parts = [p for p in everyone if p["teamId"] == me["teamId"] or p["teamPosition"] == "JUNGLE"]
     events = _events(g["timeline"], me["participantId"])
     return {**g, "match": {"info": {"participants": parts}},
            "timeline": {"info": {"frames": [{"events": events}]}}}

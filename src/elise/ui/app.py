@@ -10,7 +10,14 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from elise.content.models import Content
-from elise.engine.plan import ALLY_ROLES, ENEMY_ROLES, InvalidLineup, build_plan, enemy_section
+from elise.engine.plan import (
+    ALLY_ROLES,
+    ENEMY_ROLES,
+    InvalidLineup,
+    ally_section,
+    build_plan,
+    enemy_section,
+)
 from elise.engine.resolve import UnknownChampion, resolve_champion
 from elise.ingest.ddragon import IngestError
 from elise.ingest.icons import IconCache
@@ -65,6 +72,7 @@ def create_app(
     descriptions = descriptions or {}
     templates.env.globals["describe"] = lambda kind, key: descriptions.get(kind, {}).get(key)
     jungler_record = {r["champion"]: r for r in (stats or {}).get("vs_jungler", [])}
+    ally_record = {r["champion"]: r for r in (stats or {}).get("with_ally", [])}
     # Dropdown entries, sorted by English name. Elise is you, so she's left out.
     champion_data = _script_json(sorted(
         ({"id": cid, "en": en, "ko": korean_names.get(cid, "")}
@@ -161,6 +169,19 @@ def create_app(
              "has_stats": stats is not None, "jungler_record": jungler_record},
         )
 
+    @app.get("/with/{champion_id}", response_class=HTMLResponse)
+    def with_ally(request: Request, champion_id: str):
+        """How to play with one ally, in the position they usually play with Elise."""
+        if champion_id not in names or champion_id == "Elise":
+            raise HTTPException(404)
+        role = ally_record.get(champion_id, {}).get("role")
+        return templates.TemplateResponse(
+            request,
+            "with.html",
+            {"a": ally_section(champion_id, role, content), "names": names,
+             "has_stats": stats is not None, "ally_record": ally_record},
+        )
+
     @app.post("/plan", response_class=HTMLResponse)
     async def plan(request: Request):
         form = await request.form()
@@ -192,7 +213,7 @@ def create_app(
             request,
             "plan.html",
             {"plan": game_plan, "names": names, "roles": ROLES, "has_stats": stats is not None,
-             "jungler_record": jungler_record},
+             "jungler_record": jungler_record, "ally_record": ally_record},
         )
 
     return app

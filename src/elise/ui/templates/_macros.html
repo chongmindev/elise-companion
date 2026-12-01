@@ -35,6 +35,22 @@
 {%- endif -%}
 {%- endif -%}
 {%- endmacro %}
+{% macro ally_record_row(cid) -%}
+{%- if has_stats -%}
+{%- set r = ally_record.get(cid) -%}
+{%- if r -%}
+<p class="hi-elo{% if r.games < SMALL_SAMPLE %} small-sample{% endif %}">High-elo Elise with {{ names.get(cid, cid) }}: won {{ r.wins }} of {{ r.games }} games (<b>{{ pct(r.wins, r.games) }}</b>)
+  {%- if r.games < SMALL_SAMPLE %}, small sample{% endif %}. <a href="/stats#with-ally">All allies</a></p>
+{%- else -%}
+<p class="muted">No high-elo games with {{ names.get(cid, cid) }} yet</p>
+{%- endif -%}
+{%- endif -%}
+{%- endmacro %}
+{% macro ally_tips(a) -%}
+{% if not a.tips %}<p class="muted">No tips yet</p>{% else %}
+<ul>{% for t in a.tips %}{{ tip_item(t, a.champion) }}{% endfor %}</ul>
+{% endif %}
+{%- endmacro %}
 {% macro ability_legend() -%}
 <p class="ab-legend"><span class="ab ab-human" aria-hidden="true" style="--icon:url(/icons/ability/elisehumanq.png)"><b>Q</b></span> human form <span class="ab ab-spider" aria-hidden="true" style="--icon:url(/icons/ability/elisespiderq.png)"><b>Q</b></span> spider form <span class="muted">(hover an icon for its name)</span></p>
 {%- endmacro %}

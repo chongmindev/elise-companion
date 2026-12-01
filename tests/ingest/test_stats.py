@@ -82,10 +82,12 @@ def participant(pid, champ, team, pos="JUNGLE", win=True):
                 {"style": 8000, "selections": [{"perk": 9111}]}]}}
 
 
-def game(win, enemy="LeeSin", core=(1026, 3100, 3020, 4645, 3157)):
+def game(win, enemy="LeeSin", core=(1026, 3100, 3020, 4645, 3157), ally="Leona",
+         ally_pos="UTILITY"):
     match = {"info": {"participants": [
         participant(1, "Elise", 100, win=win), participant(2, enemy, 200, win=not win),
-        participant(3, "Ahri", 200, pos="MIDDLE", win=not win)]}}
+        participant(3, "Ahri", 200, pos="MIDDLE", win=not win),
+        participant(4, ally, 100, pos=ally_pos, win=win)]}}
     events = [buy(15, 1101), buy(15, 2003), buy(16, 3364), lvl(40, 2), lvl(80, 3), lvl(140, 1)]
     events += [buy(200 + i * 100, item) for i, item in enumerate(core)]
     return {"patch": "16.23", "match": match, "timeline": timeline(events)}
@@ -269,7 +271,7 @@ def test_slim_game_keeps_only_what_the_summary_needs():
     games = [game(True), {**game(False, enemy="Shaco"), "tier": "Diamond I"}]
     slim = [slim_game(g) for g in games]
     assert summary(slim) == summary(games)
-    assert len(slim[0]["match"]["info"]["participants"]) == 2
+    assert len(slim[0]["match"]["info"]["participants"]) == 3  # Elise, ally, enemy jungler
     assert all(e["participantId"] == 1 for f in slim[0]["timeline"]["info"]["frames"]
                for e in f["events"])
     assert slim[1]["tier"] == "Diamond I"
@@ -300,3 +302,12 @@ def test_mastery_steps_and_labels():
     from elise.ingest.stats import MASTERY_STEPS, mastery_label
     assert MASTERY_STEPS == [100_000, 300_000, 500_000, 1_000_000]
     assert [mastery_label(m) for m in MASTERY_STEPS] == ["100k+", "300k+", "500k+", "1M+"]
+
+
+def test_summarize_counts_allies_with_their_usual_position():
+    s = summary([game(True), game(False), game(True, ally="Sett", ally_pos="TOP"),
+                 game(True, ally="Sett", ally_pos="UTILITY"),
+                 game(False, ally="Sett", ally_pos="TOP")])
+    assert s["with_ally"] == [
+        {"champion": "Sett", "role": "top", "games": 3, "wins": 2},
+        {"champion": "Leona", "role": "support", "games": 2, "wins": 1}]
