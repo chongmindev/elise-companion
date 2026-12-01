@@ -100,6 +100,9 @@ button { justify-self: start; padding: 8px 16px; border: 1px solid var(--elise-t
 .stat-card .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .stat-card td.wr { font-weight: 600; }
 .stat-card tr.small-sample td { color: var(--muted); font-weight: 400; }
+/* Long champion lists scroll inside their card; the column headers stay visible. */
+#vs-jungler, #with-ally { max-height: 26rem; overflow-y: auto; }
+#vs-jungler th, #with-ally th { position: sticky; top: -10px; background: var(--card); z-index: 1; }
 .hi-elo { margin: 4px 0; font-size: .9rem; }
 .hi-elo.small-sample b { color: var(--muted); }
 .hi-elo a { color: var(--accent); }
