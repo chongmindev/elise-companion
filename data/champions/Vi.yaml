@@ -6,14 +6,17 @@ tags:
 as_enemy:
   watch_out:
   - text: When Vi casts Cease and Desist on you, don't count on Cocoon to stop her, because she is unstoppable during it.
+    text_ko: 바이가 나에게 Cease and Desist를 쓰면 Cocoon로 멈출 생각은 하지 마세요. 그동안 저지 불가입니다.
     patch: '26.23'
     verified: false
     source: general knowledge
     note: 'Disputed for Rappel: the note says Rappel won''t stop it, but the wiki says untargetability interrupts targeted commands (Untargetability wiki); test in practice tool'
+    note_ko: 'Rappel는 이견 있음: 정리 자료에는 Rappel로 못 막는다고 하지만, 위키(대상 지정 불가 문서)에는 대상 지정 불가가 대상 지정 명령을 끊는다고 나옵니다. 연습 모드에서 확인하세요.'
     roles:
     - jungle
   go_for:
   - text: When Vi charges Vault Breaker, Cocoon her to cancel the charge.
+    text_ko: 바이가 Vault Breaker를 충전하면 Cocoon로 충전을 끊으세요.
     patch: '26.23'
     verified: false
     source: general knowledge
@@ -31,6 +34,7 @@ duel:
     6:
       rating: even
       why: Her ult can't be stopped; Rappel after it lands.
+      why_ko: 궁극기는 막을 수 없으니 들어온 뒤에 Rappel를 쓰세요.
   patch: '26.23'
   verified: false
   source: general knowledge

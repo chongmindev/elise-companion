@@ -8,6 +8,7 @@ as_enemy:
   go_for: []
 as_ally:
 - text: When you gank with Sett, stand opposite him with the target between you so his Facebreaker stuns, then Cocoon after.
+  text_ko: 세트와 갱킹할 때는 대상을 사이에 두고 그의 반대편에 서서 Facebreaker 기절이 들어가게 하고, 그 뒤에 Cocoon를 던지세요.
   patch: '26.23'
   verified: false
   source: general knowledge

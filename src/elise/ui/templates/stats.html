@@ -4,7 +4,7 @@
 <section class="stat-card"{% if id %} id="{{ id }}"{% endif %}>
   <h3>{{ title }}</h3>
   <table>
-    <thead><tr><th>{{ label }}</th><th class="num">Games</th><th class="num">Pick</th><th class="num">Win</th></tr></thead>
+    <thead><tr><th>{{ label }}</th><th class="num">{{ t("Games") }}</th><th class="num">{{ t("Pick") }}</th><th class="num">{{ t("Win") }}</th></tr></thead>
     <tbody>
     {%- for r in rows %}
       <tr{% if r.games < SMALL_SAMPLE %} class="small-sample"{% endif %}>
@@ -20,11 +20,12 @@
 {%- endmacro %}
 {#- An icon with its name as alt text (screen readers, failed loads) and hover text. -#}
 {% macro ico(kind, key, name, extra="") -%}
+{%- set name = champ(key) if kind == "champion" else riot(kind, key, name) -%}
 {%- set short = describe("item_short" if kind == "item" else kind, key) -%}
 {%- set desc = describe(kind, key) if kind == "item" else None -%}
 {%- set cost = describe("item_cost", key) if kind == "item" else None -%}
 <img class="ico ico-{{ kind }}{% if extra %} {{ extra }}{% endif %}" src="/icons/{{ kind }}/{{ key }}.png" alt="{{ name }}" title="{{ name }}"
-  {%- if short or desc %} data-tip{% endif %}{% if short %} data-short="{{ short }}"{% endif %}{% if desc %} data-desc="{{ desc }}"{% endif %}{% if cost %} data-cost="{{ "{:,}".format(cost) }} gold"{% endif %} loading="lazy" width="28" height="28">
+  {%- if short or desc %} data-tip{% endif %}{% if short %} data-short="{{ short }}"{% endif %}{% if desc %} data-desc="{{ desc }}"{% endif %}{% if cost %} data-cost="{{ t("{n} gold", n="{:,}".format(cost)) }}"{% endif %} loading="lazy" width="28" height="28">
 {%- endmacro %}
 {% macro icons(kind, keys, names, sep="") -%}
 <span class="icons">{% for k in keys %}{% if not loop.first and sep %}<span class="sep" aria-hidden="true">{{ sep }}</span>{% endif %}{{ ico(kind, k, names[loop.index0]) }}{% endfor %}</span>
@@ -33,88 +34,83 @@
                  "W": ("elisehumanw", "Volatile Spiderling / Skittering Frenzy"),
                  "E": ("elisehumane", "Cocoon / Rappel")} -%}
 {% macro skill_order(order) -%}
-<span class="icons">{% for key in order %}{% if not loop.first %}<span class="sep" aria-hidden="true">→</span>{% endif %}{% set icon, name = SKILL.get(key, ("eliser", key)) %}<span class="ab ab-human" role="img" aria-label="{{ key }}: {{ name }}" title="{{ key }}: {{ name }}" style="--icon:url(/icons/ability/{{ icon }}.png)"><b>{{ key }}</b></span>{% endfor %}</span>
+<span class="icons">{% for key in order %}{% if not loop.first %}<span class="sep" aria-hidden="true">→</span>{% endif %}{% set icon, name = SKILL.get(key, ("eliser", key)) %}<span class="ab ab-human" role="img" aria-label="{{ key }}: {{ t(name) }}" title="{{ key }}: {{ t(name) }}" style="--icon:url(/icons/ability/{{ icon }}.png)"><b>{{ key }}</b></span>{% endfor %}</span>
 {%- endmacro %}
 {% block content %}
-<h1>Elise stats</h1>
+<h1>{{ t("Elise stats") }}</h1>
 {% if tier_names or mastery_steps %}
 <form class="filters" method="get" action="/stats">
   {%- if tier_names %}
   <details class="tier-filter">
-    <summary>Tiers: {{ picked | join(", ") if picked else "All" }}</summary>
+    <summary>{{ t("Tiers: {list}", list=(picked | map("t") | join(", ")) if picked else t("All")) }}</summary>
     <div class="menu">
-      {%- for t in tier_names %}
-      <label><input type="checkbox" name="tier" value="{{ t }}"{% if not picked or t in picked %} checked{% endif %}> {{ t }}</label>
+      {%- for tn in tier_names %}
+      <label><input type="checkbox" name="tier" value="{{ tn }}"{% if not picked or tn in picked %} checked{% endif %}> {{ t(tn) }}</label>
       {%- endfor %}
-      <button type="submit">Apply</button>
+      <button type="submit">{{ t("Apply") }}</button>
     </div>
   </details>
   {%- else %}
-  {%- for t in picked %}<input type="hidden" name="tier" value="{{ t }}">{% endfor %}
+  {%- for tn in picked %}<input type="hidden" name="tier" value="{{ tn }}">{% endfor %}
   {%- endif %}
   {%- if mastery_steps %}
-  {%- set ns = namespace(label="Any") %}
+  {%- set ns = namespace(label=t("Any")) %}
   {%- for value, label, _ in mastery_steps %}{% if value == mastery %}{% set ns.label = label %}{% endif %}{% endfor %}
   <details class="mastery-filter">
-    <summary>Elise mastery: {{ ns.label }}</summary>
+    <summary>{{ t("Elise mastery: {label}", label=ns.label) }}</summary>
     <div class="menu">
-      <label><input type="radio" name="mastery" value=""{% if not mastery %} checked{% endif %}>Any</label>
+      <label><input type="radio" name="mastery" value=""{% if not mastery %} checked{% endif %}>{{ t("Any") }}</label>
       {%- for value, label, _ in mastery_steps %}
       <label><input type="radio" name="mastery" value="{{ value }}"{% if value == mastery %} checked{% endif %}>{{ label }}</label>
       {%- endfor %}
-      <button type="submit">Apply</button>
+      <button type="submit">{{ t("Apply") }}</button>
     </div>
   </details>
   {%- endif %}
 </form>
 {% endif %}
 {% if not stats %}
-<p class="muted">No stats yet. Download games with <code>scripts/pull_elise_games.py</code>, then run
-<code>uv run python scripts/build_stats.py</code> and restart the app.</p>
+<p class="muted">{{ t("No stats yet. Download games with scripts/pull_elise_games.py, then run uv run python scripts/build_stats.py and restart the app.") }}</p>
 {% else %}
-<p class="stat-summary"><b>{{ "{:,}".format(stats.games) }} games</b>. Elise won {{ "{:,}".format(stats.wins) }} ({{ pct(stats.wins, stats.games) }}).
-  {% if stats.patches %}Patches {{ stats.patches[0].patch }}–{{ stats.patches[-1].patch }}.{% endif %}
-  {%- for value, _, points in mastery_steps if value == mastery %} Only players with {{ "{:,}".format(points) }}+ Elise mastery.{% endfor %}</p>
-<p class="muted small">{{ stats.source }}. Hover an icon for its in-game description. These show what top Elise players pick most, not which
-  pick is best: a high win rate on a rare pick is often luck. Rows under {{ SMALL_SAMPLE }} games are greyed out.
-  "Pick" is the share of all games.</p>
+<p class="stat-summary"><b>{{ t("{n} games", n="{:,}".format(stats.games)) }}</b>. {{ t("Elise won {wins} ({pct}).", wins="{:,}".format(stats.wins), pct=pct(stats.wins, stats.games)) }}
+  {% if stats.patches %}{{ t("Patches {first}–{last}.", first=stats.patches[0].patch, last=stats.patches[-1].patch) }}{% endif %}
+  {%- for value, _, points in mastery_steps if value == mastery %} {{ t("Only players with {n}+ Elise mastery.", n="{:,}".format(points)) }}{% endfor %}</p>
+<p class="muted small">{% if lang() == "en" %}{{ stats.source }}. {% else %}{{ t("Source: Riot API (KR solo queue), Elise played in the jungle.") }} {% endif %}{{ t('Hover an icon for its in-game description. These show what top Elise players pick most, not which pick is best: a high win rate on a rare pick is often luck. Rows under {n} games are greyed out. "Pick" is the share of all games.', n=SMALL_SAMPLE) }}</p>
 
-<h2>Build</h2>
+<h2>{{ t("Build") }}</h2>
 <div class="stat-grid">
-  {% call(r) table("Starting items", stats.starting_items, "Items") %}{{ icons("item", r.ids, r["items"]) }}{% endcall %}
-  {% call(r) table("First item", stats.first_item, "Item") %}{{ ico("item", r.id, r.name) }}{% endcall %}
-  {% call(r) table("First 3 items", stats.core_items, "Order") %}{{ icons("item", r.ids, r["items"], "→") }}{% endcall %}
-  {% call(r) table("Boots", stats.boots, "Boots") %}{{ ico("item", r.id, r.name) }}{% endcall %}
+  {% call(r) table(t("Starting items"), stats.starting_items, t("Items")) %}{{ icons("item", r.ids, r["items"]) }}{% endcall %}
+  {% call(r) table(t("First item"), stats.first_item, t("Item")) %}{{ ico("item", r.id, r.name) }}{% endcall %}
+  {% call(r) table(t("First 3 items"), stats.core_items, t("Order")) %}{{ icons("item", r.ids, r["items"], "→") }}{% endcall %}
+  {% call(r) table(t("Boots"), stats.boots, t("Boots")) %}{{ ico("item", r.id, r.name) }}{% endcall %}
 </div>
 
-<h2>Runes and spells</h2>
+<h2>{{ t("Runes and spells") }}</h2>
 <div class="stat-grid">
-  {% call(r) table("Keystone", stats.keystones, "Keystone") %}{{ ico("rune", r.id, r.name) }}{% endcall %}
-  {% call(r) table("Summoner spells", stats.summoner_spells, "Spells") %}{{ icons("spell", r.ids, r.spells) }}{% endcall %}
+  {% call(r) table(t("Keystone"), stats.keystones, t("Keystone")) %}{{ ico("rune", r.id, r.name) }}{% endcall %}
+  {% call(r) table(t("Summoner spells"), stats.summoner_spells, t("Spells")) %}{{ icons("spell", r.ids, r.spells) }}{% endcall %}
 </div>
-{% call(r) table("Full rune pages", stats.rune_pages, "Page") %}<span class="rune-page">{{ ico("rune", r.primary_id, r.primary) }}{{ icons("rune", r.rune_ids[:4], r.runes[:4]) }}<span class="gap" aria-hidden="true"></span>{{ ico("rune", r.secondary_id, r.secondary) }}{{ icons("rune", r.rune_ids[4:], r.runes[4:]) }}{% if r.shard_ids %}<span class="gap" aria-hidden="true"></span><span class="icons">{% for k in r.shard_ids %}{{ ico("rune", k, r.shards[loop.index0], "ico-shard") }}{% endfor %}</span>{% endif %}</span>{% endcall %}
+{% call(r) table(t("Full rune pages"), stats.rune_pages, t("Page")) %}<span class="rune-page">{{ ico("rune", r.primary_id, r.primary) }}{{ icons("rune", r.rune_ids[:4], r.runes[:4]) }}<span class="gap" aria-hidden="true"></span>{{ ico("rune", r.secondary_id, r.secondary) }}{{ icons("rune", r.rune_ids[4:], r.runes[4:]) }}{% if r.shard_ids %}<span class="gap" aria-hidden="true"></span><span class="icons">{% for k in r.shard_ids %}{{ ico("rune", k, r.shards[loop.index0], "ico-shard") }}{% endfor %}</span>{% endif %}</span>{% endcall %}
 
-<h2>Skills</h2>
+<h2>{{ t("Skills") }}</h2>
 <div class="stat-grid">
-  {% call(r) table("Skill max order", stats.skill_max, "Max") %}{{ skill_order(r.order) }}{% endcall %}
-  {% call(r) table("First three levels", stats.first_three_skills, "Levels 1–3") %}{{ skill_order(r.order) }}{% endcall %}
+  {% call(r) table(t("Skill max order"), stats.skill_max, t("Max")) %}{{ skill_order(r.order) }}{% endcall %}
+  {% call(r) table(t("First three levels"), stats.first_three_skills, t("Levels 1–3")) %}{{ skill_order(r.order) }}{% endcall %}
 </div>
 
 {% if stats.top_players %}
-<h2>How top Elise players build</h2>
-<p class="muted small">The highest-mastery players in these games with enough games to show a habit. "#" is
-  their rank by Elise mastery among all players here. Each shows their most common keystone and first 3
-  items, and in how many of their games they used them. Styles to try, not proof one is better.</p>
+<h2>{{ t("How top Elise players build") }}</h2>
+<p class="muted small">{{ t('The highest-mastery players in these games with enough games to show a habit. "#" is their rank by Elise mastery among all players here. Each shows their most common keystone and first 3 items, and in how many of their games they used them. Styles to try, not proof one is better.') }}</p>
 <section class="stat-card" id="top-players">
   <table>
-    <thead><tr><th>#</th><th class="num">Mastery</th><th>Tier</th><th class="num">Games</th><th class="num">Win</th>
-      <th>Keystone</th><th>First 3 items</th></tr></thead>
+    <thead><tr><th>#</th><th class="num">{{ t("Mastery") }}</th><th>{{ t("Tier") }}</th><th class="num">{{ t("Games") }}</th><th class="num">{{ t("Win") }}</th>
+      <th>{{ t("Keystone") }}</th><th>{{ t("First 3 items") }}</th></tr></thead>
     <tbody>
     {%- for p in stats.top_players %}
       <tr>
         <td>#{{ p.rank }}</td>
         <td class="num">{{ p.mastery }}M</td>
-        <td>{{ p.tier or "–" }}</td>
+        <td>{{ t(p.tier) if p.tier else "–" }}</td>
         <td class="num">{{ p.games }}</td>
         <td class="num wr">{{ pct(p.wins, p.games) }}</td>
         <td>{{ ico("rune", p.keystone.id, p.keystone.name) }} <span class="muted small">{{ p.keystone.games }}/{{ p.games }}</span></td>
@@ -127,20 +123,18 @@
 {% endif %}
 
 {% if stats.objectives %}
-<h2>Objectives</h2>
-<p class="muted small">Elise's win rate when her team took each objective first, and when the enemy did.
-  Taking an objective usually means the team was already ahead, so this shows how much leads
-  matter, not that an objective alone wins games.</p>
+<h2>{{ t("Objectives") }}</h2>
+<p class="muted small">{{ t("Elise's win rate when her team took each objective first, and when the enemy did. Taking an objective usually means the team was already ahead, so this shows how much leads matter, not that an objective alone wins games.") }}</p>
 <div class="stat-grid">
 <section class="stat-card" id="objectives">
-  <h3>Who took it first</h3>
+  <h3>{{ t("Who took it first") }}</h3>
   <table>
-    <thead><tr><th>Objective</th><th class="num">Elise's team</th><th class="num">Win</th>
-      <th class="num">Enemy</th><th class="num">Win</th></tr></thead>
+    <thead><tr><th>{{ t("Objective") }}</th><th class="num">{{ t("Elise's team") }}</th><th class="num">{{ t("Win") }}</th>
+      <th class="num">{{ t("Enemy") }}</th><th class="num">{{ t("Win") }}</th></tr></thead>
     <tbody>
     {%- for r in stats.objectives %}
       <tr>
-        <td>{{ r.objective }}</td>
+        <td>{{ t(r.objective) }}</td>
         <td class="num">{{ "{:,}".format(r.us.games) }}</td>
         <td class="num wr">{{ pct(r.us.wins, r.us.games) }}</td>
         <td class="num">{{ "{:,}".format(r.them.games) }}</td>
@@ -151,30 +145,28 @@
   </table>
 </section>
 {% if stats.grubs %}
-{% call(r) table("Grubs Elise's team took", stats.grubs, "Grubs", id="grubs") %}{{ r.grubs }}{% endcall %}
+{% call(r) table(t("Grubs Elise's team took"), stats.grubs, t("Grubs"), id="grubs") %}{{ r.grubs }}{% endcall %}
 {% endif %}
 </div>
 {% endif %}
 
-<h2>Against each enemy jungler</h2>
-<p class="muted small">Elise's results in these games by the enemy team's jungler. A whole-game result, not a 1v1.
-  Click a jungler for how to play against them.</p>
-{% call(r) table("Enemy jungler", stats.vs_jungler, "Jungler", id="vs-jungler") %}<a class="vs-link" href="/vs/{{ r.champion }}" title="How to play vs {{ names.get(r.champion, r.champion) }}">{{ ico("champion", r.champion, names.get(r.champion, r.champion)) }}</a>{% endcall %}
+<h2>{{ t("Against each enemy jungler") }}</h2>
+<p class="muted small">{{ t("Elise's results in these games by the enemy team's jungler. A whole-game result, not a 1v1. Click a jungler for how to play against them.") }}</p>
+{% call(r) table(t("Enemy jungler"), stats.vs_jungler, t("Jungler"), id="vs-jungler") %}<a class="vs-link" href="/vs/{{ r.champion }}" title="{{ t("How to play vs {name}", name=champ(r.champion)) }}">{{ ico("champion", r.champion, champ(r.champion)) }}</a>{% endcall %}
 
 {% if stats.with_ally %}
-<h2>With each ally</h2>
-<p class="muted small">Elise's results in these games by champion on her own team, in any position. A
-  whole-game result. Click an ally for how to play with them.</p>
-{% call(r) table("Ally", stats.with_ally, "Ally", id="with-ally") %}<a class="vs-link" href="/with/{{ r.champion }}" title="How to play with {{ names.get(r.champion, r.champion) }}">{{ ico("champion", r.champion, names.get(r.champion, r.champion)) }}</a>{% endcall %}
+<h2>{{ t("With each ally") }}</h2>
+<p class="muted small">{{ t("Elise's results in these games by champion on her own team, in any position. A whole-game result. Click an ally for how to play with them.") }}</p>
+{% call(r) table(t("Ally"), stats.with_ally, t("Ally"), id="with-ally") %}<a class="vs-link" href="/with/{{ r.champion }}" title="{{ t("How to play with {name}", name=champ(r.champion)) }}">{{ ico("champion", r.champion, champ(r.champion)) }}</a>{% endcall %}
 {% endif %}
 
 {% if stats.tiers and not picked %}
-<h2>By tier</h2>
-<p class="muted small">The player's rank when their games were downloaded.</p>
-{% call(r) table("Tier", stats.tiers, "Tier", id="by-tier") %}{{ r.tier }}{% endcall %}
+<h2>{{ t("By tier") }}</h2>
+<p class="muted small">{{ t("The player's rank when their games were downloaded.") }}</p>
+{% call(r) table(t("Tier"), stats.tiers, t("Tier"), id="by-tier") %}{{ t(r.tier) }}{% endcall %}
 {% endif %}
 
-<h2>By patch</h2>
-{% call(r) table("Patch", stats.patches, "Patch") %}{{ r.patch }}{% endcall %}
+<h2>{{ t("By patch") }}</h2>
+{% call(r) table(t("Patch"), stats.patches, t("Patch")) %}{{ r.patch }}{% endcall %}
 {% endif %}
 {% endblock %}

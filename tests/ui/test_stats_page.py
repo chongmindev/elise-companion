@@ -386,7 +386,7 @@ def test_stats_allies_link_to_their_ally_page():
 
 def test_ally_page_shows_record_and_tips():
     text = app().get("/with/Leona").text
-    assert "Elise with Leona" in text and "(support)" in text
+    assert "Elise with Leona" in text and "(Support)" in text
     assert "won 21 of 30 games" in text
     assert "← Stats</a>" in text
 

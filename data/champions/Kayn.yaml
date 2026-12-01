@@ -9,12 +9,14 @@ as_enemy:
   watch_out: []
   go_for:
   - text: Before Kayn transforms, invade him, because he is weak early.
+    text_ko: 케인이 변신하기 전에 카정하세요. 초반에 약합니다.
     patch: '26.23'
     verified: false
     source: general knowledge
     roles:
     - jungle
   - text: When Kayn dives into a champion with Umbral Trespass, hold Cocoon for the moment he pops out.
+    text_ko: 케인이 Umbral Trespass로 챔피언에게 들어가면 튀어나오는 순간을 위해 Cocoon를 아껴 두세요.
     patch: '26.23'
     verified: false
     source: general knowledge
@@ -28,11 +30,13 @@ duel:
     2:
       rating: favored
       why: Fight him before he gets his form.
+      why_ko: 변신하기 전에 싸우세요.
     3:
       rating: favored
     6:
       rating: even
       why: His ult can dodge Cocoon; bait it first.
+      why_ko: 궁극기로 Cocoon를 피할 수 있으니 먼저 빼게 하세요.
   patch: '26.23'
   verified: false
   source: general knowledge

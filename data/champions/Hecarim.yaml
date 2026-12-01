@@ -7,6 +7,7 @@ as_enemy:
   watch_out: []
   go_for:
   - text: When Hecarim starts Devastating Charge toward you, Cocoon him before he connects to end the charge.
+    text_ko: 헤카림이 나를 향해 Devastating Charge를 시작하면 닿기 전에 Cocoon를 맞혀서 돌진을 끊으세요.
     patch: '26.23'
     verified: false
     source: general knowledge
@@ -22,9 +23,11 @@ duel:
     3:
       rating: favored
       why: Cocoon him before his charge lands.
+      why_ko: 돌진이 닿기 전에 Cocoon를 맞히세요.
     6:
       rating: even
       why: His ult fear wins if you can't Rappel it.
+      why_ko: Rappel로 피하지 못하면 궁극기 공포에 집니다.
   patch: '26.23'
   verified: false
   source: general knowledge

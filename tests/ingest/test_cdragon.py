@@ -38,3 +38,19 @@ def test_perks_offline_without_cache_raises(tmp_path):
     client = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(503)))
     with pytest.raises(IngestError):
         perks(client, tmp_path)
+
+
+def test_perks_in_korean_use_their_own_url_and_cache(tmp_path):
+    import httpx
+
+    from elise.ingest.cdragon import perks
+    seen = []
+
+    def handler(request):
+        seen.append(str(request.url))
+        return httpx.Response(200, json=[{"id": 5008, "name": "적응형 능력치"}])
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    assert perks(client, tmp_path, "ko_kr")[0]["name"] == "적응형 능력치"
+    assert seen == ["https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/ko_kr/v1/perks.json"]
+    assert (tmp_path / "cdragon" / "perks.ko_kr.json").exists()

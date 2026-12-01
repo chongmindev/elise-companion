@@ -6,6 +6,7 @@ tags:
 as_enemy:
   watch_out:
   - text: When you are below half health, don't duel Warwick, because his healing and Blood Hunt speed beat you.
+    text_ko: 체력이 절반 아래면 워윅과 1대1을 하지 마세요. 회복과 Blood Hunt 이동 속도에 집니다.
     patch: '26.23'
     verified: false
     source: general knowledge; https://matchupcoach.gg/matchup/jungle/elise/ (hard)
@@ -18,6 +19,7 @@ duel:
     1:
       rating: unfavored
       why: His heal at low health wins long trades.
+      why_ko: 체력이 낮을 때의 회복으로 긴 교전에서 이깁니다.
     2:
       rating: unfavored
     3:
@@ -25,6 +27,7 @@ duel:
     6:
       rating: unfavored
       why: His ult suppresses you; dodge it, then fight.
+      why_ko: 궁극기로 제압하니 피한 뒤에 싸우세요.
   patch: '26.23'
   verified: false
   source: general knowledge

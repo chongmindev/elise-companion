@@ -10,6 +10,7 @@ as_enemy:
   go_for: []
 as_ally:
 - text: When Rakan's Grand Entrance knock-up lands, Cocoon at the end of the airborne time.
+  text_ko: 라칸의 Grand Entrance 에어본이 들어가면 공중에 뜬 시간이 끝날 때 Cocoon를 던지세요.
   patch: '26.23'
   verified: false
   source: general knowledge

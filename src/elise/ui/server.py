@@ -15,11 +15,14 @@ from elise.ingest.ddragon import DataDragon, IngestError
 from elise.ingest.descriptions import (
     item_costs,
     item_descriptions,
+    item_names,
     item_short,
     rune_descriptions,
+    rune_names,
+    spell_names,
 )
 from elise.ingest.icons import IconCache, rune_icon_paths, spell_image_names
-from elise.ui.abilities import champion_abilities
+from elise.ui.abilities import champion_abilities, champion_ability_names
 from elise.ui.app import create_app
 
 
@@ -79,9 +82,12 @@ def main() -> None:
         except (IngestError, KeyError, TypeError, ValueError) as e:
             print(f"Warning: rune and spell icons unavailable ({e}).", file=sys.stderr)
     abilities: dict[str, list[dict]] = {}
+    ko_abilities: dict[str, dict[str, str]] = {}
     if version is not None:
         try:
             abilities = champion_abilities(dd.data_file(version, "championFull.json"))
+            ko_abilities = champion_ability_names(
+                dd.data_file(version, "championFull.json", "ko_KR"))
         except (IngestError, KeyError, TypeError, ValueError) as e:
             print(f"Warning: other champions' ability icons unavailable ({e}).", file=sys.stderr)
     descriptions: dict[str, dict[int, str]] = {}
@@ -101,9 +107,31 @@ def main() -> None:
     except (IngestError, KeyError, TypeError, ValueError) as e:
         print(f"Warning: rune stat shards unavailable ({e}).", file=sys.stderr)
     descriptions.setdefault("rune", {}).update({i: s["desc"] for i, s in shards.items()})
+    # Korean names and descriptions for the Korean page (the default language).
+    ko_riot: dict[str, dict[int, str]] = {}
+    ko_descriptions: dict[str, dict[int, str]] = {}
+    if version is not None:
+        try:
+            ko_items = dd.data_file(version, "item.json", "ko_KR")
+            ko_runes = dd.data_file(version, "runesReforged.json", "ko_KR")
+            ko_riot = {"item": item_names(ko_items), "rune": rune_names(ko_runes),
+                       "spell": spell_names(dd.data_file(version, "summoner.json", "ko_KR"))}
+            ko_descriptions = {"item": item_descriptions(ko_items),
+                               "item_short": item_short(ko_items),
+                               "rune": rune_descriptions(ko_runes)}
+        except (IngestError, KeyError, TypeError, ValueError) as e:
+            print(f"Warning: Korean item and rune text unavailable ({e}).", file=sys.stderr)
+    try:
+        ko_shards = stat_shards(perks(client, paths.cache_dir(), "ko_kr"))
+        ko_riot.setdefault("rune", {}).update({i: s["name"] for i, s in ko_shards.items()})
+        ko_descriptions.setdefault("rune", {}).update(
+            {i: s["desc"] for i, s in ko_shards.items()})
+    except (IngestError, KeyError, TypeError, ValueError) as e:
+        print(f"Warning: Korean stat shard text unavailable ({e}).", file=sys.stderr)
     icons = IconCache(client, paths.cache_dir(), version, spells=spells, runes=runes,
                       shards={i: s["icon"] for i, s in shards.items()})
     stats = load_stats(paths.data_dir() / "stats" / "elise.json")
     app = create_app(content, names, korean_names, icons=icons, stats=stats,
-                     abilities=abilities, descriptions=descriptions)
+                     abilities=abilities, descriptions=descriptions, ko_riot=ko_riot,
+                     ko_descriptions=ko_descriptions, ko_abilities=ko_abilities)
     uvicorn.run(app, host="127.0.0.1", port=8000)

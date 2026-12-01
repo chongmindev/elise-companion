@@ -18,9 +18,11 @@ duel:
     3:
       rating: favored
       why: Cocoon him after he uses his body slam.
+      why_ko: 몸통 박치기를 쓴 뒤에 Cocoon를 던지세요.
     6:
       rating: even
       why: His ult knocks you away from fights.
+      why_ko: 궁극기로 나를 교전에서 밀어냅니다.
   patch: '26.23'
   verified: false
   source: general knowledge

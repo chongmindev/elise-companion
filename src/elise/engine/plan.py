@@ -17,13 +17,20 @@ Kind = Literal["tip", "watch_out", "go_for"]
 
 
 class InvalidLineup(ValueError):
-    pass
+    """`template` with {placeholders} filled from `values` (kept apart so the UI can
+    translate the template)."""
+
+    def __init__(self, template: str, **values: str):
+        self.template = template
+        self.values = values
+        super().__init__(template.format(**values))
 
 
 class PlanTip(BaseModel):
     tip: Tip | TagTip
     via_tag: str | None = None
     via_label: str | None = None
+    via_label_ko: str | None = None
 
 
 class AllySection(BaseModel):
@@ -57,7 +64,7 @@ def _check_lineup(allies: dict[Role, str], enemies: dict[Role, str]) -> None:
         raise InvalidLineup("Elise is you. Leave her out; she's always on your team.")
     dupes = sorted({c for c in everyone if everyone.count(c) > 1})
     if dupes:
-        raise InvalidLineup(f"Each champion can only appear once: {', '.join(dupes)}.")
+        raise InvalidLineup("Each champion can only appear once: {names}.", names=", ".join(dupes))
 
 
 def _fits_role(tip: Tip | TagTip, role: Role | None) -> bool:
@@ -86,7 +93,8 @@ def _tips_for(
         via = next((t for t in entry.tags if t in champ.tags), None)
         if via is None:
             continue
-        plan_tip = PlanTip(tip=entry, via_tag=via, via_label=content.tags[via].label)
+        tag = content.tags[via]
+        plan_tip = PlanTip(tip=entry, via_tag=via, via_label=tag.label, via_label_ko=tag.label_ko)
         matched.append((_PRIORITY[entry.priority], champ.tags.index(via), plan_tip))
     matched.sort(key=lambda m: m[:2])
     return result + [m[2] for m in matched[:TAG_TIP_LIMIT]]

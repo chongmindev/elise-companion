@@ -8,10 +8,12 @@ as_enemy:
   watch_out: []
   go_for:
   - text: When you start red buff on Sejuani's side, invade her early to put her behind.
+    text_ko: 세주아니 쪽에서 레드를 시작하면 일찍 카정해서 그녀를 뒤처지게 하세요.
     patch: '26.23'
     verified: false
     source: older Mobafire snippet
     note: From a search snippet only; the full source couldn't be read.
+    note_ko: 검색 결과 요약에서만 확인했고, 원문 전체는 읽지 못했습니다.
     roles:
     - jungle
 as_ally: []
@@ -22,11 +24,13 @@ duel:
     2:
       rating: favored
       why: Her early damage is low; trade with full combos.
+      why_ko: 초반 딜이 약하니 풀콤보로 교전하세요.
     3:
       rating: favored
     6:
       rating: even
       why: Her ult stun swings fights; dodge it.
+      why_ko: 궁극기 기절이 교전을 뒤집으니 피하세요.
   patch: '26.23'
   verified: false
   source: general knowledge

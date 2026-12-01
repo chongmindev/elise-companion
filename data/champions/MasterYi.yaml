@@ -6,6 +6,7 @@ tags:
 as_enemy:
   watch_out:
   - text: Once Yi hits level 6, stop taking 1v1s and fight him only with a teammate's hard CC chained onto your Cocoon.
+    text_ko: 마스터 이가 6레벨이 되면 1대1을 그만하고, 아군의 확정 CC를 내 Cocoon에 이을 수 있을 때만 싸우세요.
     patch: '26.23'
     verified: false
     source: https://matchupcoach.gg/matchup/jungle/elise-vs-master-yi/
@@ -13,12 +14,14 @@ as_enemy:
     - jungle
   go_for:
   - text: When Yi casts Alpha Strike, wait it out and throw Cocoon at the spot he reappears, before his double-strike passive stacks.
+    text_ko: 마스터 이가 Alpha Strike를 쓰면 기다렸다가 다시 나타나는 자리에, 이중 타격 패시브가 쌓이기 전에 Cocoon를 던지세요.
     patch: '26.23'
     verified: false
     source: https://www.aussyelo.com/guides/elise-guide; https://matchupcoach.gg/matchup/jungle/elise-vs-master-yi/
     roles:
     - jungle
   - text: When Yi channels Meditate, Cocoon him to cancel the heal.
+    text_ko: 마스터 이가 Meditate를 채널링하면 Cocoon로 회복을 끊으세요.
     patch: '26.23'
     verified: false
     source: https://matchupcoach.gg/matchup/jungle/elise-vs-master-yi/
@@ -30,6 +33,7 @@ duel:
     1:
       rating: favored
       why: Fight him early, before his double-strike stacks.
+      why_ko: 이중 타격이 쌓이기 전, 초반에 싸우세요.
     2:
       rating: favored
     3:
@@ -37,6 +41,7 @@ duel:
     6:
       rating: unfavored
       why: Alpha Strike dodges Cocoon; fight only with a teammate's CC.
+      why_ko: Alpha Strike로 Cocoon를 피하니 아군 CC가 있을 때만 싸우세요.
   patch: '26.23'
   verified: false
   source: general knowledge

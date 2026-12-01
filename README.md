@@ -18,6 +18,11 @@ uv run ruff check .   # lint
 Champion names and icons come from Riot's Data Dragon and are cached in `.cache/`, so the
 app still works offline after the first run.
 
+The app opens in **Korean**; the button at the top right switches to English (remembered in
+a cookie). Champion, item, rune and spell names and descriptions come from Riot's official
+Korean data. Tips have a hand-written Korean version (`text_ko`, `note_ko`, `why_ko`) that
+keeps Elise's ability names in English so they still show as ability icons.
+
 ## Progress (2026-11-26)
 
 | # | Feature | Status |

@@ -5,6 +5,7 @@ tags:
 as_enemy:
   watch_out:
   - text: After Evelynn reaches level 6, carry a control ward and throw Cocoon along her approach, because a hit reveals her.
+    text_ko: 이블린이 6레벨이 된 뒤에는 제어 와드를 들고 그녀가 올 길목으로 Cocoon를 던지세요. 맞으면 모습이 드러납니다.
     patch: '26.23'
     verified: false
     priority: high
@@ -13,10 +14,12 @@ as_enemy:
     - jungle
   go_for:
   - text: When your lanes have priority before Evelynn reaches level 6, invade her.
+    text_ko: 이블린이 6레벨이 되기 전에 우리 라인이 주도권을 잡고 있으면 카정하세요.
     patch: '26.23'
     verified: false
     source: community guide snippet
     note: From a search snippet only; the full source couldn't be read.
+    note_ko: 검색 결과 요약에서만 확인했고, 원문 전체는 읽지 못했습니다.
     roles:
     - jungle
 as_ally: []
@@ -25,6 +28,7 @@ duel:
     1:
       rating: favored
       why: She is weak before 6; invade and fight her.
+      why_ko: 6레벨 전에는 약하니 카정해서 싸우세요.
     2:
       rating: favored
     3:
@@ -32,6 +36,7 @@ duel:
     6:
       rating: even
       why: She strikes from camouflage; keep Cocoon for her.
+      why_ko: 위장 상태에서 공격하니 Cocoon는 그녀를 위해 아껴 두세요.
   patch: '26.23'
   verified: false
   source: general knowledge

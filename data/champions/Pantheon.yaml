@@ -9,6 +9,7 @@ as_enemy:
   go_for: []
 as_ally:
 - text: When you gank with Pantheon, Cocoon first and let his Shield Vault stun land as yours ends.
+  text_ko: 판테온과 갱킹할 때는 Cocoon를 먼저 맞히고, 내 기절이 끝날 때 Shield Vault 기절이 들어가게 하세요.
   patch: '26.23'
   verified: false
   source: general knowledge
@@ -17,11 +18,13 @@ duel:
     1:
       rating: unfavored
       why: His early damage is very high.
+      why_ko: 초반 딜이 매우 높습니다.
     2:
       rating: unfavored
     3:
       rating: even
       why: Cocoon him before his stun lands.
+      why_ko: 그의 기절이 들어오기 전에 Cocoon를 맞히세요.
     6:
       rating: even
   patch: '26.23'

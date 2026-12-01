@@ -6,6 +6,7 @@ tags:
 as_enemy:
   watch_out:
   - text: When you are low and see their skillshot ultimate fired at you, Rappel so it passes through.
+    text_ko: 체력이 낮을 때 상대의 투사체 궁극기가 날아오면 Rappel로 피하세요.
     patch: '26.23'
     verified: false
     priority: high

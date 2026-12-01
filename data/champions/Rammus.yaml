@@ -15,11 +15,13 @@ duel:
     2:
       rating: favored
       why: He is slow before his rolls; burst him early.
+      why_ko: 구르기를 얻기 전에는 느리니 초반에 폭딜로 잡으세요.
     3:
       rating: favored
     6:
       rating: even
       why: His taunt locks you in; Rappel his engage.
+      why_ko: 도발에 묶이니 그의 진입을 Rappel로 피하세요.
   patch: '26.23'
   verified: false
   source: general knowledge

@@ -9,6 +9,7 @@ as_enemy:
   go_for: []
 as_ally:
 - text: When you gank with Nami, Cocoon first so her Aqua Prison can't be dodged.
+  text_ko: 나미와 갱킹할 때는 Cocoon를 먼저 맞혀서 Aqua Prison를 피할 수 없게 하세요.
   patch: '26.23'
   verified: false
   source: general knowledge

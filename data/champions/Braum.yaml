@@ -7,17 +7,20 @@ tags:
 as_enemy:
   watch_out:
   - text: When Braum raises Unbreakable toward you, don't Cocoon into that side, because every projectile is destroyed.
+    text_ko: 브라움이 나를 향해 Unbreakable를 들면 그쪽으로 Cocoon를 던지지 마세요. 모든 투사체가 막힙니다.
     patch: '26.23'
     verified: false
     priority: high
     source: https://wiki.leagueoflegends.com/en-us/Projectile; https://wiki.leagueoflegends.com/en-us/Braum
   go_for:
   - text: When you gank a Braum lane, flank from behind the carry so his shield faces your laner.
+    text_ko: 브라움 라인을 갱킹할 때는 원딜 뒤쪽으로 돌아 들어가서 방패가 우리 라이너 쪽을 보게 하세요.
     patch: '26.23'
     verified: false
     source: general knowledge
 as_ally:
 - text: When Braum has passive stacks on the target, use spider autos and spiderlings to proc the stun, and save Cocoon for after it ends.
+  text_ko: 브라움의 패시브 중첩이 대상에 쌓여 있으면 거미 평타와 새끼 거미로 기절을 터뜨리고, Cocoon는 기절이 끝난 뒤에 쓰세요.
   patch: '26.23'
   verified: false
   source: general knowledge

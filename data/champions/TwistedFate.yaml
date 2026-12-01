@@ -6,6 +6,7 @@ as_enemy:
   go_for: []
 as_ally:
 - text: When Twisted Fate walks up with a gold card, let his stun land and Cocoon as it ends.
+  text_ko: 트위스티드 페이트가 골드 카드를 들고 다가오면 기절을 먼저 넣게 하고, 끝날 때 Cocoon를 던지세요.
   patch: '26.23'
   verified: false
   source: general knowledge

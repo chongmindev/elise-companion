@@ -1,22 +1,22 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Elise Companion</h1>
+<h1>{{ t("Elise Companion") }}</h1>
 <form hx-post="/plan" hx-target="#plan" class="lineup">
-  <div class="board" role="group" aria-label="Lineup by position">
+  <div class="board" role="group" aria-label="{{ t("Lineup by position") }}">
     <div class="board-head"></div>
-    <div class="board-head">Your team</div>
-    <div class="board-head enemy">Enemy team</div>
+    <div class="board-head">{{ t("Your team") }}</div>
+    <div class="board-head enemy">{{ t("Enemy team") }}</div>
     {% for role, label in roles.items() %}
-    <div class="role">{{ label }}</div>
+    <div class="role">{{ t(label) }}</div>
     {% if role == "jungle" %}
-    <div class="you">Elise (you)</div>
+    <div class="you">{{ t("Elise (you)") }}</div>
     {% else %}
-    <input name="ally_{{ role }}" aria-label="Your {{ label }}" placeholder="{{ label }}" data-combobox autocomplete="off" spellcheck="false" required>
+    <input name="ally_{{ role }}" aria-label="{{ t("Your {role}", role=t(label)) }}" placeholder="{{ t(label) }}" data-combobox autocomplete="off" spellcheck="false" required>
     {% endif %}
-    <input name="enemy_{{ role }}" aria-label="Enemy {{ label }}" placeholder="{{ label }}" data-combobox autocomplete="off" spellcheck="false" required class="enemy">
+    <input name="enemy_{{ role }}" aria-label="{{ t("Enemy {role}", role=t(label)) }}" placeholder="{{ t(label) }}" data-combobox autocomplete="off" spellcheck="false" required class="enemy">
     {% endfor %}
   </div>
-  <button type="submit">Game plan</button>
+  <button type="submit">{{ t("Game plan") }}</button>
 </form>
 <section id="plan" aria-live="polite"></section>
 <script type="application/json" id="champion-data">{{ champion_data | safe }}</script>

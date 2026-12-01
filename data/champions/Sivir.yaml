@@ -5,12 +5,14 @@ tags:
 as_enemy:
   watch_out:
   - text: When Sivir's Spell Shield is up as you arrive, don't throw Cocoon first, because she blocks it and gains a heal and a speed boost.
+    text_ko: 도착했을 때 시비르의 Spell Shield가 있으면 Cocoon를 먼저 던지지 마세요. 막히고 그녀가 회복과 이동 속도를 얻습니다.
     patch: '26.23'
     verified: false
     priority: high
     source: https://wiki.leagueoflegends.com/en-us/Spell_shield
   go_for:
   - text: When Sivir spends Spell Shield blocking a lane trade, gank immediately.
+    text_ko: 시비르가 라인 교전에서 Spell Shield를 쓰면 바로 갱킹하세요.
     patch: '26.23'
     verified: false
     source: general knowledge

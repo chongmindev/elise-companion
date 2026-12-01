@@ -10,6 +10,7 @@ as_enemy:
   go_for: []
 as_ally:
 - text: When Rell crashes in with her W, let her tank the tower and stun the target, then Cocoon as her stun ends.
+  text_ko: 렐이 W로 들이받으면 포탑을 맞으며 대상을 기절시키게 두고, 기절이 끝날 때 Cocoon를 던지세요.
   patch: '26.23'
   verified: false
   source: general knowledge

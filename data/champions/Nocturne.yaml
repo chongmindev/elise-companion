@@ -6,6 +6,7 @@ tags:
 as_enemy:
   watch_out:
   - text: When Nocturne has Shroud of Darkness up, pop it with Neurotoxin or Volatile Spiderling before you throw Cocoon.
+    text_ko: 녹턴의 Shroud of Darkness가 있으면 Cocoon 전에 Neurotoxin나 Volatile Spiderling로 먼저 터뜨리세요.
     patch: '26.23'
     verified: false
     priority: high
@@ -13,6 +14,7 @@ as_enemy:
     roles:
     - jungle
   - text: When Nocturne casts Paranoia, group with a teammate or stand near a tower, because he dives the most isolated target.
+    text_ko: 녹턴이 Paranoia를 쓰면 아군과 뭉치거나 포탑 근처에 서세요. 가장 고립된 대상에게 들어옵니다.
     patch: '26.23'
     verified: false
     source: general knowledge
@@ -29,9 +31,11 @@ duel:
     3:
       rating: favored
       why: Bait his spell shield before Cocoon.
+      why_ko: Cocoon 전에 그의 주문 방어막을 먼저 빼세요.
     6:
       rating: unfavored
       why: His ult blinds you and dives you; don't fight alone.
+      why_ko: 궁극기로 시야를 가리고 다이브하니 혼자 싸우지 마세요.
   patch: '26.23'
   verified: false
   source: general knowledge

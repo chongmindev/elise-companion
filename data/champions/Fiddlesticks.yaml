@@ -8,6 +8,7 @@ tags:
 as_enemy:
   watch_out:
   - text: When Fiddlesticks latches Bountiful Harvest onto you, walk out of the tether or Cocoon him, because Rappel does not break it.
+    text_ko: 피들스틱이 Bountiful Harvest를 연결하면 사거리 밖으로 걸어 나가거나 Cocoon를 던지세요. Rappel로는 끊기지 않습니다.
     patch: '26.23'
     verified: false
     priority: high
@@ -16,6 +17,7 @@ as_enemy:
     - jungle
   go_for:
   - text: When Fiddlesticks channels Crowstorm, Cocoon him to cancel it.
+    text_ko: 피들스틱이 Crowstorm를 채널링하면 Cocoon로 취소시키세요.
     patch: '26.23'
     verified: false
     source: general knowledge
@@ -29,11 +31,13 @@ duel:
     2:
       rating: favored
       why: He is slow and squishy early; punish him.
+      why_ko: 초반에 느리고 물렁하니 응징하세요.
     3:
       rating: favored
     6:
       rating: even
       why: His ult from fog flips fights; keep Rappel for it.
+      why_ko: 전장의 안개 속에서 쓰는 궁극기가 교전을 뒤집으니 Rappel를 아껴 두세요.
   patch: '26.23'
   verified: false
   source: general knowledge

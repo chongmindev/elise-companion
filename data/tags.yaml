@@ -5,61 +5,81 @@ cc.guaranteed:
   gloss: "Point-and-click or near-certain hard CC (e.g. Annie's stun, Lulu's polymorph)"
 cc.knockup:
   label: "Knock-up"
+  label_ko: "에어본"
   gloss: "Knock-up crowd control (ignores tenacity; Cleanse can't remove it)"
 cc.hook:
   label: "Hook / pull"
+  label_ko: "그랩 / 끌어오기"
   gloss: "Hook or pull that drags a target"
 cc.aoe_engage:
   label: "Area engage"
+  label_ko: "광역 이니시"
   gloss: "Area crowd control that starts a teamfight"
 mobility.untargetable:
   label: "Untargetable"
+  label_ko: "대상 지정 불가"
   gloss: "Can become untargetable (e.g. Master Yi's Alpha Strike, Fizz's Playful/Trickster), making Cocoon miss"
 mobility.dash:
   label: "Dash"
+  label_ko: "돌진기"
   gloss: "Has a low-cooldown dash or blink that can sidestep Cocoon"
 projectile_block:
   label: "Blocks Cocoon"
+  label_ko: "고치 막음"
   gloss: "Can block or destroy projectiles such as Cocoon (e.g. Yasuo's Wind Wall, Braum's Unbreakable, Samira's Blade Whirl, Mel's Rebuttal)"
 spellshield:
   label: "Spell shield"
+  label_ko: "주문 방어막"
   gloss: "Blocks or negates Cocoon's stun: spell shields (Sivir E, Nocturne W, Banshee's Veil) and CC-immunity shields (Morgana E, Malzahar passive)"
 stasis:
   label: "Stasis"
+  label_ko: "무적 상태"
   gloss: "Can put themselves in stasis or invulnerability (e.g. Zhonya's-style, Bard R, Kayle R), wasting Elise's combo; Cleanse can't remove stasis"
 threat.cheat_death:
   label: "Cheats death"
+  label_ko: "부활/생존기"
   gloss: "Has an ultimate that stops them dying for a while (e.g. Kindred R, Tryndamere R, Zilean R)"
 stealth:
   label: "Stealth"
+  label_ko: "은신"
   gloss: "Can go invisible; Cocoon's true sight keeps a stunned stealthed target visible"
 cleanse:
   label: "Cleanse"
+  label_ko: "정화"
   gloss: "Can remove crowd control from themselves"
 tenacity_high:
   label: "Tenacity"
+  label_ko: "강인함"
   gloss: "Unusually high tenacity; CC lasts shorter"
 role.engage:
   label: "Engage"
+  label_ko: "이니시"
   gloss: "Starts fights"
 role.peel:
   label: "Peel"
+  label_ko: "보호"
   gloss: "Protects carries"
 role.burst:
   label: "Burst"
+  label_ko: "폭딜"
   gloss: "Kills quickly with burst damage"
 role.poke:
   label: "Poke"
+  label_ko: "견제"
   gloss: "Damages from long range before fights"
 role.healing:
   label: "Healing"
+  label_ko: "회복"
   gloss: "Heals self or allies significantly (Grievous Wounds target)"
 threat.counter_jungle:
   label: "Invader (카정)"
+  label_ko: "카정"
   gloss: "Likely to invade (카정) Elise's jungle"
 threat.anti_dive:
   label: "Anti-dive"
+  label_ko: "다이브 대응"
   gloss: "Punishes Elise diving in"
 threat.out_scales:
   label: "Out-scales"
+  label_ko: "후반 강함"
   gloss: "Gets stronger than Elise as the game goes long"

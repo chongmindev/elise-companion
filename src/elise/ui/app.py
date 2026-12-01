@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Query, Request
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
@@ -22,7 +22,9 @@ from elise.engine.resolve import UnknownChampion, resolve_champion
 from elise.ingest.ddragon import IngestError
 from elise.ingest.icons import IconCache
 from elise.ingest.stats import mastery_label, tiers_key
+from elise.ui import i18n
 from elise.ui.abilities import make_ability_filter
+from elise.ui.i18n import t
 
 HERE = Path(__file__).parent
 # Display labels in scoreboard order. Elise is always your jungler, so allies have no jungle box.
@@ -50,27 +52,59 @@ def create_app(
     stats: dict | None = None,
     abilities: dict[str, list[dict]] | None = None,
     descriptions: dict[str, dict[int, str]] | None = None,
+    ko_riot: dict[str, dict[int, str]] | None = None,
+    ko_descriptions: dict[str, dict[int, str]] | None = None,
+    ko_abilities: dict[str, dict[str, str]] | None = None,
 ) -> FastAPI:
     """`names` are English display names (shown in the page); `korean_names` are also
     accepted as input. Without `icons`, icon URLs 404 and the page shows plain letters.
     `stats` is the high-elo summary from data/stats/elise.json (None: not built yet).
     `abilities` (from champion_abilities) turns other champions' ability names into icons.
-    `descriptions` ({"item"|"rune": {id: text}}) are in-game texts shown when hovering icons."""
+    `descriptions` ({"item"|"rune": {id: text}}) are in-game texts shown when hovering icons.
+    `ko_riot` ({"item"|"rune"|"spell": {id: name}}) and `ko_descriptions` are the Korean
+    versions, used when the page is in Korean (the default; see i18n)."""
     korean_names = korean_names or {}
     app = FastAPI(title="Elise Companion")
     app.state.content = content
     app.state.names = names
     app.state.korean_names = korean_names
     app.state.icons = icons
+    app.add_middleware(i18n.LanguageMiddleware)
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
     templates = Jinja2Templates(directory=HERE / "templates")
     abilities = abilities or {}
-    templates.env.filters["ability_icons"] = make_ability_filter(abilities, names)
+    templates.env.filters["ability_icons"] = make_ability_filter(abilities, names, ko_abilities,
+                                                                  korean_names)
     ability_images = {(a["kind"], a["image"]) for rows in abilities.values() for a in rows}
     templates.env.globals["pct"] = _pct
     templates.env.globals["SMALL_SAMPLE"] = SMALL_SAMPLE
     descriptions = descriptions or {}
-    templates.env.globals["describe"] = lambda kind, key: descriptions.get(kind, {}).get(key)
+    ko_descriptions = ko_descriptions or {}
+    ko_riot = ko_riot or {}
+
+    def describe(kind: str, key):
+        if i18n.lang() == "ko":
+            text = ko_descriptions.get(kind, {}).get(key)
+            if text is not None:
+                return text
+        return descriptions.get(kind, {}).get(key)
+
+    def champ(cid: str) -> str:
+        """A champion's display name in the page language."""
+        if i18n.lang() == "ko" and korean_names.get(cid):
+            return korean_names[cid]
+        return names.get(cid, cid)
+
+    def riot(kind: str, key, english: str) -> str:
+        """An item, rune or spell name in the page language (`english` from the stats)."""
+        if i18n.lang() == "ko":
+            return ko_riot.get(kind, {}).get(key, english)
+        return english
+
+    g = templates.env.globals
+    g.update(describe=describe, champ=champ, riot=riot, t=t, lang=i18n.lang,
+             loc=i18n.localized)
+    templates.env.filters["t"] = t
     jungler_record = {r["champion"]: r for r in (stats or {}).get("vs_jungler", [])}
     ally_record = {r["champion"]: r for r in (stats or {}).get("with_ally", [])}
     # Dropdown entries, sorted by English name. Elise is you, so she's left out.
@@ -116,6 +150,16 @@ def create_app(
     @app.get("/icons/rune/{rune_id}.png")
     def rune_icon(rune_id: int):
         return _icon(lambda r: icons.rune(r), rune_id)
+
+    @app.get("/lang/{code}")
+    def set_language(code: str, next: str = "/"):
+        if code not in i18n.LANGS:
+            raise HTTPException(404)
+        if not next.startswith("/") or next.startswith("//") or "\\" in next:
+            next = "/"
+        response = RedirectResponse(next, status_code=303)
+        response.set_cookie(i18n.COOKIE, code, max_age=60 * 60 * 24 * 365, samesite="lax")
+        return response
 
     @app.get("/", response_class=HTMLResponse)
     def index(request: Request):
@@ -194,13 +238,15 @@ def create_app(
         resolved: dict[str, str] = {}
         for field in ALLY_FIELDS + ENEMY_FIELDS:
             raw = str(form.get(field, ""))
-            label = field.replace("_", " ")
             try:
                 resolved[field] = resolve_champion(raw, names, korean_names)
             except UnknownChampion:
+                side, role = field.split("_")
+                label = t("Your {role}" if side == "ally" else "Enemy {role}",
+                          role=t(ROLES[role]))
                 if not raw.strip():
-                    return error(f"Fill in every box ({label} is empty).")
-                return error(f'Unknown champion: "{raw}" ({label})')
+                    return error(t("Fill in every box ({label} is empty).", label=label))
+                return error(t('Unknown champion: "{raw}" ({label})', raw=raw, label=label))
         try:
             game_plan = build_plan(
                 {r: resolved[f"ally_{r}"] for r in ALLY_ROLES},
@@ -208,7 +254,7 @@ def create_app(
                 content,
             )
         except InvalidLineup as e:
-            return error(str(e))
+            return error(t(e.template, **e.values))
         return templates.TemplateResponse(
             request,
             "plan.html",

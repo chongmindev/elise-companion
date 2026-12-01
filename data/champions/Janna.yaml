@@ -7,6 +7,7 @@ tags:
 as_enemy:
   watch_out:
   - text: When Janna's Monsoon is up, bait it before you Rappel in, because it knocks you out mid-burst and heals her carry.
+    text_ko: 잔나의 Monsoon가 있으면 Rappel로 들어가기 전에 먼저 빼게 하세요. 폭딜 중간에 나를 밀어내고 원딜을 회복시킵니다.
     patch: '26.23'
     verified: false
     source: general knowledge

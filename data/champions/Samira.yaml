@@ -6,12 +6,14 @@ tags:
 as_enemy:
   watch_out:
   - text: When Samira has Blade Whirl available, throw Cocoon only from point-blank range or while she is mid-dash.
+    text_ko: 사미라의 Blade Whirl가 있으면 바로 붙어 있거나 그녀가 돌진하는 중일 때만 Cocoon를 던지세요.
     patch: '26.23'
     verified: false
     priority: high
     source: https://wiki.leagueoflegends.com/en-us/Projectile
   go_for:
   - text: When Samira spins to block a lane skillshot, gank right away.
+    text_ko: 사미라가 라인에서 스킬샷을 막으려고 회전을 쓰면 바로 갱킹하세요.
     patch: '26.23'
     verified: false
     source: general knowledge

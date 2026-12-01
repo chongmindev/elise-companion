@@ -8,6 +8,7 @@ as_enemy:
   go_for: []
 as_ally:
 - text: When you gank with Poppy or Ornn, Cocoon first so their wall stun or knock-up follows.
+  text_ko: 뽀삐나 오른과 갱킹할 때는 Cocoon를 먼저 맞혀서 벽꿍 기절이나 에어본이 이어지게 하세요.
   patch: '26.23'
   verified: false
   source: general knowledge

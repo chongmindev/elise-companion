@@ -7,6 +7,7 @@ tags:
 as_enemy:
   watch_out:
   - text: When Gwen stands in Hallowed Mist, don't throw Cocoon from outside it, because the mist pops projectiles entering it.
+    text_ko: 그웬이 Hallowed Mist 안에 있으면 밖에서 Cocoon를 던지지 마세요. 안개가 들어오는 투사체를 없앱니다.
     patch: '26.23'
     verified: false
     priority: high

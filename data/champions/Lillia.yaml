@@ -5,6 +5,7 @@ tags:
 as_enemy:
   watch_out:
   - text: When Lillia's Watch Out! is about to land near you, Rappel.
+    text_ko: 릴리아의 Watch Out!가 근처에 떨어지려 하면 Rappel를 쓰세요.
     patch: '26.23'
     verified: false
     source: general knowledge
@@ -12,6 +13,7 @@ as_enemy:
     - jungle
   go_for:
   - text: At level 3, invade Lillia, because her early duel is weak.
+    text_ko: 3레벨에 릴리아를 카정하세요. 초반 1대1이 약합니다.
     patch: '26.23'
     verified: false
     source: general knowledge
@@ -27,9 +29,11 @@ duel:
     3:
       rating: favored
       why: Cocoon stops her kiting.
+      why_ko: Cocoon로 그녀의 카이팅을 끊을 수 있습니다.
     6:
       rating: even
       why: Her sleep ult catches you after a trade.
+      why_ko: 교전 후에 수면 궁극기에 잡힙니다.
   patch: '26.23'
   verified: false
   source: general knowledge

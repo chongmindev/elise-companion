@@ -7,10 +7,12 @@ tags:
 as_enemy:
   watch_out:
   - text: When Wukong uses Warrior Trickster, don't Cocoon the visible Wukong, and wait for the real one to appear.
+    text_ko: 오공이 Warrior Trickster를 쓰면 보이는 오공에게 Cocoon를 던지지 말고 진짜가 나타날 때까지 기다리세요.
     patch: '26.23'
     verified: false
     source: general knowledge
     note: General knowledge (whether clones block Cocoon is unconfirmed)
+    note_ko: 일반 지식 (분신이 Cocoon를 막는지는 미확인)
     roles:
     - jungle
   go_for: []
@@ -24,9 +26,11 @@ duel:
     3:
       rating: even
       why: Cocoon the real one, not his clone.
+      why_ko: 분신이 아니라 진짜에게 Cocoon를 던지세요.
     6:
       rating: unfavored
       why: His knock-up ult wins an extended fight.
+      why_ko: 에어본 궁극기로 긴 교전에서 이깁니다.
   patch: '26.23'
   verified: false
   source: general knowledge

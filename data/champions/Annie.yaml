@@ -7,13 +7,16 @@ tags:
 as_enemy:
   watch_out:
   - text: When their summons stand between you and the target, angle Cocoon around them, because a pet in front absorbs it.
+    text_ko: 소환수가 나와 대상 사이에 있으면 각도를 틀어 Cocoon를 던지세요. 앞에 있는 소환수가 대신 맞습니다.
     patch: '26.23'
     verified: false
     source: general knowledge
     note: General knowledge (unconfirmed)
+    note_ko: 일반 지식 (미확인)
   go_for: []
 as_ally:
 - text: When Annie has her stun stored, let her open with it and Cocoon as it ends.
+  text_ko: 애니가 기절을 충전해 두었으면 먼저 쓰게 두고, 기절이 끝날 때 Cocoon를 던지세요.
   patch: '26.23'
   verified: false
   source: general knowledge

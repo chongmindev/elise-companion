@@ -11,6 +11,7 @@ as_enemy:
   go_for: []
 as_ally:
 - text: When Lissandra freezes the target with her ultimate, Cocoon as the freeze ends.
+  text_ko: 리산드라가 궁극기로 대상을 얼리면 얼음이 풀릴 때 Cocoon를 던지세요.
   patch: '26.23'
   verified: false
   source: general knowledge

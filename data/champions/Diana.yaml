@@ -8,6 +8,7 @@ tags:
 as_enemy:
   watch_out:
   - text: When you think about escaping Diana with Rappel, don't count on it, because Lunar Rush follows you, so win the early 1v1 instead.
+    text_ko: 다이애나에게서 Rappel로 도망칠 생각은 하지 마세요. Lunar Rush로 따라옵니다. 대신 초반 1대1을 이기세요.
     patch: '26.23'
     verified: false
     source: https://www.aussyelo.com/guides/elise-guide
@@ -15,6 +16,7 @@ as_enemy:
     - jungle
   go_for:
   - text: When Diana has spent Lunar Rush, throw Cocoon.
+    text_ko: 다이애나가 Lunar Rush를 쓴 뒤에 Cocoon를 던지세요.
     patch: '26.23'
     verified: false
     source: general knowledge
@@ -30,9 +32,11 @@ duel:
     3:
       rating: favored
       why: Cocoon her before she can dash in.
+      why_ko: 그녀가 돌진하기 전에 Cocoon를 맞히세요.
     6:
       rating: even
       why: Her ult burst evens it out; dodge her Q.
+      why_ko: 궁극기 폭딜로 비슷해집니다. Q를 피하세요.
   patch: '26.23'
   verified: false
   source: general knowledge

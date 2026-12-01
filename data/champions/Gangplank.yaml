@@ -8,6 +8,7 @@ tags:
 as_enemy:
   watch_out:
   - text: When Gangplank has Remove Scurvy up, expect him to cleanse Cocoon, so have your burst ready or gank after he uses it to heal.
+    text_ko: 갱플랭크의 Remove Scurvy가 있으면 Cocoon를 정화할 테니 폭딜을 준비해 두거나, 그가 회복용으로 쓴 뒤에 갱킹하세요.
     patch: '26.23'
     verified: false
     source: general knowledge

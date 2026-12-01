@@ -8,6 +8,7 @@ as_enemy:
   go_for: []
 as_ally:
 - text: When Blitzcrank grabs someone, let the pull and Power Fist play out, then Cocoon the target as it lands.
+  text_ko: 블리츠크랭크가 누군가를 끌면 끌어오기와 Power Fist가 끝날 때까지 두고, 대상이 떨어질 때 Cocoon를 던지세요.
   patch: '26.23'
   verified: false
   source: general knowledge

@@ -6,12 +6,14 @@ tags:
 as_enemy:
   watch_out:
   - text: When Fizz has Playful/Trickster up, hold Cocoon and Venomous Bite, because he dodges both and cancels Bite.
+    text_ko: 피즈의 Playful/Trickster가 있으면 Cocoon와 Venomous Bite를 아끼세요. 둘 다 피하고 Bite도 취소시킵니다.
     patch: '26.23'
     verified: false
     priority: high
     source: https://wiki.leagueoflegends.com/en-us/Untargetability; https://wiki.leagueoflegends.com/en-us/Elise
   go_for:
   - text: When Fizz lands from Playful/Trickster, Cocoon his landing spot.
+    text_ko: 피즈가 Playful/Trickster에서 내려올 때 착지 지점에 Cocoon를 던지세요.
     patch: '26.23'
     verified: false
     source: general knowledge

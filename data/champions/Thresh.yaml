@@ -9,7 +9,9 @@ as_enemy:
   go_for: []
 as_ally:
 - text: When the target stands inside its wave, let Thresh hook first so the pull drags it clear of the minions, then Cocoon as the hook stun ends.
+  text_ko: 대상이 미니언 웨이브 안에 있으면 쓰레쉬가 먼저 그랩을 맞혀 미니언 밖으로 끌어내게 하고, 그랩 기절이 끝날 때 Cocoon를 던지세요.
   patch: '26.23'
   verified: false
   source: https://www.mobafire.com/league-of-legends/build/elise-jungle-guide-613065 for the synergy
   note: From a search snippet only; the full source couldn't be read.
+  note_ko: 검색 결과 요약에서만 확인했고, 원문 전체는 읽지 못했습니다.

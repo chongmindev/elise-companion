@@ -6,19 +6,23 @@ tags:
 as_enemy:
   watch_out:
   - text: When Poppy has Steadfast Presence up, don't engage with Venomous Bite, because the dash gets stopped and grounded.
+    text_ko: 뽀삐의 Steadfast Presence가 켜져 있으면 Venomous Bite로 진입하지 마세요. 돌진이 막히고 이동 불가에 걸립니다.
     patch: '26.23'
     verified: false
     priority: high
     source: https://wiki.leagueoflegends.com/en-us/Poppy
   go_for:
   - text: When Poppy's W is up, engage with Rappel plus Cocoon instead, and Bite only after the aura ends.
+    text_ko: 뽀삐의 W가 켜져 있으면 대신 Rappel와 Cocoon로 진입하고, Bite는 오라가 끝난 뒤에만 쓰세요.
     patch: '26.23'
     verified: false
     priority: high
     source: https://wiki.leagueoflegends.com/en-us/Poppy (untargetable doesn't trigger W)
     note: Wiki-confirmed rule; Rappel-into-Poppy untested in game
+    note_ko: 위키로 확인된 규칙. 뽀삐에게 Rappel로 들어가는 건 게임에서 미검증
 as_ally:
 - text: When you gank with Poppy or Ornn, Cocoon first so their wall stun or knock-up follows.
+  text_ko: 뽀삐나 오른과 갱킹할 때는 Cocoon를 먼저 맞혀서 벽꿍 기절이나 에어본이 이어지게 하세요.
   patch: '26.23'
   verified: false
   source: general knowledge
@@ -31,9 +35,11 @@ duel:
     3:
       rating: even
       why: Her W stops your Venomous Bite dash.
+      why_ko: 그녀의 W가 Venomous Bite 돌진을 막습니다.
     6:
       rating: unfavored
       why: Her ult throws you out of fights.
+      why_ko: 궁극기로 나를 교전 밖으로 날려 버립니다.
   patch: '26.23'
   verified: false
   source: general knowledge

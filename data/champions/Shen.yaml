@@ -7,6 +7,7 @@ as_enemy:
   go_for: []
 as_ally:
 - text: When Shen ults onto you mid-dive, Cocoon after his taunt ends and use his shield to stay under tower longer.
+  text_ko: 다이브 중에 쉔이 나에게 궁을 쓰면 도발이 끝난 뒤 Cocoon를 던지고, 그의 보호막으로 포탑 아래에서 더 오래 버티세요.
   patch: '26.23'
   verified: false
   source: general knowledge

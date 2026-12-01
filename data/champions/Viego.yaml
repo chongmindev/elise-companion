@@ -5,6 +5,7 @@ tags:
 as_enemy:
   watch_out:
   - text: When Viego charges Spectral Maw, hold Cocoon until he has dashed.
+    text_ko: 비에고가 Spectral Maw를 충전하면 그가 돌진할 때까지 Cocoon를 아끼세요.
     patch: '26.23'
     verified: false
     source: general knowledge
@@ -12,6 +13,7 @@ as_enemy:
     - jungle
   go_for:
   - text: When Viego possesses a fallen champion, Cocoon or kill the possessed body before he can reset into another.
+    text_ko: 비에고가 쓰러진 챔피언에 빙의하면 다른 몸으로 초기화하기 전에 빙의한 몸에 Cocoon를 던지거나 처치하세요.
     patch: '26.23'
     verified: false
     source: general knowledge
@@ -27,9 +29,11 @@ duel:
     3:
       rating: favored
       why: Cocoon him before he resets.
+      why_ko: 초기화하기 전에 Cocoon를 맞히세요.
     6:
       rating: unfavored
       why: His possession resets win teamfights.
+      why_ko: 빙의 초기화로 한타에서 이깁니다.
   patch: '26.23'
   verified: false
   source: general knowledge

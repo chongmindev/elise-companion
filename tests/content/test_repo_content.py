@@ -115,3 +115,23 @@ def test_duel_reasons_are_short_and_unverified(content):
         assert any(lv.why for lv in c.duel.levels.values()), f"{cid}: give at least one reason"
         for lv in c.duel.levels.values():
             assert lv.why is None or (len(lv.why) <= 90 and "%" not in lv.why), (cid, lv.why)
+
+
+def test_every_tip_has_korean_text(content):
+    missing = [t.text for t in all_tips(content)
+               if not t.text_ko or (t.note and not t.note_ko)]
+    assert missing == []
+    for champ in content.champions.values():
+        if champ.duel:
+            assert not champ.duel.note or champ.duel.note_ko, champ.champion
+            assert all(not lv.why or lv.why_ko for lv in champ.duel.levels.values()), champ.champion
+    assert all(t.title_ko and t.description_ko and t.how_to_ko for t in content.tricks)
+    assert all(info.label_ko or re.search("[가-힣]", info.label)
+               for info in content.tags.values())
+
+
+def test_korean_tips_keep_elise_ability_names_in_english_for_icons(content):
+    """Korean tips write Cocoon, Rappel, ... in English so they render as ability icons."""
+    korean_names = ("고치", "줄타기", "신경독", "독이빨")
+    assert [t.text_ko for t in all_tips(content)
+            if any(n in t.text_ko for n in korean_names)] == []

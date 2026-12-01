@@ -4,6 +4,7 @@ tags:
 as_enemy:
   watch_out:
   - text: When their death-denying or stasis ultimate is up, don't Rappel in for the kill, and track the cooldown and dive after.
+    text_ko: 상대의 죽음 방지 궁이나 무적 궁이 있으면 킬을 노리고 Rappel로 들어가지 말고, 쿨타임을 체크했다가 그 뒤에 다이브하세요.
     patch: '26.23'
     verified: false
     source: general knowledge

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ lang() }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,8 +11,14 @@
 </head>
 <body>
   <header class="topbar"><div class="topbar-in">
-    <span class="brand"><b>Elise Companion</b></span>
-    <nav class="nav"><a href="/">Game plan</a> <a href="/stats">Stats</a></nav>
+    <span class="brand"><b>{{ t("Elise Companion") }}</b></span>
+    <nav class="nav"><a href="/">{{ t("Game plan") }}</a> <a href="/stats">{{ t("Stats") }}</a></nav>
+    {%- set here = request.url.path + ("?" + request.url.query if request.url.query else "") %}
+    {%- if lang() == "ko" %}
+    <a class="lang-btn" href="/lang/en?next={{ here }}" lang="en" hreflang="en">English</a>
+    {%- else %}
+    <a class="lang-btn" href="/lang/ko?next={{ here }}" lang="ko" hreflang="ko">한국어</a>
+    {%- endif %}
   </div></header>
   <main>{% block content %}{% endblock %}</main>
 </body>

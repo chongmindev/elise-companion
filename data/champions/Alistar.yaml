@@ -10,12 +10,14 @@ tags:
 as_enemy:
   watch_out:
   - text: When Alistar's Unbreakable Will is up, Cocoon his carry instead and dive only after he has used it.
+    text_ko: 알리스타의 Unbreakable Will가 켜져 있으면 대신 그의 원딜에게 Cocoon를 던지고, 그가 궁을 쓴 뒤에만 다이브하세요.
     patch: '26.23'
     verified: false
     source: general knowledge
   go_for: []
 as_ally:
 - text: When you dive with Alistar, let his Headbutt-Pulverize land and tank the tower, Cocoon as the knock-up ends, and Rappel the moment tower aggro switches to you.
+  text_ko: 알리스타와 다이브할 때는 Headbutt-Pulverize 콤보가 들어가고 알리스타가 포탑을 맞게 둔 뒤, 에어본이 끝날 때 Cocoon를 던지고 포탑 어그로가 나에게 넘어오는 순간 Rappel를 쓰세요.
   patch: '26.23'
   verified: false
   source: https://www.dodge.gg/en-US/lol/news/elise-build-2026 (dive pattern)

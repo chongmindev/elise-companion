@@ -12,6 +12,7 @@ duel:
     1:
       rating: unfavored
       why: His early damage and stun win level 1.
+      why_ko: 초반 딜과 기절로 1레벨에 이깁니다.
     2:
       rating: even
     3:
@@ -19,6 +20,7 @@ duel:
     6:
       rating: unfavored
       why: His ult turns off towers and wins fights.
+      why_ko: 궁극기로 포탑을 끄고 교전에서 이깁니다.
   patch: '26.23'
   verified: false
   source: general knowledge

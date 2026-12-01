@@ -9,6 +9,7 @@ as_enemy:
   go_for: []
 as_ally:
 - text: When you gank with Ahri or Syndra, Cocoon first so their skillshot charm or stun can't miss.
+  text_ko: 아리나 신드라와 갱킹할 때는 Cocoon를 먼저 맞혀서 그들의 논타겟 매혹이나 기절이 빗나가지 않게 하세요.
   patch: '26.23'
   verified: false
   source: general knowledge

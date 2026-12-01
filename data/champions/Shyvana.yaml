@@ -7,6 +7,7 @@ tags:
 as_enemy:
   watch_out:
   - text: When Shyvana casts Dragon's Descent, don't throw Cocoon into her flight, because she is Unstoppable while she flies in.
+    text_ko: 쉬바나가 Dragon's Descent를 쓰면 날아오는 동안 Cocoon를 던지지 마세요. 날아오는 동안은 저지 불가입니다.
     patch: '26.23'
     verified: false
     priority: high
@@ -15,10 +16,12 @@ as_enemy:
     - jungle
   go_for:
   - text: At level 3, invade Shyvana and play to end early, because she out-scales Elise.
+    text_ko: 3레벨에 쉬바나를 카정하고 일찍 끝내는 방향으로 하세요. 후반에는 엘리스보다 강합니다.
     patch: '26.23'
     verified: false
     source: general knowledge
     note: General knowledge (pre-rework assumption; recheck)
+    note_ko: 일반 지식 (리워크 이전 기준이라 다시 확인 필요)
     roles:
     - jungle
 as_ally: []
@@ -29,11 +32,13 @@ duel:
     2:
       rating: favored
       why: She is weak before her items; take her camps.
+      why_ko: 아이템이 나오기 전에는 약하니 그녀의 캠프를 가져가세요.
     3:
       rating: favored
     6:
       rating: unfavored
       why: Dragon form out-tanks your burst.
+      why_ko: 용 형태는 내 폭딜을 버텨 냅니다.
   patch: '26.23'
   verified: false
   source: general knowledge

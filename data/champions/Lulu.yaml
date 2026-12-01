@@ -7,16 +7,19 @@ tags:
 as_enemy:
   watch_out:
   - text: When Lulu has Whimsy up, keep Rappel for your escape, because she can polymorph you mid-dive.
+    text_ko: 룰루의 Whimsy가 있으면 Rappel는 도주용으로 아끼세요. 다이브 중에 변이당할 수 있습니다.
     patch: '26.23'
     verified: false
     source: general knowledge
   go_for:
   - text: When Lulu walks up to poke, Cocoon Lulu herself.
+    text_ko: 룰루가 견제하러 앞으로 나오면 룰루 본인에게 Cocoon를 던지세요.
     patch: '26.23'
     verified: false
     source: general knowledge
 as_ally:
 - text: When Lulu is with you, use her Whimsy speed-up to reach a fog Cocoon, and have her save polymorph for after your stun.
+  text_ko: 룰루와 함께라면 Whimsy 이동 속도 버프로 안개 속 Cocoon 각까지 가고, 변이는 내 기절 뒤에 쓰도록 맞추세요.
   patch: '26.23'
   verified: false
   source: general knowledge

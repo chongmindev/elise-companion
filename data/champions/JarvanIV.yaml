@@ -8,16 +8,19 @@ tags:
 as_enemy:
   watch_out:
   - text: When Jarvan IV lines up his flag-and-Q combo, Rappel to dodge the knock-up.
+    text_ko: 자르반 4세가 깃창 콤보를 노리면 Rappel로 에어본을 피하세요.
     patch: '26.23'
     verified: false
     source: general knowledge
     roles:
     - jungle
   - text: When Cataclysm traps you, try Rappelling onto an enemy to drop behind them, but test in practice tool whether this crosses the wall first.
+    text_ko: Cataclysm에 갇히면 적에게 Rappel를 써서 뒤로 떨어져 보세요. 다만 벽을 넘는지는 먼저 연습 모드에서 확인하세요.
     patch: '26.23'
     verified: false
     source: general knowledge
     note: General knowledge (unverified)
+    note_ko: 일반 지식 (미검증)
     roles:
     - jungle
   go_for: []
@@ -31,9 +34,11 @@ duel:
     3:
       rating: favored
       why: Cocoon after his flag-and-drag is used.
+      why_ko: 깃창 콤보를 쓴 뒤에 Cocoon를 던지세요.
     6:
       rating: even
       why: His ult traps you; Rappel out of it.
+      why_ko: 궁극기에 갇히면 Rappel로 빠져나가세요.
   patch: '26.23'
   verified: false
   source: general knowledge

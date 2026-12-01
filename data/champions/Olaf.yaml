@@ -6,6 +6,7 @@ tags:
 as_enemy:
   watch_out:
   - text: When Olaf activates Ragnarok, don't throw Cocoon, because he is CC-immune and cleansed.
+    text_ko: 올라프가 Ragnarok를 켜면 Cocoon를 던지지 마세요. CC 면역에 정화까지 됩니다.
     patch: '26.23'
     verified: false
     priority: high

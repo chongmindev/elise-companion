@@ -5,6 +5,7 @@ tags:
 as_enemy:
   watch_out:
   - text: When Amumu has Bandage Toss up, stand behind your spiderlings so they absorb it.
+    text_ko: 아무무의 Bandage Toss가 있으면 새끼 거미 뒤에 서서 거미가 대신 맞게 하세요.
     patch: '26.23'
     verified: false
     source: general knowledge
@@ -12,6 +13,7 @@ as_enemy:
     - jungle
   go_for:
   - text: At level 3, invade Amumu, because his single-target duel is weak early.
+    text_ko: 3레벨에 아무무를 카정하세요. 초반 1대1이 약합니다.
     patch: '26.23'
     verified: false
     source: general knowledge; https://matchupcoach.gg/matchup/jungle/elise/ (easy)
@@ -25,11 +27,13 @@ duel:
     2:
       rating: favored
       why: His early damage is low; trade with full combos.
+      why_ko: 초반 딜이 약하니 풀콤보로 교전하세요.
     3:
       rating: favored
     6:
       rating: even
       why: His ult locks you in place; fight him away from his team.
+      why_ko: 궁극기에 묶이니 그의 팀과 떨어진 곳에서 싸우세요.
   patch: '26.23'
   verified: false
   source: general knowledge

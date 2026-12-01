@@ -10,6 +10,7 @@ as_enemy:
   go_for: []
 as_ally:
 - text: When Galio ults onto your gank target, Cocoon as his knock-up and taunt end so the target can't Flash on landing.
+  text_ko: 갈리오가 갱킹 대상에게 궁으로 날아오면, 에어본과 도발이 끝날 때 Cocoon를 던져서 대상이 착지하며 점멸을 못 쓰게 하세요.
   patch: '26.23'
   verified: false
   source: general knowledge

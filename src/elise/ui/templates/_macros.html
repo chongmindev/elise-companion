@@ -1,37 +1,37 @@
 {% macro tip_item(pt, cid=None) -%}
 {%- set tip = pt.tip -%}
-<li>{{ tip.text | ability_icons(cid) }}
-  {%- if pt.via_label %} <span class="via">via {{ pt.via_label }}</span>{% endif %}
-  {%- if not tip.verified %} <span class="badge-unverified">unverified, patch {{ tip.patch }}</span>{% endif %}
-  {%- if tip.note %}<small class="note">{{ tip.note | ability_icons(cid) }}</small>{% endif %}
+<li>{{ loc(tip, "text") | ability_icons(cid) }}
+  {%- if pt.via_label %} <span class="via">{{ t("via {label}", label=loc(pt, "via_label")) }}</span>{% endif %}
+  {%- if not tip.verified %} <span class="badge-unverified">{{ t("unverified, patch {patch}", patch=tip.patch) }}</span>{% endif %}
+  {%- if tip.note %}<small class="note">{{ loc(tip, "note") | ability_icons(cid) }}</small>{% endif %}
 </li>
 {%- endmacro %}
 {% macro duel_row(duel, cid=None) -%}
-{%- set words = {"favored": "▲ you win", "even": "● even", "unfavored": "▼ they win"} -%}
+{%- set words = {"favored": t("▲ you win"), "even": t("● even"), "unfavored": t("▼ they win")} -%}
 {%- if duel -%}
 <div class="duel">
-  <h4>1v1 vs you</h4>
+  <h4>{{ t("1v1 vs you") }}</h4>
   <ol class="duel-levels">
     {%- for level, d in duel.levels.items() %}
-    <li class="duel-{{ d.rating }}"><span class="lv">Lv {{ level }}</span> {{ words[d.rating] }}
-      {%- if d.why %}<small>{{ d.why | ability_icons(cid) }}</small>{% endif %}</li>
+    <li class="duel-{{ d.rating }}"><span class="lv">{{ t("Lv {level}", level=level) }}</span> {{ words[d.rating] }}
+      {%- if d.why %}<small>{{ loc(d, "why") | ability_icons(cid) }}</small>{% endif %}</li>
     {%- endfor %}
   </ol>
-  {%- if duel.note %}<small class="note">{{ duel.note | ability_icons(cid) }}</small>{% endif %}
-  {%- if not duel.verified %}<span class="badge-unverified">unverified, patch {{ duel.patch }}</span>{% endif %}
+  {%- if duel.note %}<small class="note">{{ loc(duel, "note") | ability_icons(cid) }}</small>{% endif %}
+  {%- if not duel.verified %}<span class="badge-unverified">{{ t("unverified, patch {patch}", patch=duel.patch) }}</span>{% endif %}
 </div>
 {%- else -%}
-<p class="muted duel-none">No 1v1 rating yet</p>
+<p class="muted duel-none">{{ t("No 1v1 rating yet") }}</p>
 {%- endif %}
 {%- endmacro %}
 {% macro hi_elo_row(cid) -%}
 {%- if has_stats -%}
 {%- set r = jungler_record.get(cid) -%}
 {%- if r -%}
-<p class="hi-elo{% if r.games < SMALL_SAMPLE %} small-sample{% endif %}">High-elo Elise vs {{ names.get(cid, cid) }}: won {{ r.wins }} of {{ r.games }} games (<b>{{ pct(r.wins, r.games) }}</b>)
-  {%- if r.games < SMALL_SAMPLE %}, small sample{% endif %}. <a href="/stats#vs-jungler">All junglers</a></p>
+<p class="hi-elo{% if r.games < SMALL_SAMPLE %} small-sample{% endif %}">{{ t("High-elo Elise vs {name}: won {wins} of {games} games", name=champ(cid), wins=r.wins, games=r.games) }} (<b>{{ pct(r.wins, r.games) }}</b>)
+  {%- if r.games < SMALL_SAMPLE %}{{ t(", small sample") }}{% endif %}. <a href="/stats#vs-jungler">{{ t("All junglers") }}</a></p>
 {%- else -%}
-<p class="muted">No high-elo games vs {{ names.get(cid, cid) }} yet</p>
+<p class="muted">{{ t("No high-elo games vs {name} yet", name=champ(cid)) }}</p>
 {%- endif -%}
 {%- endif -%}
 {%- endmacro %}
@@ -39,24 +39,24 @@
 {%- if has_stats -%}
 {%- set r = ally_record.get(cid) -%}
 {%- if r -%}
-<p class="hi-elo{% if r.games < SMALL_SAMPLE %} small-sample{% endif %}">High-elo Elise with {{ names.get(cid, cid) }}: won {{ r.wins }} of {{ r.games }} games (<b>{{ pct(r.wins, r.games) }}</b>)
-  {%- if r.games < SMALL_SAMPLE %}, small sample{% endif %}. <a href="/stats#with-ally">All allies</a></p>
+<p class="hi-elo{% if r.games < SMALL_SAMPLE %} small-sample{% endif %}">{{ t("High-elo Elise with {name}: won {wins} of {games} games", name=champ(cid), wins=r.wins, games=r.games) }} (<b>{{ pct(r.wins, r.games) }}</b>)
+  {%- if r.games < SMALL_SAMPLE %}{{ t(", small sample") }}{% endif %}. <a href="/stats#with-ally">{{ t("All allies") }}</a></p>
 {%- else -%}
-<p class="muted">No high-elo games with {{ names.get(cid, cid) }} yet</p>
+<p class="muted">{{ t("No high-elo games with {name} yet", name=champ(cid)) }}</p>
 {%- endif -%}
 {%- endif -%}
 {%- endmacro %}
 {% macro ally_tips(a) -%}
-{% if not a.tips %}<p class="muted">No tips yet</p>{% else %}
+{% if not a.tips %}<p class="muted">{{ t("No tips yet") }}</p>{% else %}
 <ul>{% for t in a.tips %}{{ tip_item(t, a.champion) }}{% endfor %}</ul>
 {% endif %}
 {%- endmacro %}
 {% macro ability_legend() -%}
-<p class="ab-legend"><span class="ab ab-human" aria-hidden="true" style="--icon:url(/icons/ability/elisehumanq.png)"><b>Q</b></span> human form <span class="ab ab-spider" aria-hidden="true" style="--icon:url(/icons/ability/elisespiderq.png)"><b>Q</b></span> spider form <span class="muted">(hover an icon for its name)</span></p>
+<p class="ab-legend"><span class="ab ab-human" aria-hidden="true" style="--icon:url(/icons/ability/elisehumanq.png)"><b>Q</b></span> {{ t("human form") }} <span class="ab ab-spider" aria-hidden="true" style="--icon:url(/icons/ability/elisespiderq.png)"><b>Q</b></span> {{ t("spider form") }} <span class="muted">{{ t("(hover an icon for its name)") }}</span></p>
 {%- endmacro %}
 {% macro enemy_tips(e) -%}
-{% if not e.watch_out and not e.go_for %}<p class="muted">No tips yet</p>{% else %}
-{% if e.watch_out %}<h4>Watch out</h4><ul>{% for t in e.watch_out %}{{ tip_item(t, e.champion) }}{% endfor %}</ul>{% endif %}
-{% if e.go_for %}<h4>Go for</h4><ul>{% for t in e.go_for %}{{ tip_item(t, e.champion) }}{% endfor %}</ul>{% endif %}
+{% if not e.watch_out and not e.go_for %}<p class="muted">{{ t("No tips yet") }}</p>{% else %}
+{% if e.watch_out %}<h4>{{ t("Watch out") }}</h4><ul>{% for t in e.watch_out %}{{ tip_item(t, e.champion) }}{% endfor %}</ul>{% endif %}
+{% if e.go_for %}<h4>{{ t("Go for") }}</h4><ul>{% for t in e.go_for %}{{ tip_item(t, e.champion) }}{% endfor %}</ul>{% endif %}
 {% endif %}
 {%- endmacro %}

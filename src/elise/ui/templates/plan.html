@@ -1,17 +1,17 @@
 {% from "_macros.html" import tip_item, duel_row, hi_elo_row, ally_record_row, ally_tips, ability_legend, enemy_tips with context %}
 {{ ability_legend() }}
-<h2>Enemies</h2>
+<h2>{{ t("Enemies") }}</h2>
 {% for e in plan.enemies %}
 <article class="champ">
-  <h3><span class="pos">{{ roles[e.role] }}</span> {{ names.get(e.champion, e.champion) }}</h3>
+  <h3><span class="pos">{{ t(roles[e.role]) }}</span> {{ champ(e.champion) }}</h3>
   {% if e.role == "jungle" %}{{ duel_row(e.duel, e.champion) }}{{ hi_elo_row(e.champion) }}{% endif %}
   {{ enemy_tips(e) }}
 </article>
 {% endfor %}
-<h2>Allies</h2>
+<h2>{{ t("Allies") }}</h2>
 {% for a in plan.allies %}
 <article class="champ">
-  <h3><span class="pos">{{ roles[a.role] }}</span> {{ names.get(a.champion, a.champion) }}</h3>
+  <h3><span class="pos">{{ t(roles[a.role]) }}</span> {{ champ(a.champion) }}</h3>
   {{ ally_record_row(a.champion) }}
   {{ ally_tips(a) }}
 </article>

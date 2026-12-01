@@ -8,6 +8,7 @@ as_enemy:
   watch_out: []
   go_for:
   - text: When Rek'Sai unburrows next to you, Cocoon her.
+    text_ko: 렉사이가 내 옆에서 땅 위로 나오면 Cocoon를 던지세요.
     patch: '26.23'
     verified: false
     source: general knowledge
@@ -19,11 +20,13 @@ duel:
     1:
       rating: unfavored
       why: Her knock-up and early damage win level 1.
+      why_ko: 에어본과 초반 딜로 1레벨에 이깁니다.
     2:
       rating: even
     3:
       rating: even
       why: Cocoon her when she surfaces.
+      why_ko: 땅 위로 올라올 때 Cocoon를 맞히세요.
     6:
       rating: even
   patch: '26.23'

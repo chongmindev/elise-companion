@@ -8,6 +8,7 @@ as_enemy:
   watch_out: []
   go_for:
   - text: When Nunu channels Absolute Zero, Cocoon him to cancel it.
+    text_ko: 누누가 Absolute Zero를 채널링하면 Cocoon로 취소시키세요.
     patch: '26.23'
     verified: false
     source: general knowledge
@@ -21,11 +22,13 @@ duel:
     2:
       rating: favored
       why: He trades poorly early; take his camps.
+      why_ko: 초반 교전이 약하니 그의 캠프를 가져가세요.
     3:
       rating: favored
     6:
       rating: even
       why: His ult zones you; Rappel out of it.
+      why_ko: 궁극기로 자리를 막으니 Rappel로 빠져나가세요.
   patch: '26.23'
   verified: false
   source: general knowledge

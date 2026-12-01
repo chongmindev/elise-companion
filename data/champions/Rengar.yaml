@@ -7,20 +7,24 @@ tags:
 as_enemy:
   watch_out:
   - text: When Rengar is at full Ferocity, bait his empowered Battle Roar before you commit Cocoon, because it cleanses the stun.
+    text_ko: 렝가의 사나움이 가득 차 있으면 Cocoon를 쓰기 전에 강화 Battle Roar를 먼저 빼게 하세요. 기절을 정화합니다.
     patch: '26.23'
     verified: false
     priority: high
     source: 'Mechanic: https://ddragon.leagueoflegends.com/cdn/16.23.1/data/en_US/champion/Rengar.json; tactic: https://www.mobafire.com/league-of-legends/build/s14-14-13-rengar-guide-multiseason-challenger-pusi-guide-in-depth-589480'
     note: Wiki-confirmed (Data Dragon) mechanic; search snippet only tactic
+    note_ko: 위키(Data Dragon)로 확인된 메커니즘. 전술은 검색 결과 요약만 확인함
     roles:
     - jungle
   - text: When you path near Rengar, walk the middle of corridors away from brush, and fight at level 3 only after he has thrown Bola Strike.
+    text_ko: 렝가 근처로 동선을 짤 때는 부쉬에서 떨어진 길 가운데로 다니고, 3레벨 교전은 그가 Bola Strike를 쓴 뒤에만 하세요.
     patch: '26.23'
     verified: false
     source: https://matchupcoach.gg/matchup/jungle/elise-vs-rengar/
     roles:
     - jungle
   - text: When Rengar's ultimate pings on you, drop a control ward at your feet.
+    text_ko: 렝가의 궁극기가 나에게 표시되면 발밑에 제어 와드를 놓으세요.
     patch: '26.23'
     verified: false
     source: https://matchupcoach.gg/matchup/jungle/elise-vs-rengar/
@@ -28,6 +32,7 @@ as_enemy:
     - jungle
   go_for:
   - text: When Rengar leaps out of a bush at you, throw Cocoon at his landing spot.
+    text_ko: 렝가가 부쉬에서 나에게 도약하면 착지 지점에 Cocoon를 던지세요.
     patch: '26.23'
     verified: false
     source: older guide snippets
@@ -39,6 +44,7 @@ duel:
     1:
       rating: unfavored
       why: His leap burst wins early skirmishes.
+      why_ko: 도약 폭딜로 초반 소규모 교전에서 이깁니다.
     2:
       rating: even
     3:
@@ -46,6 +52,7 @@ duel:
     6:
       rating: unfavored
       why: His ult finds you in fog; keep Cocoon for his leap.
+      why_ko: 궁극기로 안개 속의 나를 찾아내니 그의 도약에 쓸 Cocoon를 아끼세요.
   patch: '26.23'
   verified: false
   source: general knowledge

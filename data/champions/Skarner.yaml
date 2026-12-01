@@ -7,11 +7,13 @@ tags:
 as_enemy:
   watch_out:
   - text: When Skarner charges at you with Ixtal's Impact, move away from walls, because the charge stuns on terrain impact.
+    text_ko: 스카너가 Ixtal's Impact로 돌진해 오면 벽에서 떨어지세요. 지형에 부딪히면 기절합니다.
     patch: '26.23'
     verified: false
     priority: high
     source: https://ddragon.leagueoflegends.com/cdn/16.23.1/data/en_US/champion/Skarner.json (2024 rework kit)
     note: Wiki-confirmed (Data Dragon); whether Cocoon stops the charge is untested
+    note_ko: 위키(Data Dragon)로 확인됨. Cocoon로 돌진을 멈출 수 있는지는 미검증
     roles:
     - jungle
   go_for: []
@@ -25,9 +27,11 @@ duel:
     3:
       rating: favored
       why: Cocoon him before he grabs you.
+      why_ko: 그가 나를 잡기 전에 Cocoon를 맞히세요.
     6:
       rating: even
       why: His ult drags you to his team; keep Rappel.
+      why_ko: 궁극기로 나를 그의 팀 쪽으로 끌고 가니 Rappel를 아끼세요.
   patch: '26.23'
   verified: false
   source: general knowledge

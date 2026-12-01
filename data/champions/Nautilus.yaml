@@ -11,7 +11,9 @@ as_enemy:
   go_for: []
 as_ally:
 - text: When you have a fog angle on the target, Cocoon first so Dredge Line can't miss, then let his passive root and Depth Charge extend the lock.
+  text_ko: 안개 속에서 대상을 노릴 각이 있으면 Cocoon를 먼저 맞혀서 Dredge Line가 빗나가지 않게 하고, 그의 패시브 속박과 Depth Charge로 CC를 이어 가세요.
   patch: '26.23'
   verified: false
   source: https://www.mobafire.com/league-of-legends/build/elise-jungle-guide-613065 for the synergy; combo is general knowledge
   note: From a search snippet only; the full source couldn't be read.
+  note_ko: 검색 결과 요약에서만 확인했고, 원문 전체는 읽지 못했습니다.

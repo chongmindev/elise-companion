@@ -39,3 +39,21 @@ def item_costs(item_json: dict) -> dict[int, int]:
     """item.json -> {item id: total gold cost}."""
     return {int(k): item["gold"]["total"] for k, item in item_json["data"].items()
             if item.get("gold", {}).get("total")}
+
+
+def item_names(item_json: dict) -> dict[int, str]:
+    """item.json -> {item id: name} (in the file's language)."""
+    return {int(k): item["name"] for k, item in item_json["data"].items()}
+
+
+def rune_names(runes_json: list[dict]) -> dict[int, str]:
+    """runesReforged.json -> {rune or rune path id: name}."""
+    out = {style["id"]: style["name"] for style in runes_json}
+    out.update({r["id"]: r["name"] for style in runes_json for slot in style["slots"]
+                for r in slot["runes"]})
+    return out
+
+
+def spell_names(summoner_json: dict) -> dict[int, str]:
+    """summoner.json -> {summoner spell key: name}."""
+    return {int(s["key"]): s["name"] for s in summoner_json["data"].values()}

@@ -8,6 +8,7 @@ as_enemy:
   go_for: []
 as_ally:
 - text: When Sylas lands his Abduct knock-up, Cocoon as it ends.
+  text_ko: 사일러스의 Abduct 에어본이 들어가면 끝날 때 Cocoon를 던지세요.
   patch: '26.23'
   verified: false
   source: general knowledge

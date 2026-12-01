@@ -6,13 +6,16 @@ tags:
 as_enemy:
   watch_out:
   - text: When Shaco casts Hallucinate, assume the Shaco you see may be the clone, which can absorb Cocoon.
+    text_ko: 샤코가 Hallucinate를 쓰면 보이는 샤코가 분신일 수 있다고 생각하세요. 분신이 Cocoon를 대신 맞을 수 있습니다.
     patch: '26.23'
     verified: false
     source: general knowledge
     note: 'Disputed: the notes say the clone eats Cocoon, but no source confirms that clones block it.'
+    note_ko: '이견 있음: 정리 자료에는 분신이 Cocoon를 먹는다고 하지만, 분신이 막는다고 확인해 준 출처는 없습니다.'
     roles:
     - jungle
   - text: When you enter Shaco's jungle at levels 2–3, sweep for boxes first.
+    text_ko: 2–3레벨에 샤코 정글에 들어가면 먼저 상자를 찾아 치우세요.
     patch: '26.23'
     verified: false
     source: general knowledge
@@ -27,11 +30,13 @@ duel:
     2:
       rating: even
       why: His boxes fear you; fight away from box spots.
+      why_ko: 상자가 공포를 거니 상자 자리에서 떨어져서 싸우세요.
     3:
       rating: favored
     6:
       rating: even
       why: Cocoon the real Shaco, not his clone.
+      why_ko: 분신이 아니라 진짜 샤코에게 Cocoon를 던지세요.
   patch: '26.23'
   verified: false
   source: general knowledge

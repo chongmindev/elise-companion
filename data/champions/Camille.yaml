@@ -8,6 +8,7 @@ as_enemy:
   go_for: []
 as_ally:
 - text: When you gank with Camille, Cocoon first so her Hookshot stun can't be dodged.
+  text_ko: 카밀과 갱킹할 때는 Cocoon를 먼저 맞혀서 Hookshot 기절을 피할 수 없게 하세요.
   patch: '26.23'
   verified: false
   source: general knowledge

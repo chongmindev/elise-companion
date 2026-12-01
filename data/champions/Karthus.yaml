@@ -5,14 +5,17 @@ tags:
 as_enemy:
   watch_out:
   - text: When Karthus casts Requiem and you are low, Rappel so you are airborne when it resolves.
+    text_ko: 카서스가 Requiem를 쓰고 내 체력이 낮으면 Rappel를 써서 터지는 순간 공중에 있으세요.
     patch: '26.23'
     verified: false
     source: https://www.unrankedsmurfs.com/blog/elise-guide
     note: 'Disputed: the guide says it dodges, while the anti-Elise notes list Requiem as a likely non-dodge (unconfirmed)'
+    note_ko: '이견 있음: 공략에서는 피할 수 있다고 하지만, 엘리스 상대법 정리에는 Requiem가 피할 수 없는 스킬일 가능성이 높다고 나옵니다 (미확인)'
     roles:
     - jungle
   go_for:
   - text: At levels 2–3, invade Karthus, because his early duel is weak.
+    text_ko: 2–3레벨에 카서스를 카정하세요. 초반 1대1이 약합니다.
     patch: '26.23'
     verified: false
     source: general knowledge
@@ -24,6 +27,7 @@ duel:
     1:
       rating: favored
       why: He has no escape; dive him whenever you see him.
+      why_ko: 도주기가 없으니 보일 때마다 다이브하세요.
     2:
       rating: favored
     3:

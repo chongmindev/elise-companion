@@ -11,6 +11,7 @@ duel:
     1:
       rating: unfavored
       why: His pillar and bite win early trades.
+      why_ko: 기둥과 물기로 초반 교전에서 이깁니다.
     2:
       rating: unfavored
     3:
@@ -18,6 +19,7 @@ duel:
     6:
       rating: unfavored
       why: His ult steals your resistances.
+      why_ko: 궁극기로 내 방어력을 빼앗습니다.
   patch: '26.23'
   verified: false
   source: general knowledge

@@ -8,6 +8,7 @@ as_enemy:
   go_for: []
 as_ally:
 - text: When Leona lands Zenith Blade into Shield of Daybreak, hold Cocoon until her stun is about to end, so the stuns chain.
+  text_ko: 레오나가 Zenith Blade에서 Shield of Daybreak로 이어 가면 그녀의 기절이 거의 끝날 때까지 Cocoon를 아껴서 기절을 이어 주세요.
   patch: '26.23'
   verified: false
   source: general knowledge

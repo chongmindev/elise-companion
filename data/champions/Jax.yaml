@@ -12,6 +12,7 @@ duel:
     1:
       rating: unfavored
       why: His dodge and burst win early trades.
+      why_ko: 회피와 폭딜로 초반 교전에서 이깁니다.
     2:
       rating: unfavored
     3:
@@ -19,6 +20,7 @@ duel:
     6:
       rating: unfavored
       why: He out-scales you; fight only with your team.
+      why_ko: 후반에 나보다 강하니 팀과 함께일 때만 싸우세요.
   patch: '26.23'
   verified: false
   source: general knowledge

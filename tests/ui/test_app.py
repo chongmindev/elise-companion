@@ -60,12 +60,12 @@ def test_plan_no_data_champion():
 def test_unknown_champion_is_422_naming_input(client):
     r = client.post("/plan", data={**LINEUP, "enemy_mid": "Yii"})
     assert r.status_code == 422
-    assert "Yii" in r.text and "enemy mid" in r.text
+    assert "Yii" in r.text and "Enemy Mid" in r.text
 
 
 def test_empty_box_is_422(client):
     r = client.post("/plan", data={**LINEUP, "ally_support": ""})
-    assert r.status_code == 422 and "ally support" in r.text
+    assert r.status_code == 422 and "Your Support" in r.text
 
 
 def test_elise_enemy_is_422(client):

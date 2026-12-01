@@ -87,6 +87,11 @@ button { justify-self: start; padding: 8px 16px; border: 1px solid var(--elise-t
 .nav { display: flex; gap: 16px; font-weight: 600; }
 .nav a { color: #fff; text-decoration: none; opacity: .85; }
 .nav a:hover { opacity: 1; text-decoration: underline; }
+/* Language switch: a small outlined pill at the right end of the top bar. */
+.nav { margin-left: auto; }
+.lang-btn { color: #fff; text-decoration: none; font-size: .8rem; font-weight: 600; padding: 2px 10px;
+  border: 1px solid rgb(255 255 255 / .6); border-radius: 999px; }
+.lang-btn:hover { background: rgb(255 255 255 / .15); }
 
 /* Stats page */
 .small { font-size: .85rem; }

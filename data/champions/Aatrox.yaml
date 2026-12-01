@@ -9,7 +9,9 @@ as_enemy:
   go_for: []
 as_ally:
 - text: When Aatrox has lane priority, invade the enemy jungler's top-side camps with him.
+  text_ko: 아트록스가 라인 주도권을 잡고 있으면 함께 상대 정글의 탑 쪽 캠프를 카정하세요.
   patch: '26.23'
   verified: false
   source: https://mobalytics.gg/blog/lol-best-top-and-jungle-synergy/
   note: From a search snippet only; the full source couldn't be read.
+  note_ko: 검색 결과 요약에서만 확인했고, 원문 전체는 읽지 못했습니다.

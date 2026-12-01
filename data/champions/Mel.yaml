@@ -7,6 +7,7 @@ tags:
 as_enemy:
   watch_out:
   - text: When Mel has Rebuttal up, never open with Cocoon, because she destroys it, fires it back as damage and shields her allies.
+    text_ko: 멜의 Rebuttal가 있으면 절대 Cocoon로 시작하지 마세요. 막고 피해로 되돌려 보내며 아군에게 보호막을 줍니다.
     patch: '26.23'
     verified: false
     priority: high

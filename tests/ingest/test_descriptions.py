@@ -33,3 +33,10 @@ def test_rune_descriptions_strip_tags():
 def test_item_short_lines_and_costs():
     assert item_short(ITEMS) == {3100: "Grants a bonus to next attack after spell cast"}
     assert item_costs(ITEMS) == {3100: 2900, 1001: 300}
+
+
+def test_riot_names_by_id():
+    from elise.ingest.descriptions import item_names, rune_names, spell_names
+    assert item_names(ITEMS) == {3100: "Lich Bane", 1001: "Boots"}
+    assert rune_names(RUNES) == {8100: "Domination", 8128: "Dark Harvest"}
+    assert spell_names({"data": {"SummonerFlash": {"key": "4", "name": "점멸"}}}) == {4: "점멸"}

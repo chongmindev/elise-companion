@@ -7,12 +7,14 @@ tags:
 as_enemy:
   watch_out:
   - text: When Kindred casts Lamb's Respite, stop your burst or walk out of the circle until it ends, so you don't waste damage on the health floor.
+    text_ko: 킨드레드가 Lamb's Respite를 쓰면 끝날 때까지 폭딜을 멈추거나 원 밖으로 나가서, 최소 체력에 딜을 낭비하지 마세요.
     patch: '26.23'
     verified: false
     source: https://matchupcoach.gg/matchup/jungle/elise-vs-kindred/
     roles:
     - jungle
   - text: Once Kindred has her first item and several marks, stop dueling her.
+    text_ko: 킨드레드가 첫 아이템을 갖추고 표식을 여러 개 쌓으면 1대1을 피하세요.
     patch: '26.23'
     verified: false
     source: https://matchupcoach.gg/matchup/jungle/elise-vs-kindred/
@@ -20,12 +22,14 @@ as_enemy:
     - jungle
   go_for:
   - text: When Kindred spends Dance of Arrows, throw Cocoon while she has no dash.
+    text_ko: 킨드레드가 Dance of Arrows를 쓰면 돌진기가 없을 때 Cocoon를 던지세요.
     patch: '26.23'
     verified: false
     source: https://matchupcoach.gg/matchup/jungle/elise-vs-kindred/
     roles:
     - jungle
   - text: When Kindred marks one of your camps, ward it and set up an ambush there, because the mark pulls her to that camp.
+    text_ko: 킨드레드가 내 캠프에 표식을 남기면 그곳에 와드를 박고 매복하세요. 표식 때문에 그녀가 그 캠프로 옵니다.
     patch: '26.23'
     verified: false
     source: https://matchupcoach.gg/matchup/jungle/elise-vs-kindred/
@@ -41,9 +45,11 @@ duel:
     3:
       rating: favored
       why: Cocoon her before she jumps away.
+      why_ko: 도망치기 전에 Cocoon를 맞히세요.
     6:
       rating: unfavored
       why: Her ult stops anyone dying; back off while it's up.
+      why_ko: 궁극기 동안은 아무도 죽지 않으니 켜져 있을 때는 뒤로 빠지세요.
   patch: '26.23'
   verified: false
   source: general knowledge

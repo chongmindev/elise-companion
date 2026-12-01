@@ -6,6 +6,7 @@ tags:
 as_enemy:
   watch_out:
   - text: When Xin Zhao casts Crescent Guard, fight from inside the ring, because it blocks damage from outside.
+    text_ko: 신 짜오가 Crescent Guard를 쓰면 원 안에서 싸우세요. 밖에서 오는 피해를 막습니다.
     patch: '26.23'
     verified: false
     source: general knowledge
@@ -13,6 +14,7 @@ as_enemy:
     - jungle
   go_for:
   - text: When Xin Zhao starts Audacious Charge at you, Rappel so he loses his target.
+    text_ko: 신 짜오가 나에게 Audacious Charge를 시작하면 Rappel를 써서 대상을 잃게 하세요.
     patch: '26.23'
     verified: false
     source: general knowledge
@@ -24,6 +26,7 @@ duel:
     1:
       rating: unfavored
       why: His knock-up and sustain win early trades.
+      why_ko: 에어본과 유지력으로 초반 교전에서 이깁니다.
     2:
       rating: unfavored
     3:
@@ -31,6 +34,7 @@ duel:
     6:
       rating: unfavored
       why: His ult blocks ranged damage; fight him later.
+      why_ko: 궁극기가 원거리 피해를 막으니 나중에 싸우세요.
   patch: '26.23'
   verified: false
   source: general knowledge

@@ -7,13 +7,16 @@ tags:
 as_enemy:
   watch_out:
   - text: When their summons stand between you and the target, angle Cocoon around them, because a pet in front absorbs it.
+    text_ko: 소환수가 나와 대상 사이에 있으면 각도를 틀어 Cocoon를 던지세요. 앞에 있는 소환수가 대신 맞습니다.
     patch: '26.23'
     verified: false
     source: general knowledge
     note: General knowledge (unconfirmed)
+    note_ko: 일반 지식 (미확인)
   go_for: []
 as_ally:
 - text: When Karma's tether or Zyra's Grasping Roots root the target, Cocoon after the root ends.
+  text_ko: 카르마의 속박이나 자이라의 Grasping Roots가 대상을 묶으면 속박이 끝난 뒤에 Cocoon를 던지세요.
   patch: '26.23'
   verified: false
   source: general knowledge
@@ -22,6 +25,7 @@ duel:
     1:
       rating: favored
       why: She has no escape; dive her.
+      why_ko: 도주기가 없으니 다이브하세요.
     2:
       rating: favored
     3:

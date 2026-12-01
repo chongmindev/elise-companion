@@ -13,11 +13,13 @@ duel:
     2:
       rating: favored
       why: He clears fast but duels poorly early.
+      why_ko: 정글링은 빠르지만 초반 1대1이 약합니다.
     3:
       rating: favored
     6:
       rating: even
       why: His roam burst kills you if you're caught.
+      why_ko: 로밍 폭딜에 잡히면 죽습니다.
   patch: '26.23'
   verified: false
   source: general knowledge

@@ -6,21 +6,26 @@ tags:
 as_enemy:
   watch_out:
   - text: When you plan a level 2–3 invade, skip Graves's jungle, because he either wins the fight or outruns you.
+    text_ko: 2–3레벨 카정을 계획한다면 그레이브즈 정글은 피하세요. 싸움에서 이기거나 도망쳐 버립니다.
     patch: '26.23'
     verified: false
     source: Mobafire snippet (blocked)
     note: Search snippet only; disputed
+    note_ko: 검색 결과 요약만 확인함, 이견 있음
     roles:
     - jungle
   - text: When Graves drops Smoke Screen on you, back off instead of Rappelling blind.
+    text_ko: 그레이브즈가 Smoke Screen를 깔면 앞이 안 보이는 채로 Rappel를 쓰지 말고 뒤로 빠지세요.
     patch: '26.23'
     verified: false
     source: Mobafire snippet (blocked)
     note: From a search snippet only; the full source couldn't be read.
+    note_ko: 검색 결과 요약에서만 확인했고, 원문 전체는 읽지 못했습니다.
     roles:
     - jungle
   go_for:
   - text: When you duel Graves, keep your spiderlings between you and him so they soak his shotgun blasts.
+    text_ko: 그레이브즈와 1대1을 할 때는 새끼 거미를 나와 그 사이에 두어 산탄을 대신 맞게 하세요.
     patch: '26.23'
     verified: false
     source: snippet; general knowledge
@@ -32,14 +37,17 @@ duel:
     1:
       rating: unfavored
       why: His shotgun trades harder early.
+      why_ko: 초반에는 산탄 교전이 더 셉니다.
     2:
       rating: unfavored
     3:
       rating: even
       why: Land Cocoon or don't fight him.
+      why_ko: Cocoon를 맞히지 못하면 싸우지 마세요.
     6:
       rating: unfavored
       why: His burst and dash win a fair fight.
+      why_ko: 폭딜과 돌진기로 정면 싸움에서 이깁니다.
   patch: '26.23'
   verified: false
   source: general knowledge

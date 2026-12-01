@@ -7,6 +7,7 @@ as_enemy:
   go_for: []
 as_ally:
 - text: When Renekton dives top with you, let him tank the tower and W-stun, Cocoon as his stun ends, and Rappel when the tower retargets you.
+  text_ko: 레넥톤과 탑 다이브를 하면 그가 포탑을 맞고 W로 기절시키게 두고, 기절이 끝날 때 Cocoon, 포탑이 나를 노리면 Rappel를 쓰세요.
   patch: '26.23'
   verified: false
   source: https://www.dodge.gg/en-US/lol/news/elise-build-2026 (dive pattern)

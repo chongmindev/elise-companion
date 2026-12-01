@@ -10,6 +10,7 @@ as_enemy:
   go_for: []
 as_ally:
 - text: When their ultimate lands, Cocoon at the end of it, because knock-ups last their full duration even through Tenacity.
+  text_ko: 상대의 궁극기가 들어가면 끝날 때 Cocoon를 던지세요. 에어본은 강인함과 상관없이 끝까지 지속됩니다.
   patch: '26.23'
   verified: false
   priority: high

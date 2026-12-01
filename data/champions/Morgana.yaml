@@ -7,23 +7,27 @@ tags:
 as_enemy:
   watch_out:
   - text: When Black Shield is on your gank target, don't Cocoon that target, because the shield negates the stun and her Dark Binding can counter-gank you.
+    text_ko: 갱킹 대상에게 Black Shield가 있으면 그 대상에게 Cocoon를 던지지 마세요. 보호막이 기절을 막고 Dark Binding로 역갱을 당할 수 있습니다.
     patch: '26.23'
     verified: false
     priority: high
     source: https://wiki.leagueoflegends.com/en-us/Morgana
   - text: When Morgana starts Soul Shackles near you, Rappel out of range before the tether latches, because Rappel won't break an attached tether.
+    text_ko: 모르가나가 근처에서 Soul Shackles를 시작하면 연결되기 전에 Rappel로 사거리 밖으로 나가세요. 이미 연결된 사슬은 Rappel로 끊기지 않습니다.
     patch: '26.23'
     verified: false
     priority: high
     source: https://wiki.leagueoflegends.com/en-us/Untargetability
   go_for:
   - text: When Morgana has spent Black Shield on her carry, Cocoon whoever is unshielded, or bait Dark Binding first.
+    text_ko: 모르가나가 원딜에게 Black Shield를 썼으면 보호막 없는 대상에게 Cocoon를 던지거나, Dark Binding를 먼저 빼게 하세요.
     patch: '26.23'
     verified: false
     priority: high
     source: https://wiki.leagueoflegends.com/en-us/Morgana
 as_ally:
 - text: When Morgana's Dark Binding lands, Cocoon near the end of the root instead of overlapping it.
+  text_ko: 모르가나의 Dark Binding가 맞으면 겹치지 않게 속박이 끝날 무렵 Cocoon를 던지세요.
   patch: '26.23'
   verified: false
   source: general knowledge

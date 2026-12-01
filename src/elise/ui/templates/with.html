@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 {% from "_macros.html" import ally_record_row, ally_tips, ability_legend with context %}
 {% block content %}
-<p class="small"><a class="back" href="/stats#with-ally">← Stats</a></p>
+<p class="small"><a class="back" href="/stats#with-ally">← {{ t("Stats") }}</a></p>
 <h1 class="vs-title"><img class="ico ico-champion" src="/icons/champion/{{ a.champion }}.png" alt="" width="40" height="40">
-  Elise with {{ names.get(a.champion, a.champion) }}{% if a.role %} <span class="muted">({{ a.role }})</span>{% endif %}</h1>
+  {{ t("Elise with {name}", name=champ(a.champion)) }}{% if a.role %} <span class="muted">({{ t(a.role.title()) }})</span>{% endif %}</h1>
 {{ ability_legend() }}
 <article class="champ">
   {{ ally_record_row(a.champion) }}
-  <h3>Combo with them</h3>
+  <h3>{{ t("Combo with them") }}</h3>
   {{ ally_tips(a) }}
 </article>
 {% endblock %}

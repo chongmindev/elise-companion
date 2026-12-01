@@ -6,6 +6,7 @@ tags:
 as_enemy:
   watch_out:
   - text: At levels 1–3, don't invade Udyr, because he clears faster and duels better early.
+    text_ko: 1–3레벨에는 우디르를 카정하지 마세요. 초반 정글링도 빠르고 1대1도 더 셉니다.
     patch: '26.23'
     verified: false
     source: https://www.unrankedsmurfs.com/blog/elise-guide; https://matchupcoach.gg/matchup/jungle/elise/
@@ -18,6 +19,7 @@ duel:
     1:
       rating: unfavored
       why: His stances out-duel you early.
+      why_ko: 자세 전환으로 초반 1대1에서 이깁니다.
     2:
       rating: unfavored
     3:
@@ -25,6 +27,7 @@ duel:
     6:
       rating: unfavored
       why: His sustain wins long fights; don't take them.
+      why_ko: 유지력으로 긴 교전에서 이기니 길게 싸우지 마세요.
   patch: '26.23'
   verified: false
   source: general knowledge

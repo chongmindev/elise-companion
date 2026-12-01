@@ -8,6 +8,7 @@ as_enemy:
   watch_out: []
   go_for:
   - text: At level 3, invade Taliyah, because her early duel is weak.
+    text_ko: 3레벨에 탈리야를 카정하세요. 초반 1대1이 약합니다.
     patch: '26.23'
     verified: false
     source: general knowledge
@@ -15,6 +16,7 @@ as_enemy:
     - jungle
 as_ally:
 - text: When you gank with Taliyah, Cocoon first so she can Seismic Shove the stunned target into her boulders.
+  text_ko: 탈리야와 갱킹할 때는 Cocoon를 먼저 맞혀서 그녀가 기절한 대상을 Seismic Shove로 바위 쪽으로 밀 수 있게 하세요.
   patch: '26.23'
   verified: false
   source: general knowledge
@@ -25,11 +27,13 @@ duel:
     2:
       rating: favored
       why: She is fragile early; dive her.
+      why_ko: 초반에 물렁하니 다이브하세요.
     3:
       rating: favored
     6:
       rating: even
       why: Her wall splits fights; don't chase over it.
+      why_ko: 벽으로 교전을 갈라 놓으니 벽을 넘어 쫓지 마세요.
   patch: '26.23'
   verified: false
   source: general knowledge

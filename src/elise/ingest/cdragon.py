@@ -16,13 +16,16 @@ GAME_DATA = "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data
 _ASSETS = "/lol-game-data/assets/"
 
 
-def perks(client: httpx.Client, cache_dir: Path) -> list[dict[str, Any]]:
-    """Every rune, from cache_dir/cdragon/perks.json or downloaded once."""
-    path = cache_dir / "cdragon" / "perks.json"
+def perks(client: httpx.Client, cache_dir: Path,
+          locale: str = "default") -> list[dict[str, Any]]:
+    """Every rune, from cache_dir/cdragon/perks.json or downloaded once. `locale` like
+    "ko_kr" gives names and descriptions in that language."""
+    suffix = "" if locale == "default" else f".{locale}"
+    path = cache_dir / "cdragon" / f"perks{suffix}.json"
     cached = DataDragon._read(path)
     if cached is not None:
         return cached
-    url = f"{GAME_DATA}/v1/perks.json"
+    url = f"{GAME_DATA.removesuffix('/default')}/{locale}/v1/perks.json"
     try:
         response = client.get(url)
         response.raise_for_status()

@@ -7,6 +7,7 @@ tags:
 as_enemy:
   watch_out:
   - text: When Briar starts Blood Frenzy, back off or Rappel so her forced attacks hit a spiderling, then Cocoon her as it ends.
+    text_ko: 브라이어가 Blood Frenzy를 켜면 뒤로 빠지거나 Rappel를 써서 강제 공격이 새끼 거미를 치게 하고, 끝날 때 Cocoon를 던지세요.
     patch: '26.23'
     verified: false
     source: general knowledge
@@ -14,6 +15,7 @@ as_enemy:
     - jungle
   go_for:
   - text: When Briar charges Chilling Scream, Cocoon her to interrupt it.
+    text_ko: 브라이어가 Chilling Scream를 충전하면 Cocoon로 끊으세요.
     patch: '26.23'
     verified: false
     source: general knowledge (check vs current kit)
@@ -25,14 +27,17 @@ duel:
     1:
       rating: unfavored
       why: Her self-heal out-sustains your early trades.
+      why_ko: 자가 회복이 초반 교전에서 나보다 오래 버팁니다.
     2:
       rating: even
     3:
       rating: even
       why: Cocoon stops her frenzy chase.
+      why_ko: Cocoon로 광란 추격을 끊을 수 있습니다.
     6:
       rating: unfavored
       why: Her ult engages from far; don't fight her healthy.
+      why_ko: 궁으로 멀리서 진입하니 체력이 많을 때는 싸우지 마세요.
   patch: '26.23'
   verified: false
   source: general knowledge

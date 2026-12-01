@@ -7,25 +7,30 @@ tags:
 as_enemy:
   watch_out:
   - text: When Lee Sin's Sonic Wave lands on you, Rappel immediately so Resonating Strike has nothing to target.
+    text_ko: 리 신의 Sonic Wave가 맞으면 바로 Rappel를 써서 Resonating Strike의 대상이 없게 하세요.
     patch: '26.23'
     verified: false
     source: https://www.aussyelo.com/guides/elise-guide
     note: From an older guide (before patch 15); may be outdated.
+    note_ko: 예전 공략(15패치 이전)에서 가져온 내용이라 지금은 다를 수 있습니다.
     roles:
     - jungle
   - text: When you trade with Lee Sin, open with Cocoon rather than spider form, because eating his Q in spider form loses the burst trade.
+    text_ko: 리 신과 교전할 때는 거미 형태가 아니라 Cocoon로 시작하세요. 거미 형태에서 Q를 맞으면 폭딜 교환에서 집니다.
     patch: '26.23'
     verified: false
     source: https://www.aussyelo.com/guides/elise-guide
     roles:
     - jungle
   - text: At levels 1–2, path away from Lee Sin, and fight him at level 3 only beside a laner who can follow, because Safeguard lets him escape a solo fight.
+    text_ko: 1–2레벨에는 리 신과 반대쪽으로 동선을 짜고, 3레벨에는 따라올 수 있는 라이너 옆에서만 싸우세요. 혼자 싸우면 Safeguard로 도망갑니다.
     patch: '26.23'
     verified: false
     source: https://matchupcoach.gg/matchup/jungle/elise-vs-lee-sin/
     roles:
     - jungle
   - text: When Lee Sin walks up to kick you with Dragon's Rage, pre-cast Rappel, because it only dodges the kick if you are already lifted when he casts.
+    text_ko: 리 신이 Dragon's Rage로 차려고 다가오면 미리 Rappel를 쓰세요. 그가 시전할 때 이미 공중에 있어야만 피할 수 있습니다.
     patch: '26.23'
     verified: false
     source: https://www.aussyelo.com/guides/elise-guide
@@ -33,6 +38,7 @@ as_enemy:
     - jungle
   go_for:
   - text: When Lee Sin has a ward or ally to Safeguard to, hold Cocoon until he has spent W.
+    text_ko: 리 신이 Safeguard로 넘어갈 와드나 아군이 있으면 W를 쓸 때까지 Cocoon를 아끼세요.
     patch: '26.23'
     verified: false
     source: general knowledge
@@ -44,11 +50,13 @@ duel:
     1:
       rating: unfavored
       why: His level 1 Q trades harder.
+      why_ko: 1레벨 Q 교전은 그가 더 셉니다.
     2:
       rating: even
     3:
       rating: even
       why: Cocoon him after he dashes in.
+      why_ko: 그가 돌진해 들어온 뒤에 Cocoon를 던지세요.
     6:
       rating: even
   patch: '26.23'

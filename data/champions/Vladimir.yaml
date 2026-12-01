@@ -6,12 +6,14 @@ tags:
 as_enemy:
   watch_out:
   - text: When Vladimir has Sanguine Pool up, hold Cocoon, because the pool makes it pass through.
+    text_ko: 블라디미르의 Sanguine Pool가 있으면 Cocoon를 아끼세요. 피웅덩이 상태에서는 통과합니다.
     patch: '26.23'
     verified: false
     priority: high
     source: https://wiki.leagueoflegends.com/en-us/Untargetability
   go_for:
   - text: When Vladimir's pool is ending, Cocoon the spot where he resurfaces.
+    text_ko: 블라디미르의 피웅덩이가 끝나 갈 때 그가 다시 나타날 자리에 Cocoon를 던지세요.
     patch: '26.23'
     verified: false
     source: general knowledge

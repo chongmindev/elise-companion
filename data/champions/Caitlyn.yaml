@@ -5,6 +5,7 @@ tags:
 as_enemy:
   watch_out:
   - text: When Caitlyn channels Ace in the Hole on you, Rappel near the end of the channel to destroy the bullet.
+    text_ko: 케이틀린이 나에게 Ace in the Hole를 채널링하면 채널링 끝 무렵에 Rappel를 써서 총알을 없애세요.
     patch: '26.23'
     verified: false
     priority: high

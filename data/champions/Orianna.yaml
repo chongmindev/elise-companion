@@ -10,6 +10,7 @@ as_enemy:
   go_for: []
 as_ally:
 - text: When you plan a dive with Orianna, ask her to put her ball on you, then Cocoon whoever her Shockwave misses.
+  text_ko: 오리아나와 다이브를 계획하면 공을 나에게 붙여 달라고 하고, 그녀의 Shockwave가 못 맞힌 대상에게 Cocoon를 던지세요.
   patch: '26.23'
   verified: false
   source: general knowledge

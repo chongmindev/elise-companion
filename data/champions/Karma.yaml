@@ -7,6 +7,7 @@ as_enemy:
   go_for: []
 as_ally:
 - text: When Karma's tether or Zyra's Grasping Roots root the target, Cocoon after the root ends.
+  text_ko: 카르마의 속박이나 자이라의 Grasping Roots가 대상을 묶으면 속박이 끝난 뒤에 Cocoon를 던지세요.
   patch: '26.23'
   verified: false
   source: general knowledge

@@ -18,9 +18,11 @@ duel:
     3:
       rating: favored
       why: Cocoon him before his root lands.
+      why_ko: 속박이 맞기 전에 Cocoon를 맞히세요.
     6:
       rating: even
       why: His ult roots you; dodge it with Rappel.
+      why_ko: 궁극기로 나를 묶으니 Rappel로 피하세요.
   patch: '26.23'
   verified: false
   source: general knowledge

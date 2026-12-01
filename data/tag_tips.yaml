@@ -3,6 +3,7 @@
   side: ally
   kind: tip
   text: When this ally has their 확정 CC up, gank their lane and throw Cocoon only after their CC lands, so the stuns chain.
+  text_ko: 이 아군의 확정 CC가 있을 때 그 라인을 갱킹하고, CC가 들어간 뒤에만 Cocoon를 던져서 기절을 이어 주세요.
   patch: '26.23'
   verified: false
   source: general knowledge; https://mobalytics.gg/lol/champions/elise/guide
@@ -11,6 +12,7 @@
   side: ally
   kind: tip
   text: When you miss Cocoon next to this ally, don't back off; Rappel onto the target and let their point-and-click CC finish the lockdown.
+  text_ko: 이 아군 옆에서 Cocoon를 빗맞혀도 물러서지 마세요. 대상에게 Rappel로 붙고 아군의 논타겟팅 CC로 마무리하게 하세요.
   patch: '26.23'
   verified: false
   source: general knowledge
@@ -19,6 +21,7 @@
   side: enemy
   kind: watch_out
   text: Before you dive their lane, check that their point-and-click CC is down, because one stun on you with Rappel on cooldown means death.
+  text_ko: 그 라인에 다이브하기 전에 상대의 논타겟팅 CC가 빠졌는지 확인하세요. Rappel가 쿨타임일 때 기절 한 번이면 죽습니다.
   patch: '26.23'
   verified: false
   source: general knowledge
@@ -32,6 +35,7 @@
   side: enemy
   kind: go_for
   text: When you set up a gank, bait their point-and-click CC onto a frontliner first, then go in while it is on cooldown.
+  text_ko: 갱킹 각을 잡을 때는 상대의 논타겟팅 CC를 먼저 앞라인에게 쓰게 하고, 쿨타임일 때 들어가세요.
   patch: '26.23'
   verified: false
   source: general knowledge
@@ -45,6 +49,7 @@
   side: ally
   kind: tip
   text: When this ally's knock-up lands, time Cocoon to hit as it ends, so you extend the lockdown instead of stunning an airborne target.
+  text_ko: 이 아군의 에어본이 들어가면 끝날 때 맞도록 Cocoon를 던져서, 떠 있는 대상을 기절시키는 대신 CC를 이어 가세요.
   patch: '26.23'
   verified: false
   source: https://wiki.leagueoflegends.com/en-us/Types_of_Crowd_Control
@@ -53,6 +58,7 @@
   side: enemy
   kind: watch_out
   text: When you dive them, hold Rappel to dodge their knock-up, because Cleanse cannot remove airborne.
+  text_ko: 그들에게 다이브할 때는 에어본을 피하도록 Rappel를 아끼세요. 정화로는 에어본을 풀 수 없습니다.
   patch: '26.23'
   verified: false
   priority: high
@@ -62,6 +68,7 @@
   side: ally
   kind: tip
   text: When their hook lands, Cocoon the pulled target immediately, before its allies body-block.
+  text_ko: 상대의 그랩이 맞으면 아군이 몸으로 막기 전에 끌려온 대상에게 바로 Cocoon를 던지세요.
   patch: '26.23'
   verified: false
   source: general knowledge
@@ -70,6 +77,7 @@
   side: enemy
   kind: watch_out
   text: When Rappel is on cooldown, keep a minion between you and their hook as you path through lane.
+  text_ko: Rappel가 쿨타임이면 라인을 지나갈 때 나와 상대 그랩 사이에 미니언을 두세요.
   patch: '26.23'
   verified: false
   source: general knowledge
@@ -83,6 +91,7 @@
   side: enemy
   kind: go_for
   text: When their hook misses, gank right away, because they have little else to stop a dive.
+  text_ko: 상대의 그랩이 빗나가면 바로 갱킹하세요. 다이브를 막을 수단이 거의 없습니다.
   patch: '26.23'
   verified: false
   source: general knowledge
@@ -96,6 +105,7 @@
   side: ally
   kind: tip
   text: When this ally starts a fight, Cocoon the carry who Flashes or dashes out of their engage.
+  text_ko: 이 아군이 교전을 열면 그 이니시에서 점멸이나 돌진기로 빠져나가는 딜러에게 Cocoon를 던지세요.
   patch: '26.23'
   verified: false
   source: https://www.esports.net/news/lol/how-to-play-elise-jungle-to-carry-your-team/
@@ -104,6 +114,7 @@
   side: enemy
   kind: watch_out
   text: When their area engage is up, don't group in a choke, and save Rappel to dodge the engage.
+  text_ko: 상대의 광역 이니시가 있으면 좁은 길목에 뭉치지 말고, 이니시를 피하도록 Rappel를 아끼세요.
   patch: '26.23'
   verified: false
   source: https://www.skill-capped.com/lol/guides/m/builds/elise/jungle
@@ -112,15 +123,18 @@
   side: enemy
   kind: watch_out
   text: When their untargetable ability is up, hold Cocoon, and throw it where they land after they use it.
+  text_ko: 상대의 대상 지정 불가 스킬이 있으면 Cocoon를 아끼고, 그 스킬을 쓴 뒤 착지 지점에 던지세요.
   patch: '26.23'
   verified: false
   source: https://www.mobafire.com/league-of-legends/build/elise-in-depth-guide-580603
   note: From a search snippet only; the full source couldn't be read.
+  note_ko: 검색 결과 요약에서만 확인했고, 원문 전체는 읽지 못했습니다.
 - tags:
   - mobility.untargetable
   side: enemy
   kind: go_for
   text: When they go untargetable in a duel, Rappel at the same moment so their follow-up has nothing to hit.
+  text_ko: 1대1 중에 상대가 대상 지정 불가가 되면 같은 순간에 Rappel를 써서 이어지는 공격이 맞을 대상이 없게 하세요.
   patch: '26.23'
   verified: false
   source: https://wiki.leagueoflegends.com/en-us/Elise
@@ -129,6 +143,7 @@
   side: ally
   kind: tip
   text: When this ally goes untargetable to reset a fight, Cocoon the enemy who turns to chase them.
+  text_ko: 이 아군이 교전을 다시 하려고 대상 지정 불가가 되면, 쫓으려고 돌아서는 적에게 Cocoon를 던지세요.
   patch: '26.23'
   verified: false
   source: general knowledge
@@ -137,6 +152,7 @@
   side: enemy
   kind: watch_out
   text: When their spell shield is up, pop it with Neurotoxin or Volatile Spiderling before you throw Cocoon.
+  text_ko: 상대의 주문 방어막이 있으면 Cocoon 전에 Neurotoxin나 Volatile Spiderling로 먼저 터뜨리세요.
   patch: '26.23'
   verified: false
   priority: high
@@ -146,6 +162,7 @@
   side: enemy
   kind: go_for
   text: When they spend their spell shield on a laner's ability, gank right away.
+  text_ko: 상대가 라이너의 스킬에 주문 방어막을 쓰면 바로 갱킹하세요.
   patch: '26.23'
   verified: false
   source: general knowledge
@@ -159,6 +176,7 @@
   side: enemy
   kind: watch_out
   text: When they have a cleanse up, have your burst ready before Cocoon, or throw it after an ally's CC has drawn the cleanse.
+  text_ko: 상대에게 정화 수단이 있으면 Cocoon 전에 폭딜을 준비해 두거나, 아군 CC로 정화를 빼게 한 뒤에 던지세요.
   patch: '26.23'
   verified: false
   priority: high
@@ -168,6 +186,7 @@
   side: enemy
   kind: go_for
   text: When they have just used their cleanse in lane, gank before it comes back.
+  text_ko: 상대가 라인에서 방금 정화를 썼으면 돌아오기 전에 갱킹하세요.
   patch: '26.23'
   verified: false
   source: general knowledge
@@ -181,6 +200,7 @@
   side: enemy
   kind: watch_out
   text: When you Cocoon them, throw it from close range and start your full combo the instant it lands, because the stun is short.
+  text_ko: 그들에게 Cocoon를 던질 때는 가까이서 던지고 맞는 순간 풀콤보를 시작하세요. 기절이 짧습니다.
   patch: '26.23'
   verified: false
   source: general knowledge
@@ -189,6 +209,7 @@
   side: enemy
   kind: go_for
   text: When your laner has follow-up damage ready, gank them, because a short Cocoon alone won't kill.
+  text_ko: 우리 라이너가 이어서 딜을 넣을 수 있을 때 갱킹하세요. 짧은 Cocoon 하나로는 못 죽입니다.
   patch: '26.23'
   verified: false
   source: general knowledge
@@ -202,6 +223,7 @@
   side: ally
   kind: tip
   text: In the mid game, play near this ally and Cocoon whoever tries to peel after they engage.
+  text_ko: 중반에는 이 아군 근처에서 플레이하고, 이니시 후 받아치려는 적에게 Cocoon를 던지세요.
   patch: '26.23'
   verified: false
   source: https://www.esports.net/news/lol/how-to-play-elise-jungle-to-carry-your-team/
@@ -210,6 +232,7 @@
   side: enemy
   kind: watch_out
   text: When this champion is missing, don't face-check river or brush in human form.
+  text_ko: 이 챔피언이 미아 상태면 인간 형태로 강가나 부쉬를 확인하러 들어가지 마세요.
   patch: '26.23'
   verified: false
   source: general knowledge
@@ -218,6 +241,7 @@
   side: enemy
   kind: watch_out
   text: When this champion stands next to their carry, Cocoon the peeler first or gank another lane.
+  text_ko: 이 챔피언이 딜러 옆에 붙어 있으면 보호하는 쪽에게 먼저 Cocoon를 던지거나 다른 라인을 갱킹하세요.
   patch: '26.23'
   verified: false
   source: general knowledge
@@ -226,6 +250,7 @@
   side: ally
   kind: tip
   text: When this ally is protecting your carry, spend Cocoon on picks at the edge of the fight.
+  text_ko: 이 아군이 우리 딜러를 보호하고 있으면 Cocoon는 교전 가장자리에서 끊어 먹는 데 쓰세요.
   patch: '26.23'
   verified: false
   source: general knowledge
@@ -234,6 +259,7 @@
   side: enemy
   kind: watch_out
   text: When you duel them, hold Rappel until they commit their burst, then Rappel to dodge it.
+  text_ko: 그들과 1대1을 할 때는 상대가 폭딜을 쓸 때까지 Rappel를 아꼈다가 그때 피하세요.
   patch: '26.23'
   verified: false
   source: https://www.skill-capped.com/lol/guides/m/builds/elise/jungle
@@ -242,6 +268,7 @@
   side: enemy
   kind: go_for
   text: Before their first item, gank them while your early damage is ahead of theirs.
+  text_ko: 상대가 첫 아이템을 갖추기 전, 내 초반 딜이 앞설 때 갱킹하세요.
   patch: '26.23'
   verified: false
   source: https://www.esports.net/news/lol/how-to-play-elise-jungle-to-carry-your-team/
@@ -255,6 +282,7 @@
   side: enemy
   kind: watch_out
   text: When they are poking your team in a siege, rotate to a side gank instead of waiting it out.
+  text_ko: 상대가 공성에서 우리 팀을 견제하고 있으면 버티지 말고 사이드로 돌아 갱킹하세요.
   patch: '26.23'
   verified: false
   source: general knowledge
@@ -263,6 +291,7 @@
   side: enemy
   kind: go_for
   text: When you have a flank on their poke carry, open with Cocoon from fog.
+  text_ko: 상대 견제 딜러의 측면을 잡았으면 안개 속에서 Cocoon로 시작하세요.
   patch: '26.23'
   verified: false
   source: https://www.skill-capped.com/lol/guides/m/builds/elise/jungle (flank rule)
@@ -271,6 +300,7 @@
   side: enemy
   kind: go_for
   text: When you need to stop their sustain in a skirmish, Cocoon the healer rather than the target being healed.
+  text_ko: 소규모 교전에서 상대의 유지력을 끊어야 하면 회복받는 대상이 아니라 회복시키는 쪽에게 Cocoon를 던지세요.
   patch: '26.23'
   verified: false
   source: general knowledge
@@ -279,6 +309,7 @@
   side: enemy
   kind: watch_out
   text: Early in the game, ward your buff entrances and farm on the side whose lane has priority, so their 카정 runs into your laners.
+  text_ko: 게임 초반에는 버프 입구에 와드를 박고 라인 주도권이 있는 쪽에서 정글링해서, 상대의 카정이 우리 라이너와 마주치게 하세요.
   patch: '26.23'
   verified: false
   source: general knowledge
@@ -289,6 +320,7 @@
   side: enemy
   kind: go_for
   text: When your mid and one side lane have priority, 카정 them first with Cocoon from fog.
+  text_ko: 미드와 사이드 라인 하나가 주도권을 잡았으면 안개 속 Cocoon로 먼저 카정하세요.
   patch: '26.23'
   verified: false
   source: https://mobalytics.gg/lol/champions/elise/guide
@@ -299,6 +331,7 @@
   side: enemy
   kind: watch_out
   text: When their anti-dive tool is up, don't tower-dive them, because Rappel sheds turret shots but not their CC after you land.
+  text_ko: 상대의 다이브 대응 스킬이 있으면 포탑 다이브를 하지 마세요. Rappel로 포탑 공격은 떨궈도 착지한 뒤의 CC는 못 피합니다.
   patch: '26.23'
   verified: false
   source: https://www.esports.net/news/lol/how-to-play-elise-jungle-to-carry-your-team/
@@ -312,6 +345,7 @@
   side: enemy
   kind: go_for
   text: When you want a kill on them, gank before the wave crashes or catch them in river instead of diving.
+  text_ko: 그들을 잡고 싶으면 다이브하지 말고 웨이브가 포탑에 닿기 전에 갱킹하거나 강가에서 잡으세요.
   patch: '26.23'
   verified: false
   source: general knowledge
@@ -325,6 +359,7 @@
   side: enemy
   kind: watch_out
   text: When this champion out-scales you, skip long farming stretches, because every gank or invade before the 25-minute mark is worth more.
+  text_ko: 이 챔피언이 후반에 나보다 강하면 오래 정글링만 하지 마세요. 25분 전의 갱킹과 카정 하나하나가 더 값집니다.
   patch: '26.23'
   verified: false
   source: https://www.esports.net/news/lol/how-to-play-elise-jungle-to-carry-your-team/
@@ -333,10 +368,12 @@
   side: enemy
   kind: go_for
   text: When you get a kill on their lane, turn it into an objective so the game ends before they scale.
+  text_ko: 그 라인에서 킬을 내면 오브젝트로 바꿔서, 상대가 크기 전에 게임을 끝내세요.
   patch: '26.23'
   verified: false
   source: https://mobalytics.gg/lol/champions/elise/guide
   note: From a search snippet only; the full source couldn't be read.
+  note_ko: 검색 결과 요약에서만 확인했고, 원문 전체는 읽지 못했습니다.
   roles:
   - top
   - mid
@@ -347,6 +384,7 @@
   side: ally
   kind: tip
   text: When this ally out-scales you, gank their lane and cover their side so they scale safely.
+  text_ko: 이 아군이 후반에 나보다 강하면 그 라인을 갱킹하고 그쪽을 지켜 줘서 안전하게 크게 하세요.
   patch: '26.23'
   verified: false
   source: https://www.esports.net/news/lol/how-to-play-elise-jungle-to-carry-your-team/
@@ -355,6 +393,7 @@
   side: enemy
   kind: watch_out
   text: When their short-cooldown dash is up, hold Cocoon and throw it where they land.
+  text_ko: 상대의 짧은 쿨타임 돌진기가 있으면 Cocoon를 아꼈다가 착지 지점에 던지세요.
   patch: '26.23'
   verified: false
   source: general knowledge
@@ -363,6 +402,7 @@
   side: enemy
   kind: go_for
   text: When you want to land Cocoon on them, threaten with spider form or Neurotoxin until they dash, then throw it.
+  text_ko: 그들에게 Cocoon를 맞히고 싶으면 거미 형태나 Neurotoxin로 위협해서 돌진기를 빼게 한 뒤 던지세요.
   patch: '26.23'
   verified: false
   source: general knowledge
@@ -371,6 +411,7 @@
   side: enemy
   kind: watch_out
   text: When their projectile block is up or about to come up, hold Cocoon or angle it around the block.
+  text_ko: 상대의 투사체 차단기가 있거나 곧 돌아오면 Cocoon를 아끼거나 막는 방향을 피해 각을 트세요.
   patch: '26.23'
   verified: false
   priority: high
@@ -380,6 +421,7 @@
   side: enemy
   kind: go_for
   text: When they spend their wall or block on your laner's ability, gank immediately.
+  text_ko: 상대가 라이너의 스킬에 장막이나 막기를 쓰면 바로 갱킹하세요.
   patch: '26.23'
   verified: false
   source: general knowledge
@@ -393,6 +435,7 @@
   side: enemy
   kind: watch_out
   text: When they go into stasis under your combo, stop and hold your spider abilities until it ends.
+  text_ko: 내 콤보 중에 상대가 무적 상태가 되면 멈추고, 끝날 때까지 거미 스킬을 아끼세요.
   patch: '26.23'
   verified: false
   source: general knowledge; https://wiki.leagueoflegends.com/en-us/Cleanse (Cleanse can't remove stasis)

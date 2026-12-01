@@ -16,11 +16,13 @@ class _Strict(BaseModel):
 
 class Tip(_Strict):
     text: str
+    text_ko: str | None = None  # Korean version; ability names stay in English for icons
     patch: Patch
     verified: bool
     priority: Priority = "normal"
     source: str | None = None
     note: str | None = None
+    note_ko: str | None = None
     roles: list[Role] | None = None
 
 
@@ -31,10 +33,12 @@ class TagTip(_Strict):
     side: Literal["ally", "enemy"]
     kind: Literal["tip", "watch_out", "go_for"]
     text: str
+    text_ko: str | None = None
     patch: Patch
     verified: bool
     source: str
     note: str | None = None
+    note_ko: str | None = None
     priority: Priority = "normal"
     roles: list[Role] | None = None
 
@@ -48,6 +52,7 @@ class TagTip(_Strict):
 class TagInfo(_Strict):
     label: str
     gloss: str
+    label_ko: str | None = None
 
 
 class EnemyTips(_Strict):
@@ -61,6 +66,7 @@ DUEL_LEVELS = (1, 2, 3, 6)
 class DuelLevel(_Strict):
     rating: Literal["favored", "even", "unfavored"]  # from Elise's side
     why: str | None = None
+    why_ko: str | None = None
 
 
 class Duel(_Strict):
@@ -71,6 +77,7 @@ class Duel(_Strict):
     verified: bool
     source: str
     note: str | None = None
+    note_ko: str | None = None
 
     @model_validator(mode="after")
     def _all_levels(self) -> "Duel":
@@ -91,9 +98,12 @@ class ChampionFile(_Strict):
 class Trick(_Strict):
     id: str
     title: str
+    title_ko: str | None = None
     category: Literal["mobility", "tower", "combo", "jungle_clear", "vision", "misc"]
     description: str
+    description_ko: str | None = None
     how_to: list[str]
+    how_to_ko: list[str] | None = None
     patch: Patch
     verified: bool
     source: str
