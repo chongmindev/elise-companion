@@ -17,6 +17,10 @@ START_SECONDS = 60  # purchases before this count as the starting items
 POSITION_ROLES = {"TOP": "top", "JUNGLE": "jungle", "MIDDLE": "mid", "BOTTOM": "bot",
                   "UTILITY": "support"}  # Match-V5 teamPosition -> content role
 CORE_SIZE = 3
+# Match-V5 team objectives, in roughly the order they happen in a game.
+OBJECTIVES = {"champion": "First blood", "tower": "First tower", "horde": "First grub",
+              "dragon": "First dragon", "riftHerald": "Rift Herald", "baron": "First Baron",
+              "inhibitor": "First inhibitor"}
 MAX_RANK = 5
 
 
@@ -118,6 +122,8 @@ def summarize(games: Iterable[dict], items: ItemKinds, runes: list[dict], spells
                                    "skill_max", "first_three_skills", "vs_jungler", "with_ally",
                                    "tiers")}
     ally_positions: dict[str, Counter] = {}
+    firsts = {k: {side: _Tally() for side in ("us", "them")} for k in OBJECTIVES}
+    grubs = _Tally()
     by_player: dict[str, list[dict]] = {}
     total = wins = 0
     for g in games:
@@ -173,6 +179,17 @@ def summarize(games: Iterable[dict], items: ItemKinds, runes: list[dict], spells
                       and p["teamPosition"] == "JUNGLE"), None)
         if enemy:
             names["vs_jungler"].add(enemy["championName"], win)
+        teams = {t["teamId"]: t.get("objectives", {})
+                 for t in g["match"]["info"].get("teams", [])}
+        if me["teamId"] in teams:
+            ours = teams[me["teamId"]]
+            theirs = next((o for t, o in teams.items() if t != me["teamId"]), {})
+            for k in OBJECTIVES:
+                for side, objs in (("us", ours), ("them", theirs)):
+                    if objs.get(k, {}).get("first"):
+                        firsts[k][side].add(k, win)
+            if "horde" in ours:
+                grubs.add(ours["horde"].get("kills", 0), win)
         for ally in parts:
             if ally["teamId"] == me["teamId"] and ally is not me:
                 names["with_ally"].add(ally["championName"], win)
@@ -218,6 +235,13 @@ def summarize(games: Iterable[dict], items: ItemKinds, runes: list[dict], spells
         "vs_jungler": names["vs_jungler"].rows(None, lambda k: {"champion": k}),
         "with_ally": names["with_ally"].rows(None, lambda k: {
             "champion": k, "role": _usual_role(ally_positions[k])}),
+        "objectives": [
+            {"key": k, "objective": label,
+             **{side: {"games": t.games.get(k, 0), "wins": t.wins.get(k, 0)}
+                for side, t in firsts[k].items()}}
+            for k, label in OBJECTIVES.items()
+            if any(t.games.get(k) for t in firsts[k].values())],
+        "grubs": sorted(grubs.rows(None, lambda k: {"grubs": k}), key=lambda r: r["grubs"]),
         "top_players": _top_players(by_player, mastery, items, rune_name, top_players,
                                     min_player_games) if mastery else [],
     }
@@ -302,7 +326,11 @@ def slim_game(g: dict) -> dict:
               and p["teamPosition"] == "JUNGLE")
     parts = [p for p in everyone if p["teamId"] == me["teamId"] or p["teamPosition"] == "JUNGLE"]
     events = _events(g["timeline"], me["participantId"])
-    return {**g, "match": {"info": {"participants": parts}},
+    info = {"participants": parts}
+    if "teams" in g["match"]["info"]:
+        info["teams"] = [{"teamId": t["teamId"], "objectives": t.get("objectives", {})}
+                         for t in g["match"]["info"]["teams"]]
+    return {**g, "match": {"info": info},
            "timeline": {"info": {"frames": [{"events": events}]}}}
 
 

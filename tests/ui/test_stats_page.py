@@ -28,6 +28,9 @@ STATS = {
     "first_three_skills": [{"order": "WQE", **ROW}],
     "vs_jungler": [{"champion": "MasterYi", "games": 40, "wins": 30},
                    {"champion": "MonkeyKing", "games": 3, "wins": 1}],
+    "objectives": [{"key": "dragon", "objective": "First dragon",
+                    "us": {"games": 60, "wins": 42}, "them": {"games": 35, "wins": 12}}],
+    "grubs": [{"grubs": 0, "games": 30, "wins": 12}, {"grubs": 3, "games": 25, "wins": 19}],
     "with_ally": [{"champion": "Leona", "role": "support", "games": 30, "wins": 21},
                   {"champion": "Ahri", "role": "mid", "games": 4, "wins": 1}],
 }
@@ -397,3 +400,17 @@ def test_plan_shows_high_elo_record_with_allies():
     plan = app().post("/plan", data=LINEUP).text
     assert "High-elo Elise with Leona: won 21 of 30 games" in plan
     assert "No high-elo games with Jinx yet" in plan
+
+
+def test_stats_page_shows_win_rate_by_objectives():
+    text = app().get("/stats").text
+    sec = text[text.index('id="objectives"'):]
+    assert "First dragon" in sec[:2000]
+    assert "70%" in sec[:2000] and "34%" in sec[:2000]  # 42/60 and 12/35
+    grubs = text[text.index('id="grubs"'):]
+    assert "76%" in grubs[:2000]  # 19/25 with all 3 grubs
+
+
+def test_stats_page_without_objectives_has_no_section():
+    stats = {k: v for k, v in STATS.items() if k not in ("objectives", "grubs")}
+    assert 'id="objectives"' not in app(stats).get("/stats").text

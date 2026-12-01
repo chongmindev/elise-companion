@@ -311,3 +311,38 @@ def test_summarize_counts_allies_with_their_usual_position():
     assert s["with_ally"] == [
         {"champion": "Sett", "role": "top", "games": 3, "wins": 2},
         {"champion": "Leona", "role": "support", "games": 2, "wins": 1}]
+
+
+def objectives(first=(), grubs=0):
+    names = ("champion", "tower", "horde", "dragon", "riftHerald", "baron", "inhibitor")
+    return {k: {"first": k in first, "kills": grubs if k == "horde" else int(k in first)}
+            for k in names}
+
+
+def with_teams(g, ours, theirs):
+    g["match"]["info"]["teams"] = [{"teamId": 100, "objectives": ours},
+                                   {"teamId": 200, "objectives": theirs}]
+    return g
+
+
+def test_summarize_win_rate_by_who_took_each_objective_first():
+    s = summary([
+        with_teams(game(True), objectives({"dragon", "horde"}, grubs=3), objectives(grubs=0)),
+        with_teams(game(False), objectives({"horde"}, grubs=2), objectives({"dragon"}, grubs=1)),
+        with_teams(game(True), objectives(grubs=1), objectives({"horde"}, grubs=2)),
+        game(True)])  # no team data: left out
+    rows = {r["key"]: r for r in s["objectives"]}
+    assert rows["dragon"] == {"key": "dragon", "objective": "First dragon",
+                              "us": {"games": 1, "wins": 1}, "them": {"games": 1, "wins": 0}}
+    assert rows["horde"]["us"] == {"games": 2, "wins": 1}
+    assert rows["horde"]["them"] == {"games": 1, "wins": 1}
+    assert "baron" not in rows  # nobody took one
+    assert [r["key"] for r in s["objectives"]][:2] == ["horde", "dragon"]
+    assert s["grubs"] == [{"grubs": 1, "games": 1, "wins": 1}, {"grubs": 2, "games": 1, "wins": 0},
+                          {"grubs": 3, "games": 1, "wins": 1}]
+
+
+def test_slim_game_keeps_team_objectives():
+    from elise.ingest.stats import slim_game
+    g = with_teams(game(True), objectives({"dragon"}), objectives())
+    assert slim_game(g)["match"]["info"]["teams"] == g["match"]["info"]["teams"]

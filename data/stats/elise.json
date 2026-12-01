@@ -2455,6 +2455,114 @@
       "wins": 0
     }
   ],
+  "objectives": [
+    {
+      "key": "champion",
+      "objective": "First blood",
+      "us": {
+        "games": 6499,
+        "wins": 4009
+      },
+      "them": {
+        "games": 5156,
+        "wins": 2397
+      }
+    },
+    {
+      "key": "tower",
+      "objective": "First tower",
+      "us": {
+        "games": 6578,
+        "wins": 4817
+      },
+      "them": {
+        "games": 4889,
+        "wins": 1479
+      }
+    },
+    {
+      "key": "horde",
+      "objective": "First grub",
+      "us": {
+        "games": 5877,
+        "wins": 3616
+      },
+      "them": {
+        "games": 5650,
+        "wins": 2718
+      }
+    },
+    {
+      "key": "dragon",
+      "objective": "First dragon",
+      "us": {
+        "games": 6017,
+        "wins": 4073
+      },
+      "them": {
+        "games": 5490,
+        "wins": 2248
+      }
+    },
+    {
+      "key": "riftHerald",
+      "objective": "Rift Herald",
+      "us": {
+        "games": 5336,
+        "wins": 3790
+      },
+      "them": {
+        "games": 4490,
+        "wins": 1597
+      }
+    },
+    {
+      "key": "baron",
+      "objective": "First Baron",
+      "us": {
+        "games": 4634,
+        "wins": 3849
+      },
+      "them": {
+        "games": 3734,
+        "wins": 744
+      }
+    },
+    {
+      "key": "inhibitor",
+      "objective": "First inhibitor",
+      "us": {
+        "games": 4839,
+        "wins": 4435
+      },
+      "them": {
+        "games": 3779,
+        "wins": 350
+      }
+    }
+  ],
+  "grubs": [
+    {
+      "grubs": 0,
+      "games": 4704,
+      "wins": 2173
+    },
+    {
+      "grubs": 1,
+      "games": 1144,
+      "wins": 574
+    },
+    {
+      "grubs": 2,
+      "games": 1215,
+      "wins": 694
+    },
+    {
+      "grubs": 3,
+      "games": 4721,
+      "wins": 3037
+    }
+  ],
   "top_players": [
     {
       "rank": 1,
@@ -5048,6 +5156,114 @@
           "role": "mid",
           "games": 1,
           "wins": 1
+        }
+      ],
+      "objectives": [
+        {
+          "key": "champion",
+          "objective": "First blood",
+          "us": {
+            "games": 1937,
+            "wins": 1195
+          },
+          "them": {
+            "games": 1543,
+            "wins": 732
+          }
+        },
+        {
+          "key": "tower",
+          "objective": "First tower",
+          "us": {
+            "games": 2001,
+            "wins": 1475
+          },
+          "them": {
+            "games": 1423,
+            "wins": 424
+          }
+        },
+        {
+          "key": "horde",
+          "objective": "First grub",
+          "us": {
+            "games": 1829,
+            "wins": 1130
+          },
+          "them": {
+            "games": 1614,
+            "wins": 781
+          }
+        },
+        {
+          "key": "dragon",
+          "objective": "First dragon",
+          "us": {
+            "games": 1892,
+            "wins": 1283
+          },
+          "them": {
+            "games": 1548,
+            "wins": 624
+          }
+        },
+        {
+          "key": "riftHerald",
+          "objective": "Rift Herald",
+          "us": {
+            "games": 1606,
+            "wins": 1132
+          },
+          "them": {
+            "games": 1298,
+            "wins": 480
+          }
+        },
+        {
+          "key": "baron",
+          "objective": "First Baron",
+          "us": {
+            "games": 1368,
+            "wins": 1155
+          },
+          "them": {
+            "games": 1068,
+            "wins": 204
+          }
+        },
+        {
+          "key": "inhibitor",
+          "objective": "First inhibitor",
+          "us": {
+            "games": 1400,
+            "wins": 1288
+          },
+          "them": {
+            "games": 1026,
+            "wins": 87
+          }
+        }
+      ],
+      "grubs": [
+        {
+          "grubs": 0,
+          "games": 1338,
+          "wins": 621
+        },
+        {
+          "grubs": 1,
+          "games": 344,
+          "wins": 174
+        },
+        {
+          "grubs": 2,
+          "games": 346,
+          "wins": 193
+        },
+        {
+          "grubs": 3,
+          "games": 1486,
+          "wins": 958
         }
       ],
       "top_players": [
@@ -7705,6 +7921,114 @@
           "wins": 1
         }
       ],
+      "objectives": [
+        {
+          "key": "champion",
+          "objective": "First blood",
+          "us": {
+            "games": 2604,
+            "wins": 1623
+          },
+          "them": {
+            "games": 2021,
+            "wins": 922
+          }
+        },
+        {
+          "key": "tower",
+          "objective": "First tower",
+          "us": {
+            "games": 2603,
+            "wins": 1889
+          },
+          "them": {
+            "games": 1947,
+            "wins": 606
+          }
+        },
+        {
+          "key": "horde",
+          "objective": "First grub",
+          "us": {
+            "games": 2286,
+            "wins": 1397
+          },
+          "them": {
+            "games": 2284,
+            "wins": 1111
+          }
+        },
+        {
+          "key": "dragon",
+          "objective": "First dragon",
+          "us": {
+            "games": 2315,
+            "wins": 1567
+          },
+          "them": {
+            "games": 2249,
+            "wins": 939
+          }
+        },
+        {
+          "key": "riftHerald",
+          "objective": "Rift Herald",
+          "us": {
+            "games": 2136,
+            "wins": 1503
+          },
+          "them": {
+            "games": 1772,
+            "wins": 625
+          }
+        },
+        {
+          "key": "baron",
+          "objective": "First Baron",
+          "us": {
+            "games": 1837,
+            "wins": 1503
+          },
+          "them": {
+            "games": 1515,
+            "wins": 314
+          }
+        },
+        {
+          "key": "inhibitor",
+          "objective": "First inhibitor",
+          "us": {
+            "games": 1926,
+            "wins": 1763
+          },
+          "them": {
+            "games": 1560,
+            "wins": 148
+          }
+        }
+      ],
+      "grubs": [
+        {
+          "grubs": 0,
+          "games": 1884,
+          "wins": 870
+        },
+        {
+          "grubs": 1,
+          "games": 467,
+          "wins": 244
+        },
+        {
+          "grubs": 2,
+          "games": 506,
+          "wins": 286
+        },
+        {
+          "grubs": 3,
+          "games": 1818,
+          "wins": 1167
+        }
+      ],
       "top_players": [
         {
           "rank": 5,
@@ -10347,6 +10671,114 @@
           "role": "mid",
           "games": 1,
           "wins": 0
+        }
+      ],
+      "objectives": [
+        {
+          "key": "champion",
+          "objective": "First blood",
+          "us": {
+            "games": 1958,
+            "wins": 1191
+          },
+          "them": {
+            "games": 1592,
+            "wins": 743
+          }
+        },
+        {
+          "key": "tower",
+          "objective": "First tower",
+          "us": {
+            "games": 1974,
+            "wins": 1453
+          },
+          "them": {
+            "games": 1519,
+            "wins": 449
+          }
+        },
+        {
+          "key": "horde",
+          "objective": "First grub",
+          "us": {
+            "games": 1762,
+            "wins": 1089
+          },
+          "them": {
+            "games": 1752,
+            "wins": 826
+          }
+        },
+        {
+          "key": "dragon",
+          "objective": "First dragon",
+          "us": {
+            "games": 1810,
+            "wins": 1223
+          },
+          "them": {
+            "games": 1693,
+            "wins": 685
+          }
+        },
+        {
+          "key": "riftHerald",
+          "objective": "Rift Herald",
+          "us": {
+            "games": 1594,
+            "wins": 1155
+          },
+          "them": {
+            "games": 1420,
+            "wins": 492
+          }
+        },
+        {
+          "key": "baron",
+          "objective": "First Baron",
+          "us": {
+            "games": 1429,
+            "wins": 1191
+          },
+          "them": {
+            "games": 1151,
+            "wins": 226
+          }
+        },
+        {
+          "key": "inhibitor",
+          "objective": "First inhibitor",
+          "us": {
+            "games": 1513,
+            "wins": 1384
+          },
+          "them": {
+            "games": 1193,
+            "wins": 115
+          }
+        }
+      ],
+      "grubs": [
+        {
+          "grubs": 0,
+          "games": 1482,
+          "wins": 682
+        },
+        {
+          "grubs": 1,
+          "games": 333,
+          "wins": 156
+        },
+        {
+          "grubs": 2,
+          "games": 363,
+          "wins": 215
+        },
+        {
+          "grubs": 3,
+          "games": 1417,
+          "wins": 912
         }
       ],
       "top_players": [
@@ -13039,6 +13471,114 @@
           "role": "top",
           "games": 2,
           "wins": 1
+        }
+      ],
+      "objectives": [
+        {
+          "key": "champion",
+          "objective": "First blood",
+          "us": {
+            "games": 4541,
+            "wins": 2818
+          },
+          "them": {
+            "games": 3564,
+            "wins": 1654
+          }
+        },
+        {
+          "key": "tower",
+          "objective": "First tower",
+          "us": {
+            "games": 4604,
+            "wins": 3364
+          },
+          "them": {
+            "games": 3370,
+            "wins": 1030
+          }
+        },
+        {
+          "key": "horde",
+          "objective": "First grub",
+          "us": {
+            "games": 4115,
+            "wins": 2527
+          },
+          "them": {
+            "games": 3898,
+            "wins": 1892
+          }
+        },
+        {
+          "key": "dragon",
+          "objective": "First dragon",
+          "us": {
+            "games": 4207,
+            "wins": 2850
+          },
+          "them": {
+            "games": 3797,
+            "wins": 1563
+          }
+        },
+        {
+          "key": "riftHerald",
+          "objective": "Rift Herald",
+          "us": {
+            "games": 3742,
+            "wins": 2635
+          },
+          "them": {
+            "games": 3070,
+            "wins": 1105
+          }
+        },
+        {
+          "key": "baron",
+          "objective": "First Baron",
+          "us": {
+            "games": 3205,
+            "wins": 2658
+          },
+          "them": {
+            "games": 2583,
+            "wins": 518
+          }
+        },
+        {
+          "key": "inhibitor",
+          "objective": "First inhibitor",
+          "us": {
+            "games": 3326,
+            "wins": 3051
+          },
+          "them": {
+            "games": 2586,
+            "wins": 235
+          }
+        }
+      ],
+      "grubs": [
+        {
+          "grubs": 0,
+          "games": 3222,
+          "wins": 1491
+        },
+        {
+          "grubs": 1,
+          "games": 811,
+          "wins": 418
+        },
+        {
+          "grubs": 2,
+          "games": 852,
+          "wins": 479
+        },
+        {
+          "grubs": 3,
+          "games": 3304,
+          "wins": 2125
         }
       ],
       "top_players": [
@@ -15746,6 +16286,114 @@
           "role": "support",
           "games": 1,
           "wins": 0
+        }
+      ],
+      "objectives": [
+        {
+          "key": "champion",
+          "objective": "First blood",
+          "us": {
+            "games": 3895,
+            "wins": 2386
+          },
+          "them": {
+            "games": 3135,
+            "wins": 1475
+          }
+        },
+        {
+          "key": "tower",
+          "objective": "First tower",
+          "us": {
+            "games": 3975,
+            "wins": 2928
+          },
+          "them": {
+            "games": 2942,
+            "wins": 873
+          }
+        },
+        {
+          "key": "horde",
+          "objective": "First grub",
+          "us": {
+            "games": 3591,
+            "wins": 2219
+          },
+          "them": {
+            "games": 3366,
+            "wins": 1607
+          }
+        },
+        {
+          "key": "dragon",
+          "objective": "First dragon",
+          "us": {
+            "games": 3702,
+            "wins": 2506
+          },
+          "them": {
+            "games": 3241,
+            "wins": 1309
+          }
+        },
+        {
+          "key": "riftHerald",
+          "objective": "Rift Herald",
+          "us": {
+            "games": 3200,
+            "wins": 2287
+          },
+          "them": {
+            "games": 2718,
+            "wins": 972
+          }
+        },
+        {
+          "key": "baron",
+          "objective": "First Baron",
+          "us": {
+            "games": 2797,
+            "wins": 2346
+          },
+          "them": {
+            "games": 2219,
+            "wins": 430
+          }
+        },
+        {
+          "key": "inhibitor",
+          "objective": "First inhibitor",
+          "us": {
+            "games": 2913,
+            "wins": 2672
+          },
+          "them": {
+            "games": 2219,
+            "wins": 202
+          }
+        }
+      ],
+      "grubs": [
+        {
+          "grubs": 0,
+          "games": 2820,
+          "wins": 1303
+        },
+        {
+          "grubs": 1,
+          "games": 677,
+          "wins": 330
+        },
+        {
+          "grubs": 2,
+          "games": 709,
+          "wins": 408
+        },
+        {
+          "grubs": 3,
+          "games": 2903,
+          "wins": 1870
         }
       ],
       "top_players": [
@@ -18486,6 +19134,114 @@
           "wins": 0
         }
       ],
+      "objectives": [
+        {
+          "key": "champion",
+          "objective": "First blood",
+          "us": {
+            "games": 4562,
+            "wins": 2814
+          },
+          "them": {
+            "games": 3613,
+            "wins": 1665
+          }
+        },
+        {
+          "key": "tower",
+          "objective": "First tower",
+          "us": {
+            "games": 4577,
+            "wins": 3342
+          },
+          "them": {
+            "games": 3466,
+            "wins": 1055
+          }
+        },
+        {
+          "key": "horde",
+          "objective": "First grub",
+          "us": {
+            "games": 4048,
+            "wins": 2486
+          },
+          "them": {
+            "games": 4036,
+            "wins": 1937
+          }
+        },
+        {
+          "key": "dragon",
+          "objective": "First dragon",
+          "us": {
+            "games": 4125,
+            "wins": 2790
+          },
+          "them": {
+            "games": 3942,
+            "wins": 1624
+          }
+        },
+        {
+          "key": "riftHerald",
+          "objective": "Rift Herald",
+          "us": {
+            "games": 3730,
+            "wins": 2658
+          },
+          "them": {
+            "games": 3192,
+            "wins": 1117
+          }
+        },
+        {
+          "key": "baron",
+          "objective": "First Baron",
+          "us": {
+            "games": 3266,
+            "wins": 2694
+          },
+          "them": {
+            "games": 2666,
+            "wins": 540
+          }
+        },
+        {
+          "key": "inhibitor",
+          "objective": "First inhibitor",
+          "us": {
+            "games": 3439,
+            "wins": 3147
+          },
+          "them": {
+            "games": 2753,
+            "wins": 263
+          }
+        }
+      ],
+      "grubs": [
+        {
+          "grubs": 0,
+          "games": 3366,
+          "wins": 1552
+        },
+        {
+          "grubs": 1,
+          "games": 800,
+          "wins": 400
+        },
+        {
+          "grubs": 2,
+          "games": 869,
+          "wins": 501
+        },
+        {
+          "grubs": 3,
+          "games": 3235,
+          "wins": 2079
+        }
+      ],
       "top_players": [
         {
           "rank": 1,
@@ -21199,6 +21955,114 @@
           "wins": 0
         }
       ],
+      "objectives": [
+        {
+          "key": "champion",
+          "objective": "First blood",
+          "us": {
+            "games": 3873,
+            "wins": 2414
+          },
+          "them": {
+            "games": 3045,
+            "wins": 1485
+          }
+        },
+        {
+          "key": "tower",
+          "objective": "First tower",
+          "us": {
+            "games": 3980,
+            "wins": 2942
+          },
+          "them": {
+            "games": 2829,
+            "wins": 892
+          }
+        },
+        {
+          "key": "horde",
+          "objective": "First grub",
+          "us": {
+            "games": 3536,
+            "wins": 2210
+          },
+          "them": {
+            "games": 3309,
+            "wins": 1647
+          }
+        },
+        {
+          "key": "dragon",
+          "objective": "First dragon",
+          "us": {
+            "games": 3657,
+            "wins": 2501
+          },
+          "them": {
+            "games": 3178,
+            "wins": 1352
+          }
+        },
+        {
+          "key": "riftHerald",
+          "objective": "Rift Herald",
+          "us": {
+            "games": 3222,
+            "wins": 2296
+          },
+          "them": {
+            "games": 2621,
+            "wins": 981
+          }
+        },
+        {
+          "key": "baron",
+          "objective": "First Baron",
+          "us": {
+            "games": 2813,
+            "wins": 2361
+          },
+          "them": {
+            "games": 2194,
+            "wins": 444
+          }
+        },
+        {
+          "key": "inhibitor",
+          "objective": "First inhibitor",
+          "us": {
+            "games": 2946,
+            "wins": 2702
+          },
+          "them": {
+            "games": 2178,
+            "wins": 215
+          }
+        }
+      ],
+      "grubs": [
+        {
+          "grubs": 0,
+          "games": 2740,
+          "wins": 1315
+        },
+        {
+          "grubs": 1,
+          "games": 673,
+          "wins": 341
+        },
+        {
+          "grubs": 2,
+          "games": 724,
+          "wins": 425
+        },
+        {
+          "grubs": 3,
+          "games": 2857,
+          "wins": 1864
+        }
+      ],
       "top_players": [
         {
           "rank": 1,
@@ -23744,6 +24608,114 @@
               "role": "top",
               "games": 1,
               "wins": 0
+            }
+          ],
+          "objectives": [
+            {
+              "key": "champion",
+              "objective": "First blood",
+              "us": {
+                "games": 1367,
+                "wins": 857
+              },
+              "them": {
+                "games": 1031,
+                "wins": 513
+              }
+            },
+            {
+              "key": "tower",
+              "objective": "First tower",
+              "us": {
+                "games": 1417,
+                "wins": 1062
+              },
+              "them": {
+                "games": 945,
+                "wins": 290
+              }
+            },
+            {
+              "key": "horde",
+              "objective": "First grub",
+              "us": {
+                "games": 1277,
+                "wins": 805
+              },
+              "them": {
+                "games": 1098,
+                "wins": 555
+              }
+            },
+            {
+              "key": "dragon",
+              "objective": "First dragon",
+              "us": {
+                "games": 1335,
+                "wins": 923
+              },
+              "them": {
+                "games": 1040,
+                "wins": 437
+              }
+            },
+            {
+              "key": "riftHerald",
+              "objective": "Rift Herald",
+              "us": {
+                "games": 1107,
+                "wins": 792
+              },
+              "them": {
+                "games": 897,
+                "wins": 352
+              }
+            },
+            {
+              "key": "baron",
+              "objective": "First Baron",
+              "us": {
+                "games": 967,
+                "wins": 822
+              },
+              "them": {
+                "games": 717,
+                "wins": 142
+              }
+            },
+            {
+              "key": "inhibitor",
+              "objective": "First inhibitor",
+              "us": {
+                "games": 988,
+                "wins": 912
+              },
+              "them": {
+                "games": 683,
+                "wins": 56
+              }
+            }
+          ],
+          "grubs": [
+            {
+              "grubs": 0,
+              "games": 912,
+              "wins": 446
+            },
+            {
+              "grubs": 1,
+              "games": 227,
+              "wins": 115
+            },
+            {
+              "grubs": 2,
+              "games": 249,
+              "wins": 144
+            },
+            {
+              "grubs": 3,
+              "games": 1036,
+              "wins": 682
             }
           ],
           "top_players": [
@@ -26312,6 +27284,114 @@
               "wins": 1
             }
           ],
+          "objectives": [
+            {
+              "key": "champion",
+              "objective": "First blood",
+              "us": {
+                "games": 1501,
+                "wins": 943
+              },
+              "them": {
+                "games": 1191,
+                "wins": 574
+              }
+            },
+            {
+              "key": "tower",
+              "objective": "First tower",
+              "us": {
+                "games": 1561,
+                "wins": 1143
+              },
+              "them": {
+                "games": 1088,
+                "wins": 343
+              }
+            },
+            {
+              "key": "horde",
+              "objective": "First grub",
+              "us": {
+                "games": 1357,
+                "wins": 849
+              },
+              "them": {
+                "games": 1301,
+                "wins": 644
+              }
+            },
+            {
+              "key": "dragon",
+              "objective": "First dragon",
+              "us": {
+                "games": 1369,
+                "wins": 928
+              },
+              "them": {
+                "games": 1286,
+                "wins": 565
+              }
+            },
+            {
+              "key": "riftHerald",
+              "objective": "Rift Herald",
+              "us": {
+                "games": 1278,
+                "wins": 902
+              },
+              "them": {
+                "games": 999,
+                "wins": 362
+              }
+            },
+            {
+              "key": "baron",
+              "objective": "First Baron",
+              "us": {
+                "games": 1106,
+                "wins": 912
+              },
+              "them": {
+                "games": 863,
+                "wins": 175
+              }
+            },
+            {
+              "key": "inhibitor",
+              "objective": "First inhibitor",
+              "us": {
+                "games": 1151,
+                "wins": 1055
+              },
+              "them": {
+                "games": 875,
+                "wins": 87
+              }
+            }
+          ],
+          "grubs": [
+            {
+              "grubs": 0,
+              "games": 1075,
+              "wins": 505
+            },
+            {
+              "grubs": 1,
+              "games": 273,
+              "wins": 145
+            },
+            {
+              "grubs": 2,
+              "games": 294,
+              "wins": 176
+            },
+            {
+              "grubs": 3,
+              "games": 1076,
+              "wins": 702
+            }
+          ],
           "top_players": [
             {
               "rank": 5,
@@ -28800,6 +29880,114 @@
               "role": "top",
               "games": 1,
               "wins": 0
+            }
+          ],
+          "objectives": [
+            {
+              "key": "champion",
+              "objective": "First blood",
+              "us": {
+                "games": 1005,
+                "wins": 614
+              },
+              "them": {
+                "games": 823,
+                "wins": 398
+              }
+            },
+            {
+              "key": "tower",
+              "objective": "First tower",
+              "us": {
+                "games": 1002,
+                "wins": 737
+              },
+              "them": {
+                "games": 796,
+                "wins": 259
+              }
+            },
+            {
+              "key": "horde",
+              "objective": "First grub",
+              "us": {
+                "games": 902,
+                "wins": 556
+              },
+              "them": {
+                "games": 910,
+                "wins": 448
+              }
+            },
+            {
+              "key": "dragon",
+              "objective": "First dragon",
+              "us": {
+                "games": 953,
+                "wins": 650
+              },
+              "them": {
+                "games": 852,
+                "wins": 350
+              }
+            },
+            {
+              "key": "riftHerald",
+              "objective": "Rift Herald",
+              "us": {
+                "games": 837,
+                "wins": 602
+              },
+              "them": {
+                "games": 725,
+                "wins": 267
+              }
+            },
+            {
+              "key": "baron",
+              "objective": "First Baron",
+              "us": {
+                "games": 740,
+                "wins": 627
+              },
+              "them": {
+                "games": 614,
+                "wins": 127
+              }
+            },
+            {
+              "key": "inhibitor",
+              "objective": "First inhibitor",
+              "us": {
+                "games": 807,
+                "wins": 735
+              },
+              "them": {
+                "games": 620,
+                "wins": 72
+              }
+            }
+          ],
+          "grubs": [
+            {
+              "grubs": 0,
+              "games": 753,
+              "wins": 364
+            },
+            {
+              "grubs": 1,
+              "games": 173,
+              "wins": 81
+            },
+            {
+              "grubs": 2,
+              "games": 181,
+              "wins": 105
+            },
+            {
+              "grubs": 3,
+              "games": 745,
+              "wins": 480
             }
           ],
           "top_players": [
@@ -31465,6 +32653,114 @@
               "wins": 1
             }
           ],
+          "objectives": [
+            {
+              "key": "champion",
+              "objective": "First blood",
+              "us": {
+                "games": 2868,
+                "wins": 1800
+              },
+              "them": {
+                "games": 2222,
+                "wins": 1087
+              }
+            },
+            {
+              "key": "tower",
+              "objective": "First tower",
+              "us": {
+                "games": 2978,
+                "wins": 2205
+              },
+              "them": {
+                "games": 2033,
+                "wins": 633
+              }
+            },
+            {
+              "key": "horde",
+              "objective": "First grub",
+              "us": {
+                "games": 2634,
+                "wins": 1654
+              },
+              "them": {
+                "games": 2399,
+                "wins": 1199
+              }
+            },
+            {
+              "key": "dragon",
+              "objective": "First dragon",
+              "us": {
+                "games": 2704,
+                "wins": 1851
+              },
+              "them": {
+                "games": 2326,
+                "wins": 1002
+              }
+            },
+            {
+              "key": "riftHerald",
+              "objective": "Rift Herald",
+              "us": {
+                "games": 2385,
+                "wins": 1694
+              },
+              "them": {
+                "games": 1896,
+                "wins": 714
+              }
+            },
+            {
+              "key": "baron",
+              "objective": "First Baron",
+              "us": {
+                "games": 2073,
+                "wins": 1734
+              },
+              "them": {
+                "games": 1580,
+                "wins": 317
+              }
+            },
+            {
+              "key": "inhibitor",
+              "objective": "First inhibitor",
+              "us": {
+                "games": 2139,
+                "wins": 1967
+              },
+              "them": {
+                "games": 1558,
+                "wins": 143
+              }
+            }
+          ],
+          "grubs": [
+            {
+              "grubs": 0,
+              "games": 1987,
+              "wins": 951
+            },
+            {
+              "grubs": 1,
+              "games": 500,
+              "wins": 260
+            },
+            {
+              "grubs": 2,
+              "games": 543,
+              "wins": 320
+            },
+            {
+              "grubs": 3,
+              "games": 2112,
+              "wins": 1384
+            }
+          ],
           "top_players": [
             {
               "rank": 3,
@@ -34088,6 +35384,114 @@
               "role": "support",
               "games": 1,
               "wins": 0
+            }
+          ],
+          "objectives": [
+            {
+              "key": "champion",
+              "objective": "First blood",
+              "us": {
+                "games": 2372,
+                "wins": 1471
+              },
+              "them": {
+                "games": 1854,
+                "wins": 911
+              }
+            },
+            {
+              "key": "tower",
+              "objective": "First tower",
+              "us": {
+                "games": 2419,
+                "wins": 1799
+              },
+              "them": {
+                "games": 1741,
+                "wins": 549
+              }
+            },
+            {
+              "key": "horde",
+              "objective": "First grub",
+              "us": {
+                "games": 2179,
+                "wins": 1361
+              },
+              "them": {
+                "games": 2008,
+                "wins": 1003
+              }
+            },
+            {
+              "key": "dragon",
+              "objective": "First dragon",
+              "us": {
+                "games": 2288,
+                "wins": 1573
+              },
+              "them": {
+                "games": 1892,
+                "wins": 787
+              }
+            },
+            {
+              "key": "riftHerald",
+              "objective": "Rift Herald",
+              "us": {
+                "games": 1944,
+                "wins": 1394
+              },
+              "them": {
+                "games": 1622,
+                "wins": 619
+              }
+            },
+            {
+              "key": "baron",
+              "objective": "First Baron",
+              "us": {
+                "games": 1707,
+                "wins": 1449
+              },
+              "them": {
+                "games": 1331,
+                "wins": 269
+              }
+            },
+            {
+              "key": "inhibitor",
+              "objective": "First inhibitor",
+              "us": {
+                "games": 1795,
+                "wins": 1647
+              },
+              "them": {
+                "games": 1303,
+                "wins": 128
+              }
+            }
+          ],
+          "grubs": [
+            {
+              "grubs": 0,
+              "games": 1665,
+              "wins": 810
+            },
+            {
+              "grubs": 1,
+              "games": 400,
+              "wins": 196
+            },
+            {
+              "grubs": 2,
+              "games": 430,
+              "wins": 249
+            },
+            {
+              "grubs": 3,
+              "games": 1781,
+              "wins": 1162
             }
           ],
           "top_players": [
@@ -36753,6 +38157,114 @@
               "role": "support",
               "games": 1,
               "wins": 0
+            }
+          ],
+          "objectives": [
+            {
+              "key": "champion",
+              "objective": "First blood",
+              "us": {
+                "games": 2506,
+                "wins": 1557
+              },
+              "them": {
+                "games": 2014,
+                "wins": 972
+              }
+            },
+            {
+              "key": "tower",
+              "objective": "First tower",
+              "us": {
+                "games": 2563,
+                "wins": 1880
+              },
+              "them": {
+                "games": 1884,
+                "wins": 602
+              }
+            },
+            {
+              "key": "horde",
+              "objective": "First grub",
+              "us": {
+                "games": 2259,
+                "wins": 1405
+              },
+              "them": {
+                "games": 2211,
+                "wins": 1092
+              }
+            },
+            {
+              "key": "dragon",
+              "objective": "First dragon",
+              "us": {
+                "games": 2322,
+                "wins": 1578
+              },
+              "them": {
+                "games": 2138,
+                "wins": 915
+              }
+            },
+            {
+              "key": "riftHerald",
+              "objective": "Rift Herald",
+              "us": {
+                "games": 2115,
+                "wins": 1504
+              },
+              "them": {
+                "games": 1724,
+                "wins": 629
+              }
+            },
+            {
+              "key": "baron",
+              "objective": "First Baron",
+              "us": {
+                "games": 1846,
+                "wins": 1539
+              },
+              "them": {
+                "games": 1477,
+                "wins": 302
+              }
+            },
+            {
+              "key": "inhibitor",
+              "objective": "First inhibitor",
+              "us": {
+                "games": 1958,
+                "wins": 1790
+              },
+              "them": {
+                "games": 1495,
+                "wins": 159
+              }
+            }
+          ],
+          "grubs": [
+            {
+              "grubs": 0,
+              "games": 1828,
+              "wins": 869
+            },
+            {
+              "grubs": 1,
+              "games": 446,
+              "wins": 226
+            },
+            {
+              "grubs": 2,
+              "games": 475,
+              "wins": 281
+            },
+            {
+              "grubs": 3,
+              "games": 1821,
+              "wins": 1182
             }
           ],
           "top_players": [
@@ -39425,6 +40937,114 @@
           "wins": 0
         }
       ],
+      "objectives": [
+        {
+          "key": "champion",
+          "objective": "First blood",
+          "us": {
+            "games": 2426,
+            "wins": 1486
+          },
+          "them": {
+            "games": 1875,
+            "wins": 888
+          }
+        },
+        {
+          "key": "tower",
+          "objective": "First tower",
+          "us": {
+            "games": 2486,
+            "wins": 1811
+          },
+          "them": {
+            "games": 1742,
+            "wins": 521
+          }
+        },
+        {
+          "key": "horde",
+          "objective": "First grub",
+          "us": {
+            "games": 2225,
+            "wins": 1364
+          },
+          "them": {
+            "games": 2029,
+            "wins": 984
+          }
+        },
+        {
+          "key": "dragon",
+          "objective": "First dragon",
+          "us": {
+            "games": 2211,
+            "wins": 1494
+          },
+          "them": {
+            "games": 2037,
+            "wins": 851
+          }
+        },
+        {
+          "key": "riftHerald",
+          "objective": "Rift Herald",
+          "us": {
+            "games": 2026,
+            "wins": 1429
+          },
+          "them": {
+            "games": 1639,
+            "wins": 596
+          }
+        },
+        {
+          "key": "baron",
+          "objective": "First Baron",
+          "us": {
+            "games": 1704,
+            "wins": 1429
+          },
+          "them": {
+            "games": 1403,
+            "wins": 278
+          }
+        },
+        {
+          "key": "inhibitor",
+          "objective": "First inhibitor",
+          "us": {
+            "games": 1801,
+            "wins": 1644
+          },
+          "them": {
+            "games": 1372,
+            "wins": 125
+          }
+        }
+      ],
+      "grubs": [
+        {
+          "grubs": 0,
+          "games": 1680,
+          "wins": 788
+        },
+        {
+          "grubs": 1,
+          "games": 416,
+          "wins": 201
+        },
+        {
+          "grubs": 2,
+          "games": 456,
+          "wins": 254
+        },
+        {
+          "grubs": 3,
+          "games": 1799,
+          "wins": 1161
+        }
+      ],
       "top_players": [
         {
           "rank": 1,
@@ -41892,6 +43512,114 @@
               "role": "bot",
               "games": 1,
               "wins": 0
+            }
+          ],
+          "objectives": [
+            {
+              "key": "champion",
+              "objective": "First blood",
+              "us": {
+                "games": 840,
+                "wins": 506
+              },
+              "them": {
+                "games": 643,
+                "wins": 304
+              }
+            },
+            {
+              "key": "tower",
+              "objective": "First tower",
+              "us": {
+                "games": 864,
+                "wins": 639
+              },
+              "them": {
+                "games": 590,
+                "wins": 159
+              }
+            },
+            {
+              "key": "horde",
+              "objective": "First grub",
+              "us": {
+                "games": 773,
+                "wins": 471
+              },
+              "them": {
+                "games": 692,
+                "wins": 333
+              }
+            },
+            {
+              "key": "dragon",
+              "objective": "First dragon",
+              "us": {
+                "games": 777,
+                "wins": 528
+              },
+              "them": {
+                "games": 689,
+                "wins": 277
+              }
+            },
+            {
+              "key": "riftHerald",
+              "objective": "Rift Herald",
+              "us": {
+                "games": 685,
+                "wins": 490
+              },
+              "them": {
+                "games": 556,
+                "wins": 200
+              }
+            },
+            {
+              "key": "baron",
+              "objective": "First Baron",
+              "us": {
+                "games": 576,
+                "wins": 492
+              },
+              "them": {
+                "games": 447,
+                "wins": 83
+              }
+            },
+            {
+              "key": "inhibitor",
+              "objective": "First inhibitor",
+              "us": {
+                "games": 593,
+                "wins": 547
+              },
+              "them": {
+                "games": 422,
+                "wins": 25
+              }
+            }
+          ],
+          "grubs": [
+            {
+              "grubs": 0,
+              "games": 580,
+              "wins": 271
+            },
+            {
+              "grubs": 1,
+              "games": 130,
+              "wins": 57
+            },
+            {
+              "grubs": 2,
+              "games": 167,
+              "wins": 92
+            },
+            {
+              "grubs": 3,
+              "games": 624,
+              "wins": 402
             }
           ],
           "top_players": [
@@ -44413,6 +46141,114 @@
               "wins": 1
             }
           ],
+          "objectives": [
+            {
+              "key": "champion",
+              "objective": "First blood",
+              "us": {
+                "games": 963,
+                "wins": 597
+              },
+              "them": {
+                "games": 761,
+                "wins": 364
+              }
+            },
+            {
+              "key": "tower",
+              "objective": "First tower",
+              "us": {
+                "games": 1008,
+                "wins": 728
+              },
+              "them": {
+                "games": 692,
+                "wins": 215
+              }
+            },
+            {
+              "key": "horde",
+              "objective": "First grub",
+              "us": {
+                "games": 899,
+                "wins": 554
+              },
+              "them": {
+                "games": 806,
+                "wins": 393
+              }
+            },
+            {
+              "key": "dragon",
+              "objective": "First dragon",
+              "us": {
+                "games": 883,
+                "wins": 591
+              },
+              "them": {
+                "games": 819,
+                "wins": 355
+              }
+            },
+            {
+              "key": "riftHerald",
+              "objective": "Rift Herald",
+              "us": {
+                "games": 839,
+                "wins": 579
+              },
+              "them": {
+                "games": 635,
+                "wins": 230
+              }
+            },
+            {
+              "key": "baron",
+              "objective": "First Baron",
+              "us": {
+                "games": 700,
+                "wins": 573
+              },
+              "them": {
+                "games": 570,
+                "wins": 110
+              }
+            },
+            {
+              "key": "inhibitor",
+              "objective": "First inhibitor",
+              "us": {
+                "games": 740,
+                "wins": 669
+              },
+              "them": {
+                "games": 572,
+                "wins": 57
+              }
+            }
+          ],
+          "grubs": [
+            {
+              "grubs": 0,
+              "games": 660,
+              "wins": 305
+            },
+            {
+              "grubs": 1,
+              "games": 183,
+              "wins": 98
+            },
+            {
+              "grubs": 2,
+              "games": 183,
+              "wins": 104
+            },
+            {
+              "grubs": 3,
+              "games": 715,
+              "wins": 461
+            }
+          ],
           "top_players": [
             {
               "rank": 5,
@@ -46808,6 +48644,114 @@
               "role": "support",
               "games": 1,
               "wins": 0
+            }
+          ],
+          "objectives": [
+            {
+              "key": "champion",
+              "objective": "First blood",
+              "us": {
+                "games": 623,
+                "wins": 383
+              },
+              "them": {
+                "games": 471,
+                "wins": 220
+              }
+            },
+            {
+              "key": "tower",
+              "objective": "First tower",
+              "us": {
+                "games": 614,
+                "wins": 444
+              },
+              "them": {
+                "games": 460,
+                "wins": 147
+              }
+            },
+            {
+              "key": "horde",
+              "objective": "First grub",
+              "us": {
+                "games": 553,
+                "wins": 339
+              },
+              "them": {
+                "games": 531,
+                "wins": 258
+              }
+            },
+            {
+              "key": "dragon",
+              "objective": "First dragon",
+              "us": {
+                "games": 551,
+                "wins": 375
+              },
+              "them": {
+                "games": 529,
+                "wins": 219
+              }
+            },
+            {
+              "key": "riftHerald",
+              "objective": "Rift Herald",
+              "us": {
+                "games": 502,
+                "wins": 360
+              },
+              "them": {
+                "games": 448,
+                "wins": 166
+              }
+            },
+            {
+              "key": "baron",
+              "objective": "First Baron",
+              "us": {
+                "games": 428,
+                "wins": 364
+              },
+              "them": {
+                "games": 386,
+                "wins": 85
+              }
+            },
+            {
+              "key": "inhibitor",
+              "objective": "First inhibitor",
+              "us": {
+                "games": 468,
+                "wins": 428
+              },
+              "them": {
+                "games": 378,
+                "wins": 43
+              }
+            }
+          ],
+          "grubs": [
+            {
+              "grubs": 0,
+              "games": 440,
+              "wins": 212
+            },
+            {
+              "grubs": 1,
+              "games": 103,
+              "wins": 46
+            },
+            {
+              "grubs": 2,
+              "games": 106,
+              "wins": 58
+            },
+            {
+              "grubs": 3,
+              "games": 460,
+              "wins": 298
             }
           ],
           "top_players": [
@@ -49415,6 +51359,114 @@
               "wins": 0
             }
           ],
+          "objectives": [
+            {
+              "key": "champion",
+              "objective": "First blood",
+              "us": {
+                "games": 1803,
+                "wins": 1103
+              },
+              "them": {
+                "games": 1404,
+                "wins": 668
+              }
+            },
+            {
+              "key": "tower",
+              "objective": "First tower",
+              "us": {
+                "games": 1872,
+                "wins": 1367
+              },
+              "them": {
+                "games": 1282,
+                "wins": 374
+              }
+            },
+            {
+              "key": "horde",
+              "objective": "First grub",
+              "us": {
+                "games": 1672,
+                "wins": 1025
+              },
+              "them": {
+                "games": 1498,
+                "wins": 726
+              }
+            },
+            {
+              "key": "dragon",
+              "objective": "First dragon",
+              "us": {
+                "games": 1660,
+                "wins": 1119
+              },
+              "them": {
+                "games": 1508,
+                "wins": 632
+              }
+            },
+            {
+              "key": "riftHerald",
+              "objective": "Rift Herald",
+              "us": {
+                "games": 1524,
+                "wins": 1069
+              },
+              "them": {
+                "games": 1191,
+                "wins": 430
+              }
+            },
+            {
+              "key": "baron",
+              "objective": "First Baron",
+              "us": {
+                "games": 1276,
+                "wins": 1065
+              },
+              "them": {
+                "games": 1017,
+                "wins": 193
+              }
+            },
+            {
+              "key": "inhibitor",
+              "objective": "First inhibitor",
+              "us": {
+                "games": 1333,
+                "wins": 1216
+              },
+              "them": {
+                "games": 994,
+                "wins": 82
+              }
+            }
+          ],
+          "grubs": [
+            {
+              "grubs": 0,
+              "games": 1240,
+              "wins": 576
+            },
+            {
+              "grubs": 1,
+              "games": 313,
+              "wins": 155
+            },
+            {
+              "grubs": 2,
+              "games": 350,
+              "wins": 196
+            },
+            {
+              "grubs": 3,
+              "games": 1339,
+              "wins": 863
+            }
+          ],
           "top_players": [
             {
               "rank": 3,
@@ -51976,6 +54028,114 @@
               "role": "support",
               "games": 1,
               "wins": 0
+            }
+          ],
+          "objectives": [
+            {
+              "key": "champion",
+              "objective": "First blood",
+              "us": {
+                "games": 1463,
+                "wins": 889
+              },
+              "them": {
+                "games": 1114,
+                "wins": 524
+              }
+            },
+            {
+              "key": "tower",
+              "objective": "First tower",
+              "us": {
+                "games": 1478,
+                "wins": 1083
+              },
+              "them": {
+                "games": 1050,
+                "wins": 306
+              }
+            },
+            {
+              "key": "horde",
+              "objective": "First grub",
+              "us": {
+                "games": 1326,
+                "wins": 810
+              },
+              "them": {
+                "games": 1223,
+                "wins": 591
+              }
+            },
+            {
+              "key": "dragon",
+              "objective": "First dragon",
+              "us": {
+                "games": 1328,
+                "wins": 903
+              },
+              "them": {
+                "games": 1218,
+                "wins": 496
+              }
+            },
+            {
+              "key": "riftHerald",
+              "objective": "Rift Herald",
+              "us": {
+                "games": 1187,
+                "wins": 850
+              },
+              "them": {
+                "games": 1004,
+                "wins": 366
+              }
+            },
+            {
+              "key": "baron",
+              "objective": "First Baron",
+              "us": {
+                "games": 1004,
+                "wins": 856
+              },
+              "them": {
+                "games": 833,
+                "wins": 168
+              }
+            },
+            {
+              "key": "inhibitor",
+              "objective": "First inhibitor",
+              "us": {
+                "games": 1061,
+                "wins": 975
+              },
+              "them": {
+                "games": 800,
+                "wins": 68
+              }
+            }
+          ],
+          "grubs": [
+            {
+              "grubs": 0,
+              "games": 1020,
+              "wins": 483
+            },
+            {
+              "grubs": 1,
+              "games": 233,
+              "wins": 103
+            },
+            {
+              "grubs": 2,
+              "games": 273,
+              "wins": 150
+            },
+            {
+              "grubs": 3,
+              "games": 1084,
+              "wins": 700
             }
           ],
           "top_players": [
@@ -54571,6 +56731,114 @@
               "wins": 0
             }
           ],
+          "objectives": [
+            {
+              "key": "champion",
+              "objective": "First blood",
+              "us": {
+                "games": 1586,
+                "wins": 980
+              },
+              "them": {
+                "games": 1232,
+                "wins": 584
+              }
+            },
+            {
+              "key": "tower",
+              "objective": "First tower",
+              "us": {
+                "games": 1622,
+                "wins": 1172
+              },
+              "them": {
+                "games": 1152,
+                "wins": 362
+              }
+            },
+            {
+              "key": "horde",
+              "objective": "First grub",
+              "us": {
+                "games": 1452,
+                "wins": 893
+              },
+              "them": {
+                "games": 1337,
+                "wins": 651
+              }
+            },
+            {
+              "key": "dragon",
+              "objective": "First dragon",
+              "us": {
+                "games": 1434,
+                "wins": 966
+              },
+              "them": {
+                "games": 1348,
+                "wins": 574
+              }
+            },
+            {
+              "key": "riftHerald",
+              "objective": "Rift Herald",
+              "us": {
+                "games": 1341,
+                "wins": 939
+              },
+              "them": {
+                "games": 1083,
+                "wins": 396
+              }
+            },
+            {
+              "key": "baron",
+              "objective": "First Baron",
+              "us": {
+                "games": 1128,
+                "wins": 937
+              },
+              "them": {
+                "games": 956,
+                "wins": 195
+              }
+            },
+            {
+              "key": "inhibitor",
+              "objective": "First inhibitor",
+              "us": {
+                "games": 1208,
+                "wins": 1097
+              },
+              "them": {
+                "games": 950,
+                "wins": 100
+              }
+            }
+          ],
+          "grubs": [
+            {
+              "grubs": 0,
+              "games": 1100,
+              "wins": 517
+            },
+            {
+              "grubs": 1,
+              "games": 286,
+              "wins": 144
+            },
+            {
+              "grubs": 2,
+              "games": 289,
+              "wins": 162
+            },
+            {
+              "grubs": 3,
+              "games": 1175,
+              "wins": 759
+            }
+          ],
           "top_players": [
             {
               "rank": 1,
@@ -57135,6 +59403,114 @@
           "wins": 0
         }
       ],
+      "objectives": [
+        {
+          "key": "champion",
+          "objective": "First blood",
+          "us": {
+            "games": 1573,
+            "wins": 951
+          },
+          "them": {
+            "games": 1236,
+            "wins": 589
+          }
+        },
+        {
+          "key": "tower",
+          "objective": "First tower",
+          "us": {
+            "games": 1581,
+            "wins": 1154
+          },
+          "them": {
+            "games": 1172,
+            "wins": 356
+          }
+        },
+        {
+          "key": "horde",
+          "objective": "First grub",
+          "us": {
+            "games": 1402,
+            "wins": 846
+          },
+          "them": {
+            "games": 1370,
+            "wins": 675
+          }
+        },
+        {
+          "key": "dragon",
+          "objective": "First dragon",
+          "us": {
+            "games": 1456,
+            "wins": 994
+          },
+          "them": {
+            "games": 1313,
+            "wins": 527
+          }
+        },
+        {
+          "key": "riftHerald",
+          "objective": "Rift Herald",
+          "us": {
+            "games": 1325,
+            "wins": 926
+          },
+          "them": {
+            "games": 1062,
+            "wins": 394
+          }
+        },
+        {
+          "key": "baron",
+          "objective": "First Baron",
+          "us": {
+            "games": 1085,
+            "wins": 904
+          },
+          "them": {
+            "games": 915,
+            "wins": 187
+          }
+        },
+        {
+          "key": "inhibitor",
+          "objective": "First inhibitor",
+          "us": {
+            "games": 1148,
+            "wins": 1046
+          },
+          "them": {
+            "games": 884,
+            "wins": 82
+          }
+        }
+      ],
+      "grubs": [
+        {
+          "grubs": 0,
+          "games": 1165,
+          "wins": 554
+        },
+        {
+          "grubs": 1,
+          "games": 264,
+          "wins": 128
+        },
+        {
+          "grubs": 2,
+          "games": 287,
+          "wins": 165
+        },
+        {
+          "grubs": 3,
+          "games": 1130,
+          "wins": 715
+        }
+      ],
       "top_players": [
         {
           "rank": 1,
@@ -59515,6 +61891,114 @@
               "role": "top",
               "games": 1,
               "wins": 0
+            }
+          ],
+          "objectives": [
+            {
+              "key": "champion",
+              "objective": "First blood",
+              "us": {
+                "games": 605,
+                "wins": 355
+              },
+              "them": {
+                "games": 473,
+                "wins": 226
+              }
+            },
+            {
+              "key": "tower",
+              "objective": "First tower",
+              "us": {
+                "games": 605,
+                "wins": 448
+              },
+              "them": {
+                "games": 449,
+                "wins": 124
+              }
+            },
+            {
+              "key": "horde",
+              "objective": "First grub",
+              "us": {
+                "games": 524,
+                "wins": 315
+              },
+              "them": {
+                "games": 539,
+                "wins": 262
+              }
+            },
+            {
+              "key": "dragon",
+              "objective": "First dragon",
+              "us": {
+                "games": 582,
+                "wins": 396
+              },
+              "them": {
+                "games": 482,
+                "wins": 182
+              }
+            },
+            {
+              "key": "riftHerald",
+              "objective": "Rift Herald",
+              "us": {
+                "games": 508,
+                "wins": 361
+              },
+              "them": {
+                "games": 395,
+                "wins": 137
+              }
+            },
+            {
+              "key": "baron",
+              "objective": "First Baron",
+              "us": {
+                "games": 406,
+                "wins": 343
+              },
+              "them": {
+                "games": 330,
+                "wins": 61
+              }
+            },
+            {
+              "key": "inhibitor",
+              "objective": "First inhibitor",
+              "us": {
+                "games": 421,
+                "wins": 387
+              },
+              "them": {
+                "games": 311,
+                "wins": 20
+              }
+            }
+          ],
+          "grubs": [
+            {
+              "grubs": 0,
+              "games": 461,
+              "wins": 213
+            },
+            {
+              "grubs": 1,
+              "games": 87,
+              "wins": 33
+            },
+            {
+              "grubs": 2,
+              "games": 127,
+              "wins": 77
+            },
+            {
+              "grubs": 3,
+              "games": 419,
+              "wins": 268
             }
           ],
           "top_players": [
@@ -61955,6 +64439,114 @@
               "wins": 0
             }
           ],
+          "objectives": [
+            {
+              "key": "champion",
+              "objective": "First blood",
+              "us": {
+                "games": 566,
+                "wins": 355
+              },
+              "them": {
+                "games": 458,
+                "wins": 223
+              }
+            },
+            {
+              "key": "tower",
+              "objective": "First tower",
+              "us": {
+                "games": 602,
+                "wins": 440
+              },
+              "them": {
+                "games": 403,
+                "wins": 125
+              }
+            },
+            {
+              "key": "horde",
+              "objective": "First grub",
+              "us": {
+                "games": 528,
+                "wins": 328
+              },
+              "them": {
+                "games": 482,
+                "wins": 241
+              }
+            },
+            {
+              "key": "dragon",
+              "objective": "First dragon",
+              "us": {
+                "games": 513,
+                "wins": 353
+              },
+              "them": {
+                "games": 495,
+                "wins": 215
+              }
+            },
+            {
+              "key": "riftHerald",
+              "objective": "Rift Herald",
+              "us": {
+                "games": 487,
+                "wins": 337
+              },
+              "them": {
+                "games": 376,
+                "wins": 145
+              }
+            },
+            {
+              "key": "baron",
+              "objective": "First Baron",
+              "us": {
+                "games": 408,
+                "wins": 333
+              },
+              "them": {
+                "games": 329,
+                "wins": 69
+              }
+            },
+            {
+              "key": "inhibitor",
+              "objective": "First inhibitor",
+              "us": {
+                "games": 436,
+                "wins": 393
+              },
+              "them": {
+                "games": 323,
+                "wins": 32
+              }
+            }
+          ],
+          "grubs": [
+            {
+              "grubs": 0,
+              "games": 403,
+              "wins": 192
+            },
+            {
+              "grubs": 1,
+              "games": 110,
+              "wins": 64
+            },
+            {
+              "grubs": 2,
+              "games": 100,
+              "wins": 55
+            },
+            {
+              "grubs": 3,
+              "games": 421,
+              "wins": 271
+            }
+          ],
           "top_players": [
             {
               "rank": 5,
@@ -64266,6 +66858,114 @@
               "role": "top",
               "games": 1,
               "wins": 1
+            }
+          ],
+          "objectives": [
+            {
+              "key": "champion",
+              "objective": "First blood",
+              "us": {
+                "games": 402,
+                "wins": 241
+              },
+              "them": {
+                "games": 305,
+                "wins": 140
+              }
+            },
+            {
+              "key": "tower",
+              "objective": "First tower",
+              "us": {
+                "games": 374,
+                "wins": 266
+              },
+              "them": {
+                "games": 320,
+                "wins": 107
+              }
+            },
+            {
+              "key": "horde",
+              "objective": "First grub",
+              "us": {
+                "games": 350,
+                "wins": 203
+              },
+              "them": {
+                "games": 349,
+                "wins": 172
+              }
+            },
+            {
+              "key": "dragon",
+              "objective": "First dragon",
+              "us": {
+                "games": 361,
+                "wins": 245
+              },
+              "them": {
+                "games": 336,
+                "wins": 130
+              }
+            },
+            {
+              "key": "riftHerald",
+              "objective": "Rift Herald",
+              "us": {
+                "games": 330,
+                "wins": 228
+              },
+              "them": {
+                "games": 291,
+                "wins": 112
+              }
+            },
+            {
+              "key": "baron",
+              "objective": "First Baron",
+              "us": {
+                "games": 271,
+                "wins": 228
+              },
+              "them": {
+                "games": 256,
+                "wins": 57
+              }
+            },
+            {
+              "key": "inhibitor",
+              "objective": "First inhibitor",
+              "us": {
+                "games": 291,
+                "wins": 266
+              },
+              "them": {
+                "games": 250,
+                "wins": 30
+              }
+            }
+          ],
+          "grubs": [
+            {
+              "grubs": 0,
+              "games": 301,
+              "wins": 149
+            },
+            {
+              "grubs": 1,
+              "games": 67,
+              "wins": 31
+            },
+            {
+              "grubs": 2,
+              "games": 60,
+              "wins": 33
+            },
+            {
+              "grubs": 3,
+              "games": 290,
+              "wins": 176
             }
           ],
           "top_players": [
@@ -66795,6 +69495,114 @@
               "wins": 0
             }
           ],
+          "objectives": [
+            {
+              "key": "champion",
+              "objective": "First blood",
+              "us": {
+                "games": 1171,
+                "wins": 710
+              },
+              "them": {
+                "games": 931,
+                "wins": 449
+              }
+            },
+            {
+              "key": "tower",
+              "objective": "First tower",
+              "us": {
+                "games": 1207,
+                "wins": 888
+              },
+              "them": {
+                "games": 852,
+                "wins": 249
+              }
+            },
+            {
+              "key": "horde",
+              "objective": "First grub",
+              "us": {
+                "games": 1052,
+                "wins": 643
+              },
+              "them": {
+                "games": 1021,
+                "wins": 503
+              }
+            },
+            {
+              "key": "dragon",
+              "objective": "First dragon",
+              "us": {
+                "games": 1095,
+                "wins": 749
+              },
+              "them": {
+                "games": 977,
+                "wins": 397
+              }
+            },
+            {
+              "key": "riftHerald",
+              "objective": "Rift Herald",
+              "us": {
+                "games": 995,
+                "wins": 698
+              },
+              "them": {
+                "games": 771,
+                "wins": 282
+              }
+            },
+            {
+              "key": "baron",
+              "objective": "First Baron",
+              "us": {
+                "games": 814,
+                "wins": 676
+              },
+              "them": {
+                "games": 659,
+                "wins": 130
+              }
+            },
+            {
+              "key": "inhibitor",
+              "objective": "First inhibitor",
+              "us": {
+                "games": 857,
+                "wins": 780
+              },
+              "them": {
+                "games": 634,
+                "wins": 52
+              }
+            }
+          ],
+          "grubs": [
+            {
+              "grubs": 0,
+              "games": 864,
+              "wins": 405
+            },
+            {
+              "grubs": 1,
+              "games": 197,
+              "wins": 97
+            },
+            {
+              "grubs": 2,
+              "games": 227,
+              "wins": 132
+            },
+            {
+              "grubs": 3,
+              "games": 840,
+              "wins": 539
+            }
+          ],
           "top_players": [
             {
               "rank": 3,
@@ -69256,6 +72064,114 @@
               "role": "top",
               "games": 1,
               "wins": 0
+            }
+          ],
+          "objectives": [
+            {
+              "key": "champion",
+              "objective": "First blood",
+              "us": {
+                "games": 1007,
+                "wins": 596
+              },
+              "them": {
+                "games": 778,
+                "wins": 366
+              }
+            },
+            {
+              "key": "tower",
+              "objective": "First tower",
+              "us": {
+                "games": 979,
+                "wins": 714
+              },
+              "them": {
+                "games": 769,
+                "wins": 231
+              }
+            },
+            {
+              "key": "horde",
+              "objective": "First grub",
+              "us": {
+                "games": 874,
+                "wins": 518
+              },
+              "them": {
+                "games": 888,
+                "wins": 434
+              }
+            },
+            {
+              "key": "dragon",
+              "objective": "First dragon",
+              "us": {
+                "games": 943,
+                "wins": 641
+              },
+              "them": {
+                "games": 818,
+                "wins": 312
+              }
+            },
+            {
+              "key": "riftHerald",
+              "objective": "Rift Herald",
+              "us": {
+                "games": 838,
+                "wins": 589
+              },
+              "them": {
+                "games": 686,
+                "wins": 249
+              }
+            },
+            {
+              "key": "baron",
+              "objective": "First Baron",
+              "us": {
+                "games": 677,
+                "wins": 571
+              },
+              "them": {
+                "games": 586,
+                "wins": 118
+              }
+            },
+            {
+              "key": "inhibitor",
+              "objective": "First inhibitor",
+              "us": {
+                "games": 712,
+                "wins": 653
+              },
+              "them": {
+                "games": 561,
+                "wins": 50
+              }
+            }
+          ],
+          "grubs": [
+            {
+              "grubs": 0,
+              "games": 762,
+              "wins": 362
+            },
+            {
+              "grubs": 1,
+              "games": 154,
+              "wins": 64
+            },
+            {
+              "grubs": 2,
+              "games": 187,
+              "wins": 110
+            },
+            {
+              "grubs": 3,
+              "games": 709,
+              "wins": 444
             }
           ],
           "top_players": [
@@ -71747,6 +74663,114 @@
               "wins": 1
             }
           ],
+          "objectives": [
+            {
+              "key": "champion",
+              "objective": "First blood",
+              "us": {
+                "games": 968,
+                "wins": 596
+              },
+              "them": {
+                "games": 763,
+                "wins": 363
+              }
+            },
+            {
+              "key": "tower",
+              "objective": "First tower",
+              "us": {
+                "games": 976,
+                "wins": 706
+              },
+              "them": {
+                "games": 723,
+                "wins": 232
+              }
+            },
+            {
+              "key": "horde",
+              "objective": "First grub",
+              "us": {
+                "games": 878,
+                "wins": 531
+              },
+              "them": {
+                "games": 831,
+                "wins": 413
+              }
+            },
+            {
+              "key": "dragon",
+              "objective": "First dragon",
+              "us": {
+                "games": 874,
+                "wins": 598
+              },
+              "them": {
+                "games": 831,
+                "wins": 345
+              }
+            },
+            {
+              "key": "riftHerald",
+              "objective": "Rift Herald",
+              "us": {
+                "games": 817,
+                "wins": 565
+              },
+              "them": {
+                "games": 667,
+                "wins": 257
+              }
+            },
+            {
+              "key": "baron",
+              "objective": "First Baron",
+              "us": {
+                "games": 679,
+                "wins": 561
+              },
+              "them": {
+                "games": 585,
+                "wins": 126
+              }
+            },
+            {
+              "key": "inhibitor",
+              "objective": "First inhibitor",
+              "us": {
+                "games": 727,
+                "wins": 659
+              },
+              "them": {
+                "games": 573,
+                "wins": 62
+              }
+            }
+          ],
+          "grubs": [
+            {
+              "grubs": 0,
+              "games": 704,
+              "wins": 341
+            },
+            {
+              "grubs": 1,
+              "games": 177,
+              "wins": 95
+            },
+            {
+              "grubs": 2,
+              "games": 160,
+              "wins": 88
+            },
+            {
+              "grubs": 3,
+              "games": 711,
+              "wins": 447
+            }
+          ],
           "top_players": [
             {
               "rank": 1,
@@ -74222,6 +77246,114 @@
           "wins": 0
         }
       ],
+      "objectives": [
+        {
+          "key": "champion",
+          "objective": "First blood",
+          "us": {
+            "games": 808,
+            "wins": 478
+          },
+          "them": {
+            "games": 601,
+            "wins": 283
+          }
+        },
+        {
+          "key": "tower",
+          "objective": "First tower",
+          "us": {
+            "games": 802,
+            "wins": 570
+          },
+          "them": {
+            "games": 578,
+            "wins": 177
+          }
+        },
+        {
+          "key": "horde",
+          "objective": "First grub",
+          "us": {
+            "games": 723,
+            "wins": 431
+          },
+          "them": {
+            "games": 663,
+            "wins": 320
+          }
+        },
+        {
+          "key": "dragon",
+          "objective": "First dragon",
+          "us": {
+            "games": 767,
+            "wins": 509
+          },
+          "them": {
+            "games": 619,
+            "wins": 242
+          }
+        },
+        {
+          "key": "riftHerald",
+          "objective": "Rift Herald",
+          "us": {
+            "games": 670,
+            "wins": 464
+          },
+          "them": {
+            "games": 514,
+            "wins": 187
+          }
+        },
+        {
+          "key": "baron",
+          "objective": "First Baron",
+          "us": {
+            "games": 550,
+            "wins": 449
+          },
+          "them": {
+            "games": 451,
+            "wins": 94
+          }
+        },
+        {
+          "key": "inhibitor",
+          "objective": "First inhibitor",
+          "us": {
+            "games": 572,
+            "wins": 511
+          },
+          "them": {
+            "games": 432,
+            "wins": 44
+          }
+        }
+      ],
+      "grubs": [
+        {
+          "grubs": 0,
+          "games": 567,
+          "wins": 261
+        },
+        {
+          "grubs": 1,
+          "games": 137,
+          "wins": 69
+        },
+        {
+          "grubs": 2,
+          "games": 138,
+          "wins": 71
+        },
+        {
+          "grubs": 3,
+          "games": 584,
+          "wins": 369
+        }
+      ],
       "top_players": [
         {
           "rank": 1,
@@ -76462,6 +79594,114 @@
               "role": "top",
               "games": 1,
               "wins": 1
+            }
+          ],
+          "objectives": [
+            {
+              "key": "champion",
+              "objective": "First blood",
+              "us": {
+                "games": 285,
+                "wins": 152
+              },
+              "them": {
+                "games": 204,
+                "wins": 90
+              }
+            },
+            {
+              "key": "tower",
+              "objective": "First tower",
+              "us": {
+                "games": 276,
+                "wins": 193
+              },
+              "them": {
+                "games": 200,
+                "wins": 45
+              }
+            },
+            {
+              "key": "horde",
+              "objective": "First grub",
+              "us": {
+                "games": 246,
+                "wins": 141
+              },
+              "them": {
+                "games": 231,
+                "wins": 98
+              }
+            },
+            {
+              "key": "dragon",
+              "objective": "First dragon",
+              "us": {
+                "games": 273,
+                "wins": 170
+              },
+              "them": {
+                "games": 205,
+                "wins": 70
+              }
+            },
+            {
+              "key": "riftHerald",
+              "objective": "Rift Herald",
+              "us": {
+                "games": 235,
+                "wins": 158
+              },
+              "them": {
+                "games": 171,
+                "wins": 49
+              }
+            },
+            {
+              "key": "baron",
+              "objective": "First Baron",
+              "us": {
+                "games": 182,
+                "wins": 148
+              },
+              "them": {
+                "games": 148,
+                "wins": 20
+              }
+            },
+            {
+              "key": "inhibitor",
+              "objective": "First inhibitor",
+              "us": {
+                "games": 182,
+                "wins": 161
+              },
+              "them": {
+                "games": 148,
+                "wins": 8
+              }
+            }
+          ],
+          "grubs": [
+            {
+              "grubs": 0,
+              "games": 208,
+              "wins": 86
+            },
+            {
+              "grubs": 1,
+              "games": 43,
+              "wins": 14
+            },
+            {
+              "grubs": 2,
+              "games": 51,
+              "wins": 25
+            },
+            {
+              "grubs": 3,
+              "games": 197,
+              "wins": 122
             }
           ],
           "top_players": [
@@ -78758,6 +81998,114 @@
               "wins": 0
             }
           ],
+          "objectives": [
+            {
+              "key": "champion",
+              "objective": "First blood",
+              "us": {
+                "games": 298,
+                "wins": 188
+              },
+              "them": {
+                "games": 228,
+                "wins": 115
+              }
+            },
+            {
+              "key": "tower",
+              "objective": "First tower",
+              "us": {
+                "games": 310,
+                "wins": 228
+              },
+              "them": {
+                "games": 206,
+                "wins": 68
+              }
+            },
+            {
+              "key": "horde",
+              "objective": "First grub",
+              "us": {
+                "games": 272,
+                "wins": 174
+              },
+              "them": {
+                "games": 245,
+                "wins": 123
+              }
+            },
+            {
+              "key": "dragon",
+              "objective": "First dragon",
+              "us": {
+                "games": 272,
+                "wins": 193
+              },
+              "them": {
+                "games": 245,
+                "wins": 104
+              }
+            },
+            {
+              "key": "riftHerald",
+              "objective": "Rift Herald",
+              "us": {
+                "games": 253,
+                "wins": 177
+              },
+              "them": {
+                "games": 183,
+                "wins": 73
+              }
+            },
+            {
+              "key": "baron",
+              "objective": "First Baron",
+              "us": {
+                "games": 215,
+                "wins": 174
+              },
+              "them": {
+                "games": 159,
+                "wins": 36
+              }
+            },
+            {
+              "key": "inhibitor",
+              "objective": "First inhibitor",
+              "us": {
+                "games": 227,
+                "wins": 201
+              },
+              "them": {
+                "games": 151,
+                "wins": 19
+              }
+            }
+          ],
+          "grubs": [
+            {
+              "grubs": 0,
+              "games": 206,
+              "wins": 99
+            },
+            {
+              "grubs": 1,
+              "games": 55,
+              "wins": 34
+            },
+            {
+              "grubs": 2,
+              "games": 50,
+              "wins": 26
+            },
+            {
+              "grubs": 3,
+              "games": 218,
+              "wins": 145
+            }
+          ],
           "top_players": [
             {
               "rank": 5,
@@ -80944,6 +84292,114 @@
               "role": "top",
               "games": 1,
               "wins": 1
+            }
+          ],
+          "objectives": [
+            {
+              "key": "champion",
+              "objective": "First blood",
+              "us": {
+                "games": 225,
+                "wins": 138
+              },
+              "them": {
+                "games": 169,
+                "wins": 78
+              }
+            },
+            {
+              "key": "tower",
+              "objective": "First tower",
+              "us": {
+                "games": 216,
+                "wins": 149
+              },
+              "them": {
+                "games": 172,
+                "wins": 64
+              }
+            },
+            {
+              "key": "horde",
+              "objective": "First grub",
+              "us": {
+                "games": 205,
+                "wins": 116
+              },
+              "them": {
+                "games": 187,
+                "wins": 99
+              }
+            },
+            {
+              "key": "dragon",
+              "objective": "First dragon",
+              "us": {
+                "games": 222,
+                "wins": 146
+              },
+              "them": {
+                "games": 169,
+                "wins": 68
+              }
+            },
+            {
+              "key": "riftHerald",
+              "objective": "Rift Herald",
+              "us": {
+                "games": 182,
+                "wins": 129
+              },
+              "them": {
+                "games": 160,
+                "wins": 65
+              }
+            },
+            {
+              "key": "baron",
+              "objective": "First Baron",
+              "us": {
+                "games": 153,
+                "wins": 127
+              },
+              "them": {
+                "games": 144,
+                "wins": 38
+              }
+            },
+            {
+              "key": "inhibitor",
+              "objective": "First inhibitor",
+              "us": {
+                "games": 163,
+                "wins": 149
+              },
+              "them": {
+                "games": 133,
+                "wins": 17
+              }
+            }
+          ],
+          "grubs": [
+            {
+              "grubs": 0,
+              "games": 153,
+              "wins": 76
+            },
+            {
+              "grubs": 1,
+              "games": 39,
+              "wins": 21
+            },
+            {
+              "grubs": 2,
+              "games": 37,
+              "wins": 20
+            },
+            {
+              "grubs": 3,
+              "games": 169,
+              "wins": 102
             }
           ],
           "top_players": [
@@ -83186,6 +86642,114 @@
               "role": "top",
               "games": 1,
               "wins": 0
+            }
+          ],
+          "objectives": [
+            {
+              "key": "champion",
+              "objective": "First blood",
+              "us": {
+                "games": 583,
+                "wins": 340
+              },
+              "them": {
+                "games": 432,
+                "wins": 205
+              }
+            },
+            {
+              "key": "tower",
+              "objective": "First tower",
+              "us": {
+                "games": 586,
+                "wins": 421
+              },
+              "them": {
+                "games": 406,
+                "wins": 113
+              }
+            },
+            {
+              "key": "horde",
+              "objective": "First grub",
+              "us": {
+                "games": 518,
+                "wins": 315
+              },
+              "them": {
+                "games": 476,
+                "wins": 221
+              }
+            },
+            {
+              "key": "dragon",
+              "objective": "First dragon",
+              "us": {
+                "games": 545,
+                "wins": 363
+              },
+              "them": {
+                "games": 450,
+                "wins": 174
+              }
+            },
+            {
+              "key": "riftHerald",
+              "objective": "Rift Herald",
+              "us": {
+                "games": 488,
+                "wins": 335
+              },
+              "them": {
+                "games": 354,
+                "wins": 122
+              }
+            },
+            {
+              "key": "baron",
+              "objective": "First Baron",
+              "us": {
+                "games": 397,
+                "wins": 322
+              },
+              "them": {
+                "games": 307,
+                "wins": 56
+              }
+            },
+            {
+              "key": "inhibitor",
+              "objective": "First inhibitor",
+              "us": {
+                "games": 409,
+                "wins": 362
+              },
+              "them": {
+                "games": 299,
+                "wins": 27
+              }
+            }
+          ],
+          "grubs": [
+            {
+              "grubs": 0,
+              "games": 414,
+              "wins": 185
+            },
+            {
+              "grubs": 1,
+              "games": 98,
+              "wins": 48
+            },
+            {
+              "grubs": 2,
+              "games": 101,
+              "wins": 51
+            },
+            {
+              "grubs": 3,
+              "games": 415,
+              "wins": 267
             }
           ],
           "top_players": [
@@ -85554,6 +89118,114 @@
               "role": "top",
               "games": 1,
               "wins": 1
+            }
+          ],
+          "objectives": [
+            {
+              "key": "champion",
+              "objective": "First blood",
+              "us": {
+                "games": 510,
+                "wins": 290
+              },
+              "them": {
+                "games": 373,
+                "wins": 168
+              }
+            },
+            {
+              "key": "tower",
+              "objective": "First tower",
+              "us": {
+                "games": 492,
+                "wins": 342
+              },
+              "them": {
+                "games": 372,
+                "wins": 109
+              }
+            },
+            {
+              "key": "horde",
+              "objective": "First grub",
+              "us": {
+                "games": 451,
+                "wins": 257
+              },
+              "them": {
+                "games": 418,
+                "wins": 197
+              }
+            },
+            {
+              "key": "dragon",
+              "objective": "First dragon",
+              "us": {
+                "games": 495,
+                "wins": 316
+              },
+              "them": {
+                "games": 374,
+                "wins": 138
+              }
+            },
+            {
+              "key": "riftHerald",
+              "objective": "Rift Herald",
+              "us": {
+                "games": 417,
+                "wins": 287
+              },
+              "them": {
+                "games": 331,
+                "wins": 114
+              }
+            },
+            {
+              "key": "baron",
+              "objective": "First Baron",
+              "us": {
+                "games": 335,
+                "wins": 275
+              },
+              "them": {
+                "games": 292,
+                "wins": 58
+              }
+            },
+            {
+              "key": "inhibitor",
+              "objective": "First inhibitor",
+              "us": {
+                "games": 345,
+                "wins": 310
+              },
+              "them": {
+                "games": 281,
+                "wins": 25
+              }
+            }
+          ],
+          "grubs": [
+            {
+              "grubs": 0,
+              "games": 361,
+              "wins": 162
+            },
+            {
+              "grubs": 1,
+              "games": 82,
+              "wins": 35
+            },
+            {
+              "grubs": 2,
+              "games": 88,
+              "wins": 45
+            },
+            {
+              "grubs": 3,
+              "games": 366,
+              "wins": 224
             }
           ],
           "top_players": [
@@ -87983,6 +91655,114 @@
               "role": "top",
               "games": 1,
               "wins": 0
+            }
+          ],
+          "objectives": [
+            {
+              "key": "champion",
+              "objective": "First blood",
+              "us": {
+                "games": 523,
+                "wins": 326
+              },
+              "them": {
+                "games": 397,
+                "wins": 193
+              }
+            },
+            {
+              "key": "tower",
+              "objective": "First tower",
+              "us": {
+                "games": 526,
+                "wins": 377
+              },
+              "them": {
+                "games": 378,
+                "wins": 132
+              }
+            },
+            {
+              "key": "horde",
+              "objective": "First grub",
+              "us": {
+                "games": 477,
+                "wins": 290
+              },
+              "them": {
+                "games": 432,
+                "wins": 222
+              }
+            },
+            {
+              "key": "dragon",
+              "objective": "First dragon",
+              "us": {
+                "games": 494,
+                "wins": 339
+              },
+              "them": {
+                "games": 414,
+                "wins": 172
+              }
+            },
+            {
+              "key": "riftHerald",
+              "objective": "Rift Herald",
+              "us": {
+                "games": 435,
+                "wins": 306
+              },
+              "them": {
+                "games": 343,
+                "wins": 138
+              }
+            },
+            {
+              "key": "baron",
+              "objective": "First Baron",
+              "us": {
+                "games": 368,
+                "wins": 301
+              },
+              "them": {
+                "games": 303,
+                "wins": 74
+              }
+            },
+            {
+              "key": "inhibitor",
+              "objective": "First inhibitor",
+              "us": {
+                "games": 390,
+                "wins": 350
+              },
+              "them": {
+                "games": 284,
+                "wins": 36
+              }
+            }
+          ],
+          "grubs": [
+            {
+              "grubs": 0,
+              "games": 359,
+              "wins": 175
+            },
+            {
+              "grubs": 1,
+              "games": 94,
+              "wins": 55
+            },
+            {
+              "grubs": 2,
+              "games": 87,
+              "wins": 46
+            },
+            {
+              "grubs": 3,
+              "games": 387,
+              "wins": 247
             }
           ],
           "top_players": [

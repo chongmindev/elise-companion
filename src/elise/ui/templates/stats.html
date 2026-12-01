@@ -124,6 +124,36 @@
 </section>
 {% endif %}
 
+{% if stats.objectives %}
+<h2>Objectives</h2>
+<p class="muted small">Elise's win rate when her team took each objective first, and when the enemy did.
+  Taking an objective usually means the team was already ahead, so this shows how much leads
+  matter, not that an objective alone wins games.</p>
+<div class="stat-grid">
+<section class="stat-card" id="objectives">
+  <h3>Who took it first</h3>
+  <table>
+    <thead><tr><th>Objective</th><th class="num">Elise's team</th><th class="num">Win</th>
+      <th class="num">Enemy</th><th class="num">Win</th></tr></thead>
+    <tbody>
+    {%- for r in stats.objectives %}
+      <tr>
+        <td>{{ r.objective }}</td>
+        <td class="num">{{ "{:,}".format(r.us.games) }}</td>
+        <td class="num wr">{{ pct(r.us.wins, r.us.games) }}</td>
+        <td class="num">{{ "{:,}".format(r.them.games) }}</td>
+        <td class="num wr">{{ pct(r.them.wins, r.them.games) }}</td>
+      </tr>
+    {%- endfor %}
+    </tbody>
+  </table>
+</section>
+{% if stats.grubs %}
+{% call(r) table("Grubs Elise's team took", stats.grubs, "Grubs", id="grubs") %}{{ r.grubs }}{% endcall %}
+{% endif %}
+</div>
+{% endif %}
+
 <h2>Against each enemy jungler</h2>
 <p class="muted small">Elise's results in these games by the enemy team's jungler. A whole-game result, not a 1v1.
   Click a jungler for how to play against them.</p>

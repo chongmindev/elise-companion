@@ -26,7 +26,7 @@ app still works offline after the first run.
 | 2 | Enemy tips (watch out / go for) | ✅ Draft, position-aware, plus 1v1 ratings vs the enemy jungler at levels 1, 2, 3 and 6 (47 junglers) |
 | 3 | Build (items, runes) | ❌ Not started |
 | 4 | Playstyle | ❌ Not started |
-| 5 | High-elo stats from the Riot API | ✅ 11,784 games (Master+, Diamond I and Diamond II); build summary on the **Stats** page (`/stats`), filterable by any mix of tiers and by Elise mastery (100k+ to 1M+); win rates by enemy jungler and by ally, each linking to a page of tips |
+| 5 | High-elo stats from the Riot API | ✅ 11,784 games (Master+, Diamond I and Diamond II); build summary on the **Stats** page (`/stats`), filterable by any mix of tiers and by Elise mastery (100k+ to 1M+); win rates by enemy jungler and by ally (each linking to a page of tips), and by who took each objective first |
 | 6 | 잡기술 (tricks) page | 🟡 One trick written; no page yet |
 
 **All tips and ratings are drafts, marked unverified** until tested in game. They come
