@@ -1,10 +1,16 @@
-from elise.ingest.descriptions import item_descriptions, rune_descriptions
+from elise.ingest.descriptions import (
+    item_costs,
+    item_descriptions,
+    item_short,
+    rune_descriptions,
+)
 
 ITEMS = {"data": {"3100": {"name": "Lich Bane", "description":
     "<mainText><stats><attention>100</attention> Ability Power<br><attention>10</attention>"
     " Ability Haste</stats><br><br><passive>Spellblade</passive><br>After using an Ability,"
-    " your next Attack deals <magicDamage>bonus magic damage</magicDamage>.</mainText>"},
-    "1001": {"name": "Boots", "description": ""}}}
+    " your next Attack deals <magicDamage>bonus magic damage</magicDamage>.</mainText>",
+    "plaintext": "Grants a bonus to next attack after spell cast", "gold": {"total": 2900}},
+    "1001": {"name": "Boots", "description": "", "plaintext": "", "gold": {"total": 300}}}}
 
 RUNES = [{"id": 8100, "name": "Domination", "slots": [{"runes": [
     {"id": 8128, "name": "Dark Harvest", "shortDesc":
@@ -22,3 +28,8 @@ def test_item_descriptions_are_plain_text_with_line_breaks():
 def test_rune_descriptions_strip_tags():
     assert rune_descriptions(RUNES) == {
         8128: "Damaging a low health champion deals adaptive damage and harvests a soul."}
+
+
+def test_item_short_lines_and_costs():
+    assert item_short(ITEMS) == {3100: "Grants a bonus to next attack after spell cast"}
+    assert item_costs(ITEMS) == {3100: 2900, 1001: 300}

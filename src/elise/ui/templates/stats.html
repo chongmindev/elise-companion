@@ -20,9 +20,11 @@
 {%- endmacro %}
 {#- An icon with its name as alt text (screen readers, failed loads) and hover text. -#}
 {% macro ico(kind, key, name, extra="") -%}
-<img class="ico ico-{{ kind }}{% if extra %} {{ extra }}{% endif %}" src="/icons/{{ kind }}/{{ key }}.png" alt="{{ name }}" title="{{ name }}{% set d = describe(kind, key) %}{% if d %}
-
-{{ d }}{% endif %}" loading="lazy" width="28" height="28">
+{%- set short = describe("item_short" if kind == "item" else kind, key) -%}
+{%- set desc = describe(kind, key) if kind == "item" else None -%}
+{%- set cost = describe("item_cost", key) if kind == "item" else None -%}
+<img class="ico ico-{{ kind }}{% if extra %} {{ extra }}{% endif %}" src="/icons/{{ kind }}/{{ key }}.png" alt="{{ name }}" title="{{ name }}"
+  {%- if short or desc %} data-tip{% endif %}{% if short %} data-short="{{ short }}"{% endif %}{% if desc %} data-desc="{{ desc }}"{% endif %}{% if cost %} data-cost="{{ "{:,}".format(cost) }} gold"{% endif %} loading="lazy" width="28" height="28">
 {%- endmacro %}
 {% macro icons(kind, keys, names, sep="") -%}
 <span class="icons">{% for k in keys %}{% if not loop.first and sep %}<span class="sep" aria-hidden="true">{{ sep }}</span>{% endif %}{{ ico(kind, k, names[loop.index0]) }}{% endfor %}</span>
@@ -73,7 +75,7 @@
 <p class="stat-summary"><b>{{ "{:,}".format(stats.games) }} games</b>. Elise won {{ "{:,}".format(stats.wins) }} ({{ pct(stats.wins, stats.games) }}).
   {% if stats.patches %}Patches {{ stats.patches[0].patch }}–{{ stats.patches[-1].patch }}.{% endif %}
   {%- for value, _, points in mastery_steps if value == mastery %} Only players with {{ "{:,}".format(points) }}+ Elise mastery.{% endfor %}</p>
-<p class="muted small">{{ stats.source }}. Hover an icon for its name and in-game description. These show what top Elise players pick most, not which
+<p class="muted small">{{ stats.source }}. Hover an icon for its in-game description. These show what top Elise players pick most, not which
   pick is best: a high win rate on a rare pick is often luck. Rows under {{ SMALL_SAMPLE }} games are greyed out.
   "Pick" is the share of all games.</p>
 

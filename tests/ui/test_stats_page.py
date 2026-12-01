@@ -292,15 +292,21 @@ def test_stats_page_unknown_tier_is_404():
     assert app(STATS).get("/stats", params={"tier": "Master+"}).status_code == 404
 
 
-def test_item_and_rune_icons_show_their_in_game_description_on_hover():
+def test_item_and_rune_icons_carry_a_lol_style_hover_card():
     c = TestClient(create_app(load_content(paths.data_dir()), NAMES, stats=STATS,
                               descriptions={"item": {3100: "100 Ability Power\nSpellblade"},
+                                            "item_short": {3100: "Bonus damage after a spell"},
+                                            "item_cost": {3100: 2900},
                                             "rune": {8128: "Harvest souls."}}))
     text = c.get("/stats").text
-    assert 'title="Lich Bane\n\n100 Ability Power\nSpellblade"' in text
-    assert 'title="Dark Harvest\n\nHarvest souls."' in text
-    assert 'alt="Lich Bane"' in text
-    assert 'title="Flash"' in text  # no description: just the name
+    lich = icon(text, "item", 3100, "Lich Bane")
+    assert 'data-short="Bonus damage after a spell"' in lich
+    assert 'data-desc="100 Ability Power\nSpellblade"' in lich
+    assert 'data-cost="2,900 gold"' in lich
+    dh = icon(text, "rune", 8128, "Dark Harvest")
+    assert 'data-short="Harvest souls."' in dh and "data-desc" not in dh
+    assert "data-short" not in icon(text, "spell", 4, "Flash")  # no description: just the name
+    assert '<script src="/static/tooltip.js" defer></script>' in text
 
 
 def test_stats_page_is_just_called_stats():

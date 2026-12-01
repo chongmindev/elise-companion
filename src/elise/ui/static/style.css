@@ -141,3 +141,14 @@ button { justify-self: start; padding: 8px 16px; border: 1px solid var(--elise-t
 .vs-title .muted { font-size: 1rem; font-weight: 400; }
 .vs-link { display: inline-block; border-radius: 6px; }
 .vs-link:hover .ico, .vs-link:focus-visible .ico { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* LoL-style hover card for item and rune icons (tooltip.js). */
+.tip-card { position: absolute; z-index: 50; max-width: 320px; padding: 8px 10px; pointer-events: none;
+  background: #010a13; color: #a09b8c; border: 1px solid #785a28; border-radius: 2px;
+  box-shadow: 0 4px 14px rgb(0 0 0 / .5); font-size: .8rem; line-height: 1.35; }
+.tip-card[hidden] { display: none; }
+.tip-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.tip-name { color: #f0e6d2; font-weight: 700; font-size: .9rem; }
+.tip-cost { color: #c8aa6e; white-space: nowrap; }
+.tip-short { color: #c8aa6e; margin-top: 4px; }
+.tip-desc { margin-top: 6px; padding-top: 6px; border-top: 1px solid #3c3c41; white-space: pre-line; }

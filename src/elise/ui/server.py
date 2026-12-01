@@ -12,7 +12,12 @@ from elise.content.stats import load_stats
 from elise.engine.resolve import UnknownChampion, resolve_champion
 from elise.ingest.cdragon import perks, stat_shards
 from elise.ingest.ddragon import DataDragon, IngestError
-from elise.ingest.descriptions import item_descriptions, rune_descriptions
+from elise.ingest.descriptions import (
+    item_costs,
+    item_descriptions,
+    item_short,
+    rune_descriptions,
+)
 from elise.ingest.icons import IconCache, rune_icon_paths, spell_image_names
 from elise.ui.abilities import champion_abilities
 from elise.ui.app import create_app
@@ -82,8 +87,11 @@ def main() -> None:
     descriptions: dict[str, dict[int, str]] = {}
     if version is not None:
         try:
+            item_json = dd.data_file(version, "item.json")
             descriptions = {
-                "item": item_descriptions(dd.data_file(version, "item.json")),
+                "item": item_descriptions(item_json),
+                "item_short": item_short(item_json),
+                "item_cost": item_costs(item_json),
                 "rune": rune_descriptions(dd.data_file(version, "runesReforged.json"))}
         except (IngestError, KeyError, TypeError, ValueError) as e:
             print(f"Warning: item and rune descriptions unavailable ({e}).", file=sys.stderr)
